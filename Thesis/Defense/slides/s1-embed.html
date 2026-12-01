@@ -2,7 +2,7 @@
   <div style="display:flex; flex-direction:column; gap:12px"><p style="font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#a85300">Study 1 · Ablation: embedding hypothesis</p><h2 style="font-family:Fraunces, Georgia, serif; font-size:64px; font-weight:600; line-height:1.1; color:#1f1a17">Trained embeddings keep the clinical hierarchy</h2></div>
   <div style="display:flex; flex-direction:row; gap:56px; align-items:flex-start">
     <div style="display:flex; flex-direction:column; padding:12px; background:#ffffff; border-radius:20px">
-      <img src="images/embedding_umap_mimic.png" alt="UMAP of trained input embeddings at a common timestamp: glucose states cluster together with START and END of each state adjacent, glucose trends form a separate nearby pair, creatinine states form their own cluster, all apart from the rest of the vocabulary" style="width:540px; height:612px; object-fit:contain">
+      <img src="/_blob/28c64993a6966f9bae41b107707618a8" alt="UMAP of trained input embeddings at a common timestamp: glucose states cluster together with START and END of each state adjacent, glucose trends form a separate nearby pair, creatinine states form their own cluster, all apart from the rest of the vocabulary" style="width:540px; height:612px; object-fit:contain">
     </div>
     <div style="flex:1; display:flex; flex-direction:column; gap:22px">
       <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#2f5d73">Median cosine distance · MIMIC-IV</p>
@@ -16,7 +16,7 @@
       </div>
     </div>
   </div>
-  <div style="position:absolute; right:128px; bottom:56px; left:128px; height:48px; display:flex; flex-direction:row; gap:16px; align-items:center"><img src="/_blob/2ef263135393a302ed1063c6f3789ff1" alt="Ben-Gurion University logo" style="width:24px; height:37px; object-fit:contain"><p style="font-family:Manrope, Arial, sans-serif; font-size:24px; color:#6e6359">Ben-Gurion University of the Negev · Shahar Oded</p><div style="flex:1"></div><p style="font-family:Manrope, Arial, sans-serif; font-size:24px; color:#6e6359">20</p></div>
+  <div style="position:absolute; right:128px; bottom:56px; left:128px; height:48px; display:flex; flex-direction:row; gap:16px; align-items:center"><img src="/_blob/2084fa3caf15cef3c1f8bcb96f3a3c2e" alt="Ben-Gurion University logo" style="width:24px; height:37px; object-fit:contain"><p style="font-family:Manrope, Arial, sans-serif; font-size:24px; color:#6e6359">Ben-Gurion University of the Negev · Shahar Oded</p><div style="flex:1"></div><p style="font-family:Manrope, Arial, sans-serif; font-size:24px; color:#6e6359">20</p></div>
   <aside>- Back to the hypothesis from the embedding slide: does the four-level embedding keep same-family tokens close after training, or does training wash it out?
 - How: trained encoder, embeddings taken before the Transformer blocks, all tokens at one common timestamp (so Time2Vec does not separate them), dropout off. UMAP is only for display; all distances are cosine in the original space
 - Picture: each glucose state's START (circle) sits next to its END (triangle); glucose states form one cluster, glucose trends a separate pair, creatinine its own cluster, all apart from the gray rest of the vocabulary

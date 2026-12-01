@@ -1,0 +1,15 @@
+{
+  "_note": "Asset ids in the live deck (claude.ai/artifact/1myBdZshqHb1hhcJ1GztR3) -> local file. Slides reference images as /_blob/<id>.",
+  "2084fa3caf15cef3c1f8bcb96f3a3c2e": "bgu.png",
+  "98c0be2425afc3d3660feab3314acbd0": "temporal_abstraction.png",
+  "497140901498790f27c931be82bc480f": "pipeline_novsm.png",
+  "6eca08eda5ddabfbf06d9089e70878f2": "architecture_diagram.png",
+  "597f47e3c1dd1fabe18d5372f2c5ed03": "xai_death.png",
+  "5ddd36b58922afada367bbbc09e7e8a3": "ar_risk_trajectory_death.png",
+  "53b6328e5cf1ce55d16e4e25970e7a30": "adherence_trend.png",
+  "3977e246ac0d224720515f52eb2e69fc": "adherence_by_hospital_chart.png",
+  "ace2a4780d2e66ee10dea444371e62f1": "adherence_mortality.png",
+  "3b4ff0c85ebe7c7b9ac837ae0f1b057c": "recurring_guideline_components.png",
+  "bd6401233be4c9776950f8884196c3e7": "kineret_window_sensitivity.png",
+  "28c64993a6966f9bae41b107707618a8": "embedding_umap_mimic.png"
+}
