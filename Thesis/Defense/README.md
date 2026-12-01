@@ -8,4 +8,4 @@ Export to .pptx / PDF from the page's Share › Export.
 - `Thesis Defense.pptx`: PowerPoint export (deck fonts); `Thesis Defense basic fonts.pptx`: same export with standard fonts
 - `images/`: figures used in the deck (two cropped from `content/images/`, `pipeline_novsm.png` is the pipeline figure without "VSMs")
 
-Snapshot of 2026-11-28 (59 slides incl. supplementary).
+Snapshot of 2026-12-01: 48 main slides + 10 backup. Restructured per supervisor review: methods hold INTERVenE end to end, studies are evaluation modes, paper status on each study.
