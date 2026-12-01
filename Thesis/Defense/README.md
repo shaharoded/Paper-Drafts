@@ -1,6 +1,6 @@
 # Thesis defense deck
 
-Live, editable deck: https://claude.ai/artifact/FQGMtc78wYKYzSTT2QzgGB (private, share from the page).
+Live, editable deck: https://claude.ai/artifact/1myBdZshqHb1hhcJ1GztR3 (private, share from the page).
 Export to .pptx / PDF from the page's Share › Export.
 
 - `deck.json`: slide order, sections, fonts
