@@ -540,6 +540,18 @@ The aggregate ordering was carried by the two frequent glycemic outcomes, where 
 
 Below roughly $200$ positives the arms stop separating. Infection ($33$ positives), MI / cardiovascular complication ($66$) and severe hypoglycemia ($108$) sit near their prevalence floors throughout, and the single largest swing in the table --- the SAX arm at $0.240$ on MI / cardiovascular complication against $0.573$ for logistic regression --- rests on $66$ events and should not be read as an ordering. Weighting all eight outcomes equally rather than by support lowers every figure --- macro AUPRC runs from $0.329$ to $0.402$ --- and the knowledge-based arms stay on top.
 
+\subsection{Embedding Structure}
+\label{sec:eval-kineret-embedding}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{kineret_embedding_umap.png}
+\caption{Trained input embeddings of the KB encoder at a fixed timestamp, projected with UMAP. (A) The whole vocabulary; (B) the glucose family enlarged. Circles are START tokens, triangles END tokens, and thin lines join the two boundaries of the same concept. Distances reported in the text are cosine distances in the original embedding space.}
+\label{fig:kineret-embedding}
+\end{figure}
+
+Because every token is a named concept placed in a four-level hierarchy (raw concept, abstraction, value, and boundary), one can ask whether the trained encoder keeps that structure. With time held fixed and dropout disabled, the closest embeddings were the START and END of the same valued concept (median cosine distance $0.180$). Distances grew for pairs sharing only an abstraction ($0.226$), only an underlying variable ($0.443$), and different variables ($0.590$). Figure~\ref{fig:kineret-embedding} shows this ordering for the whole vocabulary, projected with uniform manifold approximation and projection (UMAP), and in detail for glucose, where states and trends of the same measurement form one neighborhood. The embeddings therefore preserve the clinical hierarchy the tokenization builds in. Whether an END token attends to the START of its own interval is a separate question that embedding distances cannot answer.
+
 \subsection{Robustness of the Comparison}
 \label{sec:eval-kineret-robustness}
 
