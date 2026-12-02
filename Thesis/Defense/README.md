@@ -15,4 +15,4 @@ Figure sources: `embedding_umap_mimic.png` is `INTERVenE/AAAI2027/.../LaTeX/imag
 
 The `/_blob/<id>` links only resolve inside the artifact that holds those uploads. To rebuild in a new deck: create a Slides artifact, upload the files listed in `images/blobs.json` as its assets, replace each old id in `slides/*.html` with the id the upload returns (and update `blobs.json`), then publish `deck.json` and `slides/` under `project/`.
 
-Snapshot of 2026-12-01: 47 main slides + 13 backup. Restructured per supervisor review: methods hold INTERVenE end to end, studies are evaluation modes with their ablations, paper status on each study.
+Snapshot of 2026-12-02: 47 main slides + 14 backup. Restructured per supervisor review: methods hold INTERVenE end to end, studies are evaluation modes with their ablations, paper status on each study.
