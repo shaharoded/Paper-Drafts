@@ -1,5 +1,6 @@
 {
   "v": 4,
+  "attachments": {},
   "cover": "cover",
   "createdOnFiles": {
     "at": "2026-12-01T12:00:00Z",
@@ -75,6 +76,8 @@
     "s1-supp-cap",
     "s1-supp-f1",
     "s2-firth",
+    "s2-iptw-full",
+    "s2-iptw-comp-full",
     "s2-supp",
     "s3-supp-windows",
     "s3-supp-loo",
