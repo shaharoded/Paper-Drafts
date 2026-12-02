@@ -1,5 +1,5 @@
 
-This appendix holds the supporting detail for Section~\ref{sec:eval-kineret-models}. The benchmark was run once at the configuration deployed on MIMIC-IV, with no search over this cohort, so nothing here is a tuned result.
+This appendix holds the supporting detail for Section~\ref{sec:eval-kineret-models}. The benchmark was run at the configuration deployed on MIMIC-IV, with no search over this cohort, so nothing here is a tuned result.
 
 \section{Configuration}
 \label{app:kineret-config}
@@ -14,23 +14,21 @@ This appendix holds the supporting detail for Section~\ref{sec:eval-kineret-mode
 \toprule
 Setting & Value \\
 \midrule
-Training context windows   & $K = 1 \ldots 13$ days (one sample per admission per $K$) \\
-Evaluation window          & $K = 4$ days \\
+Training context windows   & $K = 1 \ldots 13$ days (one sample per admission per $K$ reached) \\
+Evaluation window          & $K = 4$ days (robustness: $K = 2 \ldots 6$) \\
 Label window               & $(96, 336]$ hours from admission \\
 Study period               & 2022-08-01 to 2025-12-31, full horizon required \\
 Split                      & $70/15/15$, grouped by patient, seed $2023$ \\
-Training samples           & $179{,}141$ \\
-Validation / test          & $4{,}600$ / $4{,}686$ admissions \\
+Train / validation / test  & $20{,}994$ / $4{,}427$ / $4{,}508$ admissions at $K = 4$ \\
 Support threshold          & $1\%$ training prevalence at the evaluation window \\
 Event source               & Mediator, $24$\,h reconciliation tolerance \\
-QA aggregation             & mean compliance per pattern over $[0, 4\times24]$ hours \\
-$\sigma$-bin collapse      & $24$\,h; knowledge-base events withheld from that arm \\
+QA aggregation             & per pattern ($13$): occurrence indicator and mean score, closed windows only \\
+SAX discretization         & $4$\,h means, $7$ Gaussian-quantile bands; knowledge-base events withheld \\
 \midrule
 Embedding dimension        & $128$ \\
 Attention heads / layers   & $2$ / $4$ \\
 Time2Vec dimension         & $32$ \\
 Dropout                    & $0.1$ \\
-Static context dimension   & $56$ (QA arm) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -38,11 +36,11 @@ Static context dimension   & $56$ (QA arm) \\
 \section{Target Support}
 \label{app:kineret-support}
 
-Ten complications were carried as candidates. Eight clear the $1\%$ training-prevalence threshold at $K = 4$ and keep a prediction head; hyperosmolality ($0.50\%$) and ketoacidosis ($0.75\%$) do not and are dropped. Support falls as $K$ rises, because the label window shortens and admissions whose complication precedes the cutoff are excluded.
+Ten complications were carried as candidates. Eight clear the $1\%$ training-prevalence threshold at $K = 4$ and keep a prediction head; hyperosmolality ($0.50\%$) and ketoacidosis ($0.75\%$) do not and are dropped. The selection was made on the original training set and kept fixed after the study-date filter, under which the training prevalence of infection fell to $0.991\%$. Support falls as $K$ rises, because the label window shortens and fewer admissions continue past the cutoff. An earlier occurrence does not remove an admission from the risk set: a positive label requires an event in the forecast window, so an episode before the cutoff counts again only if it recurs after it.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{kineret_target_support.png}
-\caption{Positive counts and prevalence per candidate target across the context-window grid, with the $1\%$ threshold marked.}
+\caption{Prevalence of the ten candidate complications in the original training set, as the proportion of admissions with an event after cutoff $K$ and through day $14$. Hatching marks prevalence below $1\%$; the outlined column is the cutoff used for outcome selection ($K = 4$).}
 \label{fig:kineret-support}
 \end{figure}

@@ -29,7 +29,7 @@ $57{,}078$ diabetic admissions; (ii) the Kineret adherence analysis across
 $48{,}354$ admissions in six Israeli general hospitals, before and after the
 national implementation effort, with propensity-weighted outcome regressions;
 and (iii) the Kineret seven-arm ladder that transfers INTERVenE-Enc to a
-second cohort, isolates the knowledge-base lift against $\sigma$-bin
+second cohort, isolates the knowledge-base lift against an automated SAX
 discretization, and tests whether the measured adherence signal helps
 prediction. The discussion that follows reads those three results together.
 
@@ -59,7 +59,7 @@ discretization does not. On MIMIC-IV the gain therefore belongs to persistence
 and concurrency rather than to clinical naming --- a result that bounds what a
 knowledge base buys a predictor, and that makes the architecture applicable to
 interval-structured data outside medicine. The Kineret repetition qualifies it:
-there the substitution cost accuracy, so the equivalence is demonstrated for a
+there an automated (SAX) substitution cost accuracy, so the equivalence is demonstrated for a
 source the knowledge base was ported to, not for one it was authored on.
 
 \textbf{Attribution that resolves to named concepts.} Sparse transcoders attach
@@ -109,7 +109,7 @@ exposure and as model input.
 
 \subsection{The Representation}
 
-The central limitation is intrinsic to the representation. The KBTA layer is only as expressive as the knowledge base behind it: a concept with no abstraction rule is simply absent from the model input. Extending INTERVenE to a new disease, population, or care setting therefore requires authoring a new knowledge base rather than retraining on new labels --- an expert-driven process, and substantially more laborious than adapting an end-to-end model. Where no knowledge base exists, an automated discretization is the fallback; the $\sigma$-bin arm shows it costs little on MIMIC-IV, and a cohort-tuned variant would likely narrow the gap that remained on Kineret.
+The central limitation is intrinsic to the representation. The KBTA layer is only as expressive as the knowledge base behind it: a concept with no abstraction rule is simply absent from the model input. Extending INTERVenE to a new disease, population, or care setting therefore requires authoring a new knowledge base rather than retraining on new labels --- an expert-driven process, and substantially more laborious than adapting an end-to-end model. Where no knowledge base exists, an automated discretization is the fallback; the $\sigma$-bin arm shows it costs little on MIMIC-IV, but on Kineret even SAX trailed the knowledge base by $0.060$ AUPRC.
 
 A related limit is granularity. Rule-based abstraction deliberately collapses clinically equivalent values, so glucose of $250$ and of $600$\,mg/dL both map to severe hyperglycemia. The $\sigma$-bin ablation shows this costs little predictively, which is a reassurance about the architecture rather than about the knowledge base.
 
@@ -152,11 +152,12 @@ patient approaches death, when guideline-concordant management is deliberately
 de-escalated, which is why the mortality analyses that carry weight score
 adherence over a fixed early window rather than over the whole admission.
 
-Finally, adherence entered the prediction models in a single form: the mean
-score per pattern over the observation window. The near-null aggregate
-result is a statement about that encoding. Richer ones --- the per-day
-profile, or the compliance trajectory as a sequence of tokens --- were not
-tried, so whether a quality-of-care signal helps prediction remains open.
+Finally, adherence entered the prediction models as a per-pattern summary
+of the observation window --- an occurrence indicator and the mean score ---
+together with, for the knowledge-based encoder, the dated pattern tokens.
+The near-null aggregate result is a statement about that encoding. Richer
+ones, such as the per-day profile, were not tried, so whether a
+quality-of-care signal helps prediction remains open.
 
 \section{Future Work}
 \label{sec:future-work}
@@ -172,8 +173,7 @@ it.
 than by equal weight. Pretraining across hospital networks and fine-tuning
 per site, in the spirit of HEART \citep{huang2024heart}, which would also
 open fine-tuning to other diseases and care settings. Feeding adherence to
-the model as a per-day profile or a compliance trajectory rather than as a
-mean. Judging the semantic and $\sigma$-bin vocabularies on explanation
+the model as a per-day profile rather than as a window summary. Judging the semantic and $\sigma$-bin vocabularies on explanation
 quality, not only on accuracy. And a prospective study of whether surfacing
 the scores changes practice and outcomes.
 
@@ -231,10 +231,9 @@ architecture is not dependent on hand-authored definitions; on the cohort the
 knowledge base was written for, the same substitution cost real accuracy, and
 the two results bound each other rather than settling the question. That the measured adherence signal barely moves the aggregate metrics is not
 a failure of the measurement but what one should expect of a summary of
-intervals the model already reads; the small residual per-outcome lift ---
-1--4 percentage points (pp) on the complications the guideline was written for, and only in the
-architecture whose attention can weight compliance patterns per outcome ---
-is exactly the pattern the design was set up to detect. Whether following
+intervals the model already reads; the residual effect is small and outcome-specific
+--- a significant gain for hyperglycemia, the complication the insulin
+recommendations most directly target, against a loss for mortality. Whether following
 the guideline matters clinically is a separate question, which the
 propensity-weighted analysis addressed separately, finding higher
 adherence consistently associated with lower mortality and reduced

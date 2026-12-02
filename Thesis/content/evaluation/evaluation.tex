@@ -447,91 +447,84 @@ Both are recommendations calling for repeated decisions distributed across a sta
 \label{sec:eval-kineret-models}
 
 
-This section describes a final experiment that is not directly linked with the thesis's main theme, but that integrates the two key studies described previously: the MIMIC-IV methodological study and the Kineret clinical study. It asks whether INTERVenE-Enc transfers to a second data source, and whether the measured adherence signal helps prediction. Each arm was run once at the configuration deployed on MIMIC-IV, with no tuning to this cohort: compute inside the regulated environment is limited, and the question was transferability rather than best achievable performance.
+This section describes a final experiment that is not directly linked with the thesis's main theme, but that integrates the two key studies described previously: the MIMIC-IV methodological study and the Kineret clinical study. It asks whether INTERVenE-Enc transfers to a second data source, and whether the measured adherence signal helps prediction. Each arm was run at the configuration deployed on MIMIC-IV, with no tuning to this cohort: compute inside the regulated environment is limited, and the question was transferability rather than best achievable performance. The full study is reported in \citet{kineret-prediction-paper}.
 
 \subsection{Setup}
 
-Training draws one sample per admission per context window over $K = 1\ldots13$ days, purely to make the model robust to how much history it is given; all inference is at $K = 4$ days, with a label window of $(96, 336]$ hours. This gives $179{,}141$ training samples, $4{,}600$ validation and $4{,}686$ test admissions, split by patient. At $K = 4$ days, only eight of the ten candidate complications clear the $1\%$ prevalence threshold and keep a head; hyperosmolality and ketoacidosis do not (Appendix~\ref{appendix:kineret}).
+Training draws one sample per admission per daily cutoff from $K = 1$ to $13$ days, for which the record continues beyond the cutoff, purely to make the model robust to how much history it is given; the primary evaluation is at $K = 4$ days, with a label window of $(96, 336]$ hours. Split by patient, $20{,}994$ training, $4{,}427$ validation and $4{,}508$ test admissions reach the four-day cutoff; the test admissions come from $3{,}193$ people. At $K = 4$ days, only eight of the ten candidate complications clear the $1\%$ prevalence threshold and keep a head; hyperosmolality and ketoacidosis do not (Appendix~\ref{appendix:kineret}). Confidence intervals and paired differences come from $2{,}000$ bootstrap resamples of people, with the same resample used for both models in a comparison and Benjamini--Hochberg correction across outcomes and comparisons.
 
 \subsection{The Ladder}
 
 \begin{table}[htbp]
 \centering
 \singlespacing
-\caption{Support-weighted performance across the seven arms, on $4{,}686$ held-out patients at $K = 4$, with $95\%$ patient-level bootstrap intervals.}
+\caption{Support-weighted performance across the seven arms, on $4{,}508$ held-out admissions at $K = 4$, with $95\%$ person-level bootstrap intervals. Macro AUPRC weights the eight outcomes equally. LoS is length-of-stay mean absolute error in hours.}
 \label{tab:kineret-ladder-results}
 \small
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{llllll}
+\begin{tabular}{lllll}
 \toprule
-Arm & AUROC & AUPRC & Best F1 & Onset MAE (h) & LoS MAE (h) \\
+Arm & AUROC & AUPRC & Macro AUPRC & LoS MAE (h) \\
 \midrule
-LogReg                     & 0.754 [0.743, 0.764] & 0.452 [0.436, 0.472] & 0.527 & 32.9 & 47.7 \\
-LogReg $+$ QA              & 0.754 [0.743, 0.764] & 0.450 [0.434, 0.469] & 0.530 & 33.1 & 47.7 \\
-ss-STraTS                  & 0.772 [0.762, 0.781] & 0.472 [0.456, 0.493] & 0.535 & 33.2 & 46.4 \\
-ss-STraTS $+$ QA           & 0.771 [0.762, 0.781] & 0.471 [0.455, 0.491] & 0.532 & 32.8 & 47.7 \\
-INTERVenE-Enc ($\sigma$-bins) & 0.755 [0.744, 0.765] & 0.454 [0.438, 0.473] & 0.518 & 33.3 & \textbf{45.1} \\
-\textbf{INTERVenE-Enc (KB)}   & \textbf{0.805 [0.795, 0.813]} & 0.527 [0.511, 0.548] & \textbf{0.561} & \textbf{30.8} & 45.9 \\
-INTERVenE-Enc (KB $+$ QA)     & 0.802 [0.793, 0.811] & \textbf{0.535 [0.518, 0.554]} & 0.557 & 30.9 & 46.0 \\
+LogReg                     & 0.751 [0.740, 0.763] & 0.453 [0.434, 0.475] & 0.369 & 47.56 \\
+LogReg $+$ QA              & 0.751 [0.740, 0.762] & 0.450 [0.432, 0.472] & 0.366 & 47.53 \\
+ss-STraTS                  & 0.770 [0.760, 0.781] & 0.475 [0.456, 0.495] & 0.370 & 46.27 \\
+ss-STraTS $+$ QA           & 0.770 [0.760, 0.781] & 0.473 [0.456, 0.494] & 0.360 & 47.48 \\
+INTERVenE-Enc (SAX)        & 0.762 [0.751, 0.773] & 0.467 [0.450, 0.488] & 0.329 & 48.37 \\
+\textbf{INTERVenE-Enc (KB)}   & \textbf{0.803 [0.794, 0.812]} & 0.527 [0.510, 0.548] & \textbf{0.402} & \textbf{45.76} \\
+INTERVenE-Enc (KB $+$ QA)     & 0.801 [0.791, 0.811] & \textbf{0.535 [0.518, 0.555]} & \textbf{0.402} & 45.85 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{kineret_ladder.png}
-\caption{The seven arms, support-weighted at $K = 4$. Shaded rows are the INTERVenE-Enc arms.}
-\label{fig:kineret-ladder}
-\end{figure}
+The architecture transferred. INTERVenE-Enc on knowledge-based abstractions led every arm on AUROC, macro AUPRC and length-of-stay error, at a support-weighted AUPRC of $0.527$ against $0.475$ for the best raw-stream baseline: a paired gain of $0.053$ ($95\%$ CI $0.036$--$0.070$) over ss-STraTS. The KB\,$+$\,QA arm edged it on AUPRC alone, at $0.535$; Section~\ref{sec:eval-kineret-qa} takes that difference up.
 
-The architecture transferred. INTERVenE-Enc on knowledge-based abstractions led every arm on AUROC, best F1 and onset error, at a support-weighted AUPRC of $0.527$ against $0.472$ for the best raw-stream baseline, with non-overlapping intervals. The KB\,$+$\,QA arm edged it on AUPRC alone, at $0.535$; the two are separated by less than their interval width, and Section~\ref{sec:eval-kineret-qa} takes that difference up.
+The raw-stream / abstracted contrast on this ladder is arms~1--4 against arms~5--7: LogReg and ss-STraTS never see the Mediator's KBTA intervals, and when they are paired with QA (arms~2 and~4) the compliance signal enters only as a static block appended to their per-admission features, not as temporal tokens over the interval stream. Only INTERVenE-Enc reads intervals directly, and only arm~7 receives the compliance patterns as temporal tokens the encoder's attention can align with the abstraction sequence. The KB versus ss-STraTS gain is therefore the Kineret analogue of the MIMIC-IV raw-vs-abstracted contrast, and the KB versus SAX gain --- same architecture, same raw data, different abstraction layer --- isolates the knowledge base itself rather than the modeling choice.
 
-The raw-stream / abstracted contrast on this ladder is arms~1--4 against arms~5--7: LogReg and ss-STraTS never see the Mediator's KBTA intervals, and when they are paired with QA (arms~2 and~4) the compliance signal enters only as an aggregated static context vector appended to their per-admission feature block, not as temporal tokens over the interval stream. Only INTERVenE-Enc reads intervals directly, and only arm~7 receives the compliance patterns as temporal tokens the encoder's attention can align with the abstraction sequence. The gap of $+0.055$ AUPRC between INTERVenE-Enc (KB) and ss-STraTS is therefore the Kineret analogue of the MIMIC-IV raw-vs-abstracted contrast, and the gap of $+0.073$ AUPRC between INTERVenE-Enc (KB) and INTERVenE-Enc ($\sigma$-bins) --- same architecture, same raw data, different abstraction layer --- is the analogue of the KarmaLego contrast, isolating the knowledge base itself rather than the modeling choice.
-
-The knowledge base mattered more here than it did on MIMIC-IV. Replacing it with $\sigma$-bins cost $0.073$ AUPRC and dropped the arm to the logistic-regression floor, whereas the same substitution on MIMIC-IV was within noise. On the data the knowledge base was authored for, the clinical knowledge did predictive work rather than only interpretive work. What that does and does not license is taken up in Section~\ref{sec:disc-joint}.
+The knowledge base mattered more here than it did on MIMIC-IV. Replacing it with an automated SAX discretization cost $0.060$ AUPRC ($95\%$ CI $0.046$--$0.076$) and left that arm level with the raw-stream baselines, whereas the analogous $\sigma$-bin substitution on MIMIC-IV was within noise. The advantage persisted when all outcomes were weighted equally. The SAX arm lacks the knowledge base's contextual interpretations and derived complication events as well as its clinical thresholds, so the contrast measures the clinical definitions together with the events they make available. On the data the knowledge base was authored for, the clinical knowledge did predictive work rather than only interpretive work. What that does and does not license is taken up in Section~\ref{sec:disc-joint}.
 
 \subsection{Does the Adherence Signal Help?}
 \label{sec:eval-kineret-qa}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.8\textwidth]{kineret_qa_delta.png}
-\caption{Change from adding the aggregated QA compliance block, per model and metric.}
-\label{fig:kineret-qa-delta}
+\includegraphics[width=\textwidth]{kineret_qa_effect.png}
+\caption{Change in AUPRC from adding QA to the knowledge-based encoder (KB\,$+$\,QA minus KB), in aggregate (A) and per outcome (B), with paired $95\%$ intervals.}
+\label{fig:kineret-qa-effect}
 \end{figure}
 
-Not measurably. Every change sits at the third decimal place with overlapping intervals (Figure~\ref{fig:kineret-qa-delta}). The largest is INTERVenE-Enc's $+0.007$ AUPRC, the only arm that receives the compliance patterns as temporal tokens rather than as context alone.
-
-The model does use them, though. Sparse-transcoder attribution on the QA arm (Figure~\ref{fig:kineret-xai-qa}) puts \texttt{*\_PATTERN} tokens among the top drivers for seven of the eight outcomes: routine glucose monitoring for death and kidney complication, basal-dosage and metformin-continuation patterns for the glycemic endpoints, and reduced basal insulin after hypoglycemia for severe hypoglycemia. The signal is read and assigned weight; it simply does not change the aggregate metrics. Compliance scores are derived deterministically from the same abstractions, so they are close to what the model already extracts for itself --- available and used, but carrying little the interval stream does not.
+Not measurably in aggregate. KB\,$+$\,QA had the highest weighted AUPRC, but its paired advantage over KB was small and uncertain ($0.007$, $95\%$ CI $-0.003$ to $0.018$), macro AUPRC was unchanged, and adding QA to LogReg ($-0.003$) or ss-STraTS ($-0.002$) was equally inconclusive (Figure~\ref{fig:kineret-qa-effect}). Per outcome, adding QA to KB raised the AUPRC point estimate for hyperglycemia ($+0.020$), hypoglycemia and severe hypoglycemia ($+0.014$ each) and kidney complication ($+0.017$); only the hyperglycemia gain survived correction for multiple comparisons ($95\%$ CI $0.005$--$0.035$). Mortality discrimination fell ($-0.036$, $95\%$ CI $-0.056$ to $-0.015$), and severe hyperglycemia changed little.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{kineret_xai_qa.png}
-\caption{Per-token risk drivers for the QA arm, by gradient-decoupled sparse-transcoder attribution over $300$ test patients. Red pushes risk up, blue down. Compliance patterns appear as \texttt{*\_PATTERN} tokens.}
+\includegraphics[width=\textwidth]{kineret_named_attribution.png}
+\caption{Signed mean contributions of selected clinical concepts for the QA arm, by gradient-decoupled sparse-transcoder attribution over $300$ test patients. Red pushes predicted risk up, blue down.}
 \label{fig:kineret-xai-qa}
 \end{figure}
+
+The model does read the compliance patterns. Sparse-transcoder attribution on the QA arm (Figure~\ref{fig:kineret-xai-qa}) found a QA pattern among the top $30$ concepts for every outcome, the highest-ranked one placing between seventh and twenty-fourth; clinical states carried most of the largest contributions. Two examples match the clinical study's findings in direction. An insulin-after-hyperglycemia pattern scored as not met ranked seventh for both hypoglycemia outcomes and pushed predicted risk down, consistent with the higher hypoglycemia and lower severe-hyperglycemia odds found under higher adherence to that recommendation. Routine glucose monitoring was the highest-ranked QA concept for mortality and pushed predicted risk down, consistent with the lower $30$-day mortality associated with adherence to it. Attaching the transcoders left every prediction unchanged, but they explained only part of the variance in each layer's output ($R^2 = 0.396$--$0.514$), which limits how fully the attributions explain individual predictions. Compliance scores are derived deterministically from the same abstractions, so they are close to what the model already extracts for itself --- available and used, but carrying little the interval stream does not.
 
 \subsection{Per-Outcome Results}
 
 \begin{table}[htbp]
 \centering
 \singlespacing
-\caption{Per-outcome AUPRC at $K = 4$, ordered by positive count. LR is logistic regression, ST is ss-STraTS, $\sigma$ is INTERVenE-Enc on $\sigma$-bins, KB and KB$+$QA the knowledge-based arms. AKI, acute kidney injury; MI, myocardial infarction.}
+\caption{Per-outcome AUPRC at $K = 4$, ordered by positive count. LR is logistic regression, ST is ss-STraTS, SAX is INTERVenE-Enc on SAX intervals, KB and KB$+$QA the knowledge-based arms.}
 \label{tab:kineret-per-target}
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrrrrrr}
 \toprule
-Outcome & $n_{+}$ & LR & LR+QA & ST & ST+QA & $\sigma$ & KB & KB+QA \\
+Outcome & $n_{+}$ & LR & LR+QA & ST & ST+QA & SAX & KB & KB+QA \\
 \midrule
-Hyperglycemia         & 1470 & 0.450 & 0.449 & 0.486 & 0.493 & 0.459 & 0.578 & \textbf{0.595} \\
-Severe hyperglycemia  & 1317 & 0.439 & 0.436 & 0.472 & 0.463 & 0.449 & 0.513 & \textbf{0.516} \\
-AKI / kidney complication & 566  & 0.590 & 0.588 & 0.578 & 0.576 & 0.605 & 0.587 & \textbf{0.606} \\
-Death                 & 341  & 0.587 & 0.581 & 0.559 & 0.573 & 0.577 & \textbf{0.645} & 0.609 \\
-Hypoglycemia          & 181  & 0.135 & 0.132 & 0.138 & 0.130 & 0.119 & 0.149 & \textbf{0.163} \\
-Severe hypoglycemia   & 111  & 0.104 & 0.103 & 0.104 & 0.102 & 0.085 & 0.119 & \textbf{0.133} \\
-MI / cardiovascular       & 69   & 0.564 & 0.556 & \textbf{0.583} & 0.508 & 0.295 & 0.568 & 0.500 \\
-Infection             & 37   & 0.067 & 0.064 & 0.076 & 0.077 & 0.067 & 0.058 & \textbf{0.100} \\
+Hyperglycemia         & 1427 & 0.450 & 0.449 & 0.489 & 0.496 & 0.494 & 0.578 & \textbf{0.597} \\
+Severe hyperglycemia  & 1285 & 0.441 & 0.438 & 0.476 & 0.467 & 0.463 & 0.515 & \textbf{0.517} \\
+Kidney complication   & 545  & 0.589 & 0.587 & 0.582 & 0.578 & 0.556 & 0.585 & \textbf{0.602} \\
+Death                 & 329  & 0.584 & 0.578 & 0.552 & 0.570 & 0.609 & \textbf{0.640} & 0.604 \\
+Hypoglycemia          & 178  & 0.137 & 0.133 & 0.142 & 0.132 & 0.136 & 0.152 & \textbf{0.165} \\
+Severe hypoglycemia   & 108  & 0.106 & 0.105 & 0.109 & 0.104 & 0.100 & 0.121 & \textbf{0.134} \\
+MI / cardiovascular   & 66   & 0.573 & 0.567 & \textbf{0.587} & 0.491 & 0.240 & 0.569 & 0.499 \\
+Infection             & 33   & 0.073 & 0.069 & 0.027 & 0.041 & 0.034 & 0.062 & \textbf{0.100} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -539,10 +532,30 @@ Infection             & 37   & 0.067 & 0.064 & 0.076 & 0.077 & 0.067 & 0.058 & \
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{kineret_per_target_auprc.png}
-\caption{Per-outcome AUPRC across the seven arms.}
+\caption{Per-outcome AUPRC for the raw-stream baselines and the knowledge-based arms, with $95\%$ intervals. The dashed line marks outcome prevalence.}
 \label{fig:kineret-per-target}
 \end{figure}
 
-The aggregate ordering was carried by the two frequent glycemic outcomes, where the knowledge-based arms gained most: hyperglycemia $0.578$ against $0.486$ for ss-STraTS, severe hyperglycemia $0.513$ against $0.472$. Death was the only outcome where KB without QA led outright ($0.645$).
+The aggregate ordering was carried by the two frequent glycemic outcomes, where the knowledge-based arms gained most: hyperglycemia $0.578$ against $0.489$ for ss-STraTS, severe hyperglycemia $0.515$ against $0.476$. Death was the only outcome where KB without QA led outright ($0.640$). For kidney and cardiovascular complications the raw-stream models were competitive.
 
-Below roughly $200$ positives the arms stop separating. Infection ($37$ positives), MI / cardiovascular complication ($69$) and severe hypoglycemia ($111$) sit near their prevalence floors throughout, and the single largest swing in the table --- the $\sigma$-bin arm at $0.295$ on MI / cardiovascular complication against $0.564$ for logistic regression --- rests on $69$ events and should not be read as an ordering. Weighting all eight outcomes equally rather than by support lowers every figure --- macro AUPRC runs from $0.332$ to $0.403$ --- but leaves the ranking of the arms unchanged.
+Below roughly $200$ positives the arms stop separating. Infection ($33$ positives), MI / cardiovascular complication ($66$) and severe hypoglycemia ($108$) sit near their prevalence floors throughout, and the single largest swing in the table --- the SAX arm at $0.240$ on MI / cardiovascular complication against $0.573$ for logistic regression --- rests on $66$ events and should not be read as an ordering. Weighting all eight outcomes equally rather than by support lowers every figure --- macro AUPRC runs from $0.329$ to $0.402$ --- and the knowledge-based arms stay on top.
+
+\subsection{Robustness of the Comparison}
+\label{sec:eval-kineret-robustness}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{kineret_window_sensitivity.png}
+\caption{Weighted AUPRC for predictions made from day two to day six, with follow-up through day $14$. Model weights were fixed across cutoffs. Shading indicates $95\%$ intervals.}
+\label{fig:kineret-windows}
+\end{figure}
+
+Four checks bear on whether the ordering above is an artifact of one setting.
+
+\textbf{Observation cutoff.} Evaluated at every daily cutoff from day two to day six, KB outperformed ss-STraTS and SAX at each, with paired intervals for the difference excluding zero (Figure~\ref{fig:kineret-windows}). Later cutoffs select longer admissions and leave less time for an outcome to occur, so the curves compare models within a cutoff, not the value of an extra day of observation. The overall QA gain for KB stayed uncertain at every cutoff; for ss-STraTS, QA improved discrimination at day two ($+0.013$, $95\%$ CI $0.002$--$0.022$).
+
+\textbf{Held-out hospitals.} The KB encoder was refitted six times, each time reserving one hospital for testing and excluding its patients from training entirely. Weighted AUPRC ranged from $0.431$ to $0.539$ across held-out hospitals and AUROC from $0.725$ to $0.829$; at every hospital AUPRC exceeded the reference set by that hospital's outcome prevalences. The hospitals differ in population and outcome mix, so the range does not measure the cost of moving to a new site, and the six refits were too costly to repeat for the baselines.
+
+\textbf{Model size.} The encoder has roughly twenty times the parameters of ss-STraTS. Widening ss-STraTS to a comparable parameter count, under otherwise fixed training settings, lowered its weighted AUPRC from $0.475$ to $0.395$, so matching size alone does not close the gap.
+
+\textbf{Calibration.} Averaged over the eight outcomes, KB's expected calibration error was $0.0122$ against $0.1268$ for ss-STraTS, before any recalibration.
