@@ -1,7 +1,7 @@
 <section id="s2-firth" data-transition="fade" style="display:flex; flex-direction:column; gap:36px; padding:112px 128px 160px; background:#f5f0e8">
   <div style="display:flex; flex-direction:column; gap:12px">
-    <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#a85300">Study 2 · Component screening</p>
-    <h2 style="font-family:Fraunces, Georgia, serif; font-size:64px; font-weight:600; line-height:1.1; color:#1f1a17">Robust predictors track event counts</h2>
+    <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#a85300">Backup · Study 2 component screening</p>
+    <h2 style="font-family:Fraunces, Georgia, serif; font-size:64px; font-weight:600; line-height:1.1; color:#1f1a17">Robust predictors</h2>
   </div>
   <div style="display:flex; flex-direction:row; gap:20px">
     <div style="display:flex; flex-direction:column; flex:1; padding:14px 20px; background:#ffffff; border-left:6px solid #f7941d; border-radius:10px">
@@ -29,7 +29,7 @@
     <img src="/_blob/2084fa3caf15cef3c1f8bcb96f3a3c2e" alt="Ben-Gurion University logo" style="width:24px; height:37px; object-fit:contain">
     <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; color:#6e6359">Ben-Gurion University of the Negev · Shahar Oded</p>
     <div style="flex:1"></div>
-    <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; color:#6e6359">32</p>
+    <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; color:#6e6359">53</p>
   </div>
   <aside>- Question: which individual recommendations are associated with each complication? One model per complication, at cutoffs of 24, 48 and 72 h; adherence and covariates measured only up to the cutoff.<br><br>What Firth is: logistic regression with a small penalty on the likelihood (Jeffreys prior) that pulls estimates away from infinity and removes small-sample bias. Same odds ratios to read, just stable.<br><br>Why we needed it: separation. When a predictor (almost) perfectly splits events from non-events, which happens with rare outcomes and many components, plain maximum likelihood pushes that coefficient to infinity and never converges. That happened for most complications; Firth always gives finite estimates - Row design: positive if the complication first occurs at or after the cutoff, negative if never; admissions with the event before the cutoff are dropped (care cannot cause a pre-existing condition), so event counts fall as the cutoff moves - Correlated predictors pruned, rest standardized.&nbsp;<br><br>Robust = significant with the same sign at all three cutoffs; glucose monitoring left out of glycemic models (it is how those events are detected) - Results: 9 to 34 predictors retained per outcome, 0 to 32 robust, tracking event counts. Mortality (3,130 events) gives 32 robust; six of ten outcomes give none, so the criterion filters noise rather than inventing findings - Face validity: the mortality model recovers age, RDW, BMI, dementia and cardiovascular comorbidity unprompted, and several adherence components rank among its strongest predictors - Across outcomes, insulin after hyperglycemia and admission glucose monitoring recur most; signs can differ between endpoints - These are associations, not effects; the next slides test them with IPTW</aside>
 </section>

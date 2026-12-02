@@ -1,38 +1,50 @@
 <section id="design" data-transition="fade" style="display:flex; flex-direction:column; gap:40px; padding:112px 128px 160px; background:#f5f0e8">
-  <div style="display:flex; flex-direction:column; gap:12px"><p style="font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#a85300">Evaluation design</p><h2 style="font-family:Fraunces, Georgia, serif; font-size:64px; font-weight:600; line-height:1.1; color:#1f1a17">Three studies, three ways of testing the methods</h2></div>
-  <div style="display:flex; flex-direction:row; gap:32px; height:560px">
-    <div style="display:flex; flex-direction:column; gap:14px; flex:1; padding:36px 40px; background:#ffffff; border-radius:20px">
-  <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#2f5d73">Study 1 · MIMIC-IV</p>
-  <p style="font-family:Fraunces, Georgia, serif; font-size:44px; font-weight:600; line-height:1.1; color:#1f1a17">Benchmark and ablations</p>
-  <div style="display:flex; flex-direction:row; gap:14px; align-items:baseline; padding:8px 0 0"><p style="font-family:Fraunces, Georgia, serif; font-size:52px; font-weight:600; line-height:1; color:#1f1a17">57,078</p><p style="font-family:Manrope, Arial, sans-serif; font-size:24px; color:#4a423b">ICU diabetic admissions</p></div>
-  <p style="font-family:Manrope, Arial, sans-serif; font-size:26px; color:#4a423b">vs GRU-D, STraTS, KarmaLego+TPF</p>
-  <p style="font-family:Manrope, Arial, sans-serif; font-size:26px; color:#4a423b">Ablate input, architecture, training</p>
-  <div style="flex:1"></div>
-  <p style="padding:8px 20px; font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; text-align:center; color:#2f5d73; background:#e1eaee; border-radius:999px">IJCAI-27 · submission in 2 weeks</p>
-</div>
-    <div style="display:flex; flex-direction:column; gap:14px; flex:1; padding:36px 40px; background:#ffffff; border-radius:20px">
-  <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#a85300">Study 2 · Kineret</p>
-  <p style="font-family:Fraunces, Georgia, serif; font-size:44px; font-weight:600; line-height:1.1; color:#1f1a17">Guideline adherence in practice</p>
-  <div style="display:flex; flex-direction:row; gap:14px; align-items:baseline; padding:8px 0 0"><p style="font-family:Fraunces, Georgia, serif; font-size:52px; font-weight:600; line-height:1; color:#1f1a17">48,354</p><p style="font-family:Manrope, Arial, sans-serif; font-size:24px; color:#4a423b">admissions, 6 hospitals</p></div>
-  <p style="font-family:Manrope, Arial, sans-serif; font-size:26px; color:#4a423b">QATP adherence, before vs after</p>
-  <p style="font-family:Manrope, Arial, sans-serif; font-size:26px; color:#4a423b">Firth screening, then IPTW</p>
-  <div style="flex:1"></div>
-  <p style="padding:8px 20px; font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; text-align:center; color:#7a3d00; background:#fbe3c4; border-radius:999px">JAMIA · in revision</p>
-</div>
-    <div style="display:flex; flex-direction:column; gap:14px; flex:1; padding:36px 40px; background:#ffffff; border-radius:20px">
-  <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#1f1a17">Study 3 · Kineret</p>
-  <p style="font-family:Fraunces, Georgia, serif; font-size:44px; font-weight:600; line-height:1.1; color:#1f1a17">Transfer and adherence as input</p>
-  <div style="display:flex; flex-direction:row; gap:14px; align-items:baseline; padding:8px 0 0"><p style="font-family:Fraunces, Georgia, serif; font-size:52px; font-weight:600; line-height:1; color:#1f1a17">7</p><p style="font-family:Manrope, Arial, sans-serif; font-size:24px; color:#4a423b">models, day 4</p></div>
-  <p style="font-family:Manrope, Arial, sans-serif; font-size:26px; color:#4a423b">MIMIC configuration, no tuning</p>
-  <p style="font-family:Manrope, Arial, sans-serif; font-size:26px; color:#4a423b">SAX vs KB, each ± guideline QA</p>
-  <div style="flex:1"></div>
-  <p style="padding:8px 20px; font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; text-align:center; color:#4a423b; background:#ece5d9; border-radius:999px">AIIM · submitting soon</p>
-</div>
+  <div style="display:flex; flex-direction:column; gap:12px">
+    <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#a85300">Evaluation design</p>
+    <h2 style="font-family:Fraunces, Georgia, serif; font-size:64px; font-weight:600; line-height:1.1; color:#1f1a17">Three studies</h2>
   </div>
-  <div style="position:absolute; right:128px; bottom:56px; left:128px; height:48px; display:flex; flex-direction:row; gap:16px; align-items:center"><img src="/_blob/2084fa3caf15cef3c1f8bcb96f3a3c2e" alt="Ben-Gurion University logo" style="width:24px; height:37px; object-fit:contain"><p style="font-family:Manrope, Arial, sans-serif; font-size:24px; color:#6e6359">Ben-Gurion University of the Negev · Shahar Oded</p><div style="flex:1"></div><p style="font-family:Manrope, Arial, sans-serif; font-size:24px; color:#6e6359">14</p></div>
-  <aside>- Each study evaluates the methods from the previous section in a different mode, and each is its own paper
-- Study 1: 57,078 MIMIC admissions, 6 outcomes, observe 48 h, four reimplemented baselines, bootstrap CIs; ablations of input, architecture and training recipe
-- Study 2: 48,354 admissions, before vs after, Firth screening then IPTW
-- Study 3: seven models on Kineret at day 4, MIMIC configuration, no tuning
-- Papers: IJCAI-27 submission in two weeks; JAMIA after a first review, in revision; AIIM to be submitted in the coming weeks</aside>
+  <div style="height:560px; display:flex; flex-direction:row; gap:32px">
+    <div style="display:flex; flex-direction:column; gap:14px; flex:1; padding:36px 40px; background:#ffffff; border-radius:20px">
+      <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#2f5d73">Study 1 · MIMIC-IV</p>
+      <p style="font-family:Fraunces, Georgia, serif; font-size:44px; font-weight:600; line-height:1.1; color:#1f1a17">Benchmark and ablations</p>
+      <div style="display:flex; flex-direction:row; gap:14px; align-items:baseline; padding:8px 0 0">
+        <p style="font-family:Fraunces, Georgia, serif; font-size:52px; font-weight:600; line-height:1; color:#1f1a17">57,078</p>
+        <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; color:#4a423b">ICU diabetic admissions</p>
+      </div>
+      <p style="font-family:Manrope, Arial, sans-serif; font-size:26px; color:#4a423b">vs GRU-D, STraTS, KarmaLego+TPF</p>
+      <p style="font-family:Manrope, Arial, sans-serif; font-size:26px; color:#4a423b">Ablate input, architecture, training</p>
+      <div style="flex:1"></div>
+      <p style="padding:8px 20px; font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; text-align:center; color:#2f5d73; background:#e1eaee; border-radius:256px">IJCAI-27 · submission in 2 weeks</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:14px; flex:1; padding:36px 40px; background:#ffffff; border-radius:20px">
+      <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#a85300">Study 2 · Kineret</p>
+      <p style="font-family:Fraunces, Georgia, serif; font-size:44px; font-weight:600; line-height:1.1; color:#1f1a17">Guideline adherence in practice</p>
+      <div style="display:flex; flex-direction:row; gap:14px; align-items:baseline; padding:8px 0 0">
+        <p style="font-family:Fraunces, Georgia, serif; font-size:52px; font-weight:600; line-height:1; color:#1f1a17">48,354</p>
+        <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; color:#4a423b">admissions, 6 hospitals</p>
+      </div>
+      <p style="font-family:Manrope, Arial, sans-serif; font-size:26px; color:#4a423b">QATP adherence, before vs after</p>
+      <p style="font-family:Manrope, Arial, sans-serif; font-size:26px; color:#4a423b">Firth screening, then IPTW</p>
+      <div style="flex:1"></div>
+      <p style="padding:8px 20px; font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; text-align:center; color:#7a3d00; background:#fbe3c4; border-radius:256px">JAMIA · in revision</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:14px; flex:1; padding:36px 40px; background:#ffffff; border-radius:20px">
+      <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#1f1a17">Study 3 · Kineret</p>
+      <p style="font-family:Fraunces, Georgia, serif; font-size:44px; font-weight:600; line-height:1.1; color:#1f1a17">Transfer and adherence as input</p>
+      <div style="display:flex; flex-direction:row; gap:14px; align-items:baseline; padding:8px 0 0">
+        <p style="font-family:Fraunces, Georgia, serif; font-size:52px; font-weight:600; line-height:1; color:#1f1a17">7</p>
+        <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; color:#4a423b">models, day 4</p>
+      </div>
+      <p style="font-family:Manrope, Arial, sans-serif; font-size:26px; color:#4a423b">SAX vs KB, each ± guideline QA</p>
+      <div style="flex:1"></div>
+      <p style="padding:8px 20px; font-family:Manrope, Arial, sans-serif; font-size:24px; font-weight:700; text-align:center; color:#4a423b; background:#ece5d9; border-radius:256px">AIIM · submitting soon</p>
+    </div>
+  </div>
+  <div style="position:absolute; right:128px; bottom:56px; left:128px; height:48px; display:flex; flex-direction:row; gap:16px; align-items:center">
+    <img src="/_blob/2084fa3caf15cef3c1f8bcb96f3a3c2e" alt="Ben-Gurion University logo" style="width:24px; height:37px; object-fit:contain">
+    <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; color:#6e6359">Ben-Gurion University of the Negev · Shahar Oded</p>
+    <div style="flex:1"></div>
+    <p style="font-family:Manrope, Arial, sans-serif; font-size:24px; color:#6e6359">14</p>
+  </div>
+  <aside>- Each study evaluates the methods from the previous section in a different mode, and each is its own paper - Study 1: 57,078 MIMIC admissions, 6 outcomes, observe 48 h, four reimplemented baselines, bootstrap CIs; ablations of input, architecture and training recipe - Study 2: 48,354 admissions, before vs after, Firth screening then IPTW - Study 3: seven models on Kineret at day 4, MIMIC configuration, no tuning - Papers: IJCAI-27 submission in two weeks; JAMIA after a first review, in revision; AIIM to be submitted in the coming weeks</aside>
 </section>

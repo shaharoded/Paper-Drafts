@@ -1,12 +1,26 @@
 {
   "v": 4,
+  "cover": "cover",
   "createdOnFiles": {
-    "v": 1,
-    "at": "2026-12-01T12:00:00Z"
+    "at": "2026-12-01T12:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "fraunces": {
+      "family": "Fraunces",
+      "href": "https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap"
+    },
+    "manrope": {
+      "family": "Manrope",
+      "href": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap"
+    }
   },
   "lists": "css",
-  "title": "Thesis Defense: INTERVenE and Inpatient Diabetes Guideline Adherence",
-  "cover": "cover",
   "order": [
     "cover",
     "roadmap",
@@ -39,7 +53,6 @@
     "s2-trend",
     "s2-hospitals",
     "s2-mortality",
-    "s2-firth",
     "s2-components",
     "s2-iptw",
     "s2-iptw-comp",
@@ -61,6 +74,7 @@
     "s1-supp-ar",
     "s1-supp-cap",
     "s1-supp-f1",
+    "s2-firth",
     "s2-supp",
     "s3-supp-windows",
     "s3-supp-loo",
@@ -68,21 +82,29 @@
     "s3-supp-robust"
   ],
   "sections": {
+    "backup": {
+      "description": "Backup slides for questions: supplementary ablation trails, capacity, F1/calibration, robustness.",
+      "start": "variants"
+    },
+    "closing": {
+      "description": "Contributions, take-aways, limitations, papers and thanks.",
+      "start": "d-contrib"
+    },
+    "evaluation": {
+      "description": "Evaluation design: three studies, three papers.",
+      "start": "design"
+    },
     "intro": {
       "description": "Title and roadmap.",
       "start": "cover"
-    },
-    "motivation": {
-      "description": "Why inpatient diabetes, and the research questions.",
-      "start": "m-burden"
     },
     "methods": {
       "description": "Computational methods: pipeline, temporal abstraction and the KB, INTERVenE from embedding to prediction, explanations, guideline assessment.",
       "start": "d-methods"
     },
-    "evaluation": {
-      "description": "Evaluation design: three studies, three papers.",
-      "start": "design"
+    "motivation": {
+      "description": "Why inpatient diabetes, and the research questions.",
+      "start": "m-burden"
     },
     "study1": {
       "description": "Study 1: benchmark and ablations on MIMIC-IV (IJCAI-27).",
@@ -95,29 +117,7 @@
     "study3": {
       "description": "Study 3: transfer to Kineret and adherence as model input (AIIM).",
       "start": "d-s3"
-    },
-    "closing": {
-      "description": "Contributions, take-aways, limitations, papers and thanks.",
-      "start": "d-contrib"
-    },
-    "backup": {
-      "description": "Backup slides for questions: supplementary ablation trails, capacity, F1/calibration, robustness.",
-      "start": "variants"
     }
   },
-  "faces": {
-    "fraunces": {
-      "family": "Fraunces",
-      "href": "https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&display=swap"
-    },
-    "manrope": {
-      "family": "Manrope",
-      "href": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap"
-    },
-    "jetbrains-mono": {
-      "family": "JetBrains Mono",
-      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap"
-    }
-  },
-  "designSystems": []
+  "title": "Thesis Defense: INTERVenE and Inpatient Diabetes Guideline Adherence"
 }
