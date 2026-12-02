@@ -2,8 +2,8 @@
 % order the structure guide prescribes: Summary, Contributions, Limitations,
 % Future Work, Conclusions.
 This chapter summarizes what the thesis found, states what it contributes, sets
-out the limitations that qualify those contributions, sketches the natural
-extensions the work opens up, and closes with the conclusions.
+out the limitations that qualify those contributions together with the work
+that would address each, sketches the extensions the work opens up, and closes with the conclusions.
 Sections~\ref{sec:disc-methodological}--\ref{sec:disc-joint} are the summary
 and discussion: the methodological study, the clinical study, and what the two
 say together.
@@ -109,27 +109,33 @@ exposure and as model input.
 
 \subsection{The Representation}
 
-The central limitation is intrinsic to the representation. The KBTA layer is only as expressive as the knowledge base behind it: a concept with no abstraction rule is simply absent from the model input. Extending INTERVenE to a new disease, population, or care setting therefore requires authoring a new knowledge base rather than retraining on new labels --- an expert-driven process, and substantially more laborious than adapting an end-to-end model.
+The central limitation is intrinsic to the representation. The KBTA layer is only as expressive as the knowledge base behind it: a concept with no abstraction rule is simply absent from the model input. Extending INTERVenE to a new disease, population, or care setting therefore requires authoring a new knowledge base rather than retraining on new labels --- an expert-driven process, and substantially more laborious than adapting an end-to-end model. Where no knowledge base exists, an automated discretization is the fallback; the $\sigma$-bin arm shows it costs little on MIMIC-IV, and a cohort-tuned variant would likely narrow the gap that remained on Kineret.
 
 A related limit is granularity. Rule-based abstraction deliberately collapses clinically equivalent values, so glucose of $250$ and of $600$\,mg/dL both map to severe hyperglycemia. The $\sigma$-bin ablation shows this costs little predictively, which is a reassurance about the architecture rather than about the knowledge base.
 
 A third bound on the representation is data density. MIMIC-IV is ICU data with dense physiological sampling; Kineret is inpatient hospital data at medium density; both feed the model a continuous stream of interval tokens arriving over the observation window. The architecture is built on that assumption --- attention is applied over an interval sequence, and Time2Vec plus RoPE encode continuous elapsed time between tokens. Transferring from MIMIC-IV density to Kineret density, roughly half an order of magnitude sparser, was tested here and did not degrade the architecture's ordering. Transferring further, to community or ambulatory data where records are visit summaries rather than a token stream --- monthly or quarterly rather than hourly, and where a single admission or clinic day is a point in a longer sparse timeline rather than the whole observation window --- was not tested, and the architecture is not expected to apply as-is: there would no longer be a dense sequence for attention to weight, and the interval-token contract would need to be replaced by a visit-level or aggregation-based one, effectively a different model. The transferability claim of this thesis therefore covers the movement from high-density ICU data to medium-density inpatient data, and does not extend to low-density longitudinal community data.
 
-Beyond the representation, the methodological study evaluates one MIMIC-IV cohort. External validation, subgroup fairness across demographics and care settings, and attribution stability across random initializations all remain open. Reported intervals are patient-level bootstraps, not multi-seed variance: full training takes roughly $8$--$12$ hours for the encoder and over $24$ for the decoder on a single device, which put multi-seed sweeps out of reach. The intervals therefore describe sampling uncertainty for the model that was trained, not the variability of the procedure that produced it.
+Beyond the representation, the methodological study evaluates one MIMIC-IV cohort. External validation, subgroup fairness across demographics and care settings, and attribution stability across random initializations all remain open. Reported intervals are patient-level bootstraps, not multi-seed variance: full training takes roughly $8$--$12$ hours for the encoder and over $24$ for the decoder on a single device, which put multi-seed sweeps out of reach. The intervals therefore describe sampling uncertainty for the model that was trained, not the variability of the procedure that produced it. External validation is best addressed by pretraining across hospital networks and fine-tuning per site, which would also test whether the knowledge base's cohort-specific advantage survives transfer.
+
+The attribution results are a demonstration rather than a study. The thesis shows that explanations resolve to named clinical concepts, but it does not compare their quality against those of a non-semantic vocabulary. The claim that semantic vocabularies give clinically better explanations at no cost in accuracy is therefore argued rather than measured; judging the same $\sigma$-bin contrast on interpretability, with clinicians as raters, would test it directly.
 
 \subsection{The Clinical Study}
 
-The design is observational and none of the estimates is a causal effect. Weighting balances measured covariates only; unmeasured factors cannot be excluded, and two matter especially --- real-time illness severity, and decisions to limit or de-escalate treatment.
+The design is observational and none of the estimates is a causal effect. Weighting balances measured covariates only; unmeasured factors cannot be excluded, and two matter especially --- real-time illness severity, and decisions to limit or de-escalate treatment. Only a prospective study can say whether surfacing these scores to a treating team changes practice, and whether changed practice changes outcomes.
 
 The mortality analyses divide by exposure definition, and the division is worth being explicit about. The component-level and propensity-weighted models score adherence over a fixed early-admission window, so exposure strictly precedes outcome. The adjusted estimate instead averages adherence over the whole admission and is descriptive: because $30$-day mortality is predominantly an end-of-admission event, and guideline-concordant management is frequently de-escalated in patients on a deteriorating trajectory, that average incorporates the period immediately preceding death, where adherence may reflect the course of care rather than determine it. Dichotomizing at the median, as weighting requires, additionally discards dose-response information and costs power.
 
 Adherence and outcomes were ascertained during the same hospitalization, and detecting a glycemic event depends on glucose being measured. Routine monitoring was therefore excluded from the glycemic models, but residual detection effects may remain for other monitoring recommendations --- visibly so for admission monitoring, which appears associated with \emph{higher} recorded hyperglycemia and is reported as an ascertainment artifact rather than as harm.
 
-The pre--post comparison is uncontrolled, so secular trends in inpatient care cannot be separated from the implementation itself. The non-mortality models do not account for the competing risk of death, which biases those endpoints conservatively. The findings come from adult inpatients in Israeli general hospitals under a single national guideline, so both the adherence levels and the components that proved most consequential may differ elsewhere. Finally, the data are assembled from admissions rather than from a longitudinal record: ascertaining eligibility and glycemic outcomes from measurements rather than diagnosis codes limits the damage, but the comorbidity score and the proportion of hyperglycemic admissions carrying a documented diagnosis are both likely understated.
+The pre--post comparison is uncontrolled, so secular trends in inpatient care cannot be separated from the implementation itself.
+
+The overall adherence score averages recommendations with equal weight, so a critical requirement counts the same as a peripheral one. The component-level analyses do not depend on this, but the admission-level score does. The quality-assessment literature instead aggregates up a weighted tree that mirrors the guideline's plan structure, which would let the score reflect clinical priority rather than count.
+
+The non-mortality models do not account for the competing risk of death, which biases those endpoints conservatively. The findings come from adult inpatients in Israeli general hospitals under a single national guideline, so both the adherence levels and the components that proved most consequential may differ elsewhere. Finally, the data are assembled from admissions rather than from a longitudinal record: ascertaining eligibility and glycemic outcomes from measurements rather than diagnosis codes limits the damage, but the comorbidity score and the proportion of hyperglycemic admissions carrying a documented diagnosis are both likely understated.
 
 \subsection{Limits Common to Both}
 
-Two further limits cut across the thesis. The knowledge base is portable in
+Three further limits cut across the thesis. The knowledge base is portable in
 principle because it names clinical concepts rather than dataset columns, but
 landing it on a new source still costs a concept index: Kineret carried no
 mapping to an international coding system at the time of this work, so roughly
@@ -146,35 +152,35 @@ patient approaches death, when guideline-concordant management is deliberately
 de-escalated, which is why the mortality analyses that carry weight score
 adherence over a fixed early window rather than over the whole admission.
 
+Finally, adherence entered the prediction models in a single form: the mean
+score per pattern over the observation window. The near-null aggregate
+result is a statement about that encoding. Richer ones --- the per-day
+profile, or the compliance trajectory as a sequence of tokens --- were not
+tried, so whether a quality-of-care signal helps prediction remains open.
+
 \section{Future Work}
 \label{sec:future-work}
 
-Several directions follow from the thesis but were not pursued in it. Some
-address the limitations named above directly; others are extensions the work
-opens up rather than repairs.
+Several of the limitations above already name the work that would address
+them: equal-weight aggregation, external validation through cross-cohort
+pretraining, richer adherence encodings, a measured comparison of
+explanation quality, and prospective evaluation. They are collected here
+briefly, followed by the directions that extend the work rather than repair
+it.
 
-\textbf{Weighted aggregation up the guideline hierarchy.} Recommendations are
-currently averaged with equal weight, so a critical requirement counts the
-same as a peripheral one. The quality-assessment literature aggregates up a
-weighted tree mirroring the guideline's plan structure; adopting that would
-let the overall score reflect clinical priority rather than mere count.
+\textbf{Repairs.} Aggregating adherence up a weighted guideline tree rather
+than by equal weight. Pretraining across hospital networks and fine-tuning
+per site, in the spirit of HEART \citep{huang2024heart}, which would also
+open fine-tuning to other diseases and care settings. Feeding adherence to
+the model as a per-day profile or a compliance trajectory rather than as a
+mean. Judging the semantic and $\sigma$-bin vocabularies on explanation
+quality, not only on accuracy. And a prospective study of whether surfacing
+the scores changes practice and outcomes.
 
-\textbf{Cross-cohort pretraining.} Both Kineret models were trained from
-scratch so that architecture and initialization would not be confounded. A
-model pretrained across hospital networks and fine-tuned per site is the
-natural route to something robust rather than fitted to one source, and it
-would test whether the knowledge base's cohort-specific advantage survives
-transfer. Building a large pretrained artifact in the spirit of HEART
-\citep{huang2024heart} would open fine-tuning to other diseases and care
-settings, and would be a step toward a general-purpose clinical
-representation over interval data.
-
-\textbf{Adherence as a model input at scale.} The null result here was
-measured on one cohort, at one evaluation window, with adherence entering as
-a mean per pattern. Richer encodings --- the per-day profile rather than its
-mean, or the compliance trajectory as a sequence --- were not tried, and
-whether a quality-of-care signal helps prediction is not settled by a single
-aggregation.
+\textbf{Probabilistic refinements of the compliance score.} The two
+additions discussed in Section~\ref{sec:disc-fuzzy}: accounting for
+undocumented actions, and setting membership-function breakpoints from
+outcome-risk curves fitted on a separate cohort.
 
 \textbf{Mining candidate recommendations.} Because each recommendation is
 declared externally as a pattern rather than implemented in analysis code,
@@ -197,19 +203,6 @@ the architecture on another interval domain such as industrial failure
 prediction or process monitoring, would move the claim from architecture
 engineering toward the representation question: why interval representations
 work, and when they are worth their cost.
-
-\textbf{Explainability as the primary object.} The attribution work here is
-a demonstration rather than a study. A systematic comparison of explanation
-quality between a semantic interval vocabulary and a non-semantic one --- the
-same $\sigma$-bin contrast, judged on interpretability rather than accuracy
---- would test the central claim directly: that semantic vocabularies produce
-clinically meaningful explanations at no cost in predictive performance.
-
-\textbf{Prospective evaluation.} Everything in this thesis is retrospective.
-The measurement instrument is automated, component-level, and transferable,
-but whether surfacing these scores to a treating team changes practice ---
-and whether changed practice changes outcomes --- is a question only a
-prospective study can answer.
 
 \section{Conclusions}
 \label{sec:conclusions}
@@ -239,7 +232,7 @@ knowledge base was written for, the same substitution cost real accuracy, and
 the two results bound each other rather than settling the question. That the measured adherence signal barely moves the aggregate metrics is not
 a failure of the measurement but what one should expect of a summary of
 intervals the model already reads; the small residual per-outcome lift ---
-1--4 pp on the complications the guideline was written for, and only in the
+1--4 percentage points (pp) on the complications the guideline was written for, and only in the
 architecture whose attention can weight compliance patterns per outcome ---
 is exactly the pattern the design was set up to detect. Whether following
 the guideline matters clinically is a separate question, which the

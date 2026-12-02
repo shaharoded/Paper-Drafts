@@ -3,12 +3,12 @@ This appendix gives the operational definitions of every predicted and analyzed 
 \section{MIMIC-IV: Target Complications}
 \label{app:outcomes-mimic}
 
-All six targets are defined directly from physiological measurements rather than from diagnosis codes, so that each carries a precise onset time. They are evaluated over the $48$--$336$\,h prediction window.
+All six targets are defined directly from physiological measurements rather than from diagnosis codes, so that each carries a precise onset time. They are evaluated over the $48$--$336$\,h prediction window. Each is an event of the knowledge base (Table~\ref{tab:kb-dictionary}), and glucose values outside $20$--$1{,}200$\,mg/dL are discarded as invalid before any rule applies.
 
 \begin{itemize}
-\item \textbf{Hyperglycemia} --- a glucose measurement $\ge 250$\,mg/dL, or a glucose measurement $\ge 180$\,mg/dL with a prior measurement also $\ge 180$\,mg/dL (recurrent).
+\item \textbf{Hyperglycemia} --- a glucose measurement $\ge 250$\,mg/dL, or a glucose measurement $\ge 180$\,mg/dL whose preceding measurement, within $24$ hours, was also $\ge 180$\,mg/dL (recurrent).
 \item \textbf{Severe hyperglycemia} --- a single glucose measurement $\ge 250$\,mg/dL.
-\item \textbf{Hypoglycemia} --- a glucose measurement $\le 54$\,mg/dL, or a glucose measurement $\le 70$\,mg/dL with a prior measurement between $20$ and $70$\,mg/dL (recurrent).
+\item \textbf{Hypoglycemia} --- a glucose measurement $\le 54$\,mg/dL, or a glucose measurement $\le 70$\,mg/dL whose preceding measurement, within $24$ hours, was also $\le 70$\,mg/dL (recurrent).
 \item \textbf{Severe hypoglycemia} --- a single glucose measurement $\le 54$\,mg/dL.
 \item \textbf{Kidney complication (acute kidney injury)} --- a serum creatinine measurement $\ge 4.0$\,mg/dL (AKI stage-3 criterion), or a serum creatinine measurement $\ge 2.0$ times the baseline creatinine recorded at admission (AKI stage-2$+$ criterion).
 \item \textbf{Death} --- the patient's recorded time of death, covering in-hospital mortality and $30$-day post-discharge mortality where linked via state death records.
@@ -19,20 +19,24 @@ Deriving labels from timestamped measurements rather than administrative codes m
 \section{Kineret: Analyzed Complications}
 \label{app:outcomes-kineret}
 
-Ten complications are evaluated on the clinical cohort. All are emitted as abstractions by the same engine that scores adherence, and they differ only in where the underlying logic is evaluated.
+Ten complications are evaluated on the clinical cohort. All are emitted as events by the same engine and knowledge base used on MIMIC-IV (Table~\ref{tab:kb-dictionary}), and they differ only in where the underlying logic is evaluated.
 
-Derived by the engine directly from measurements:
+Derived by the engine directly from measurements, with the same definitions as on MIMIC-IV (Section~\ref{app:outcomes-mimic}):
 
 \begin{itemize}
-\item \textbf{Hyperglycemia} and \textbf{severe hyperglycemia} --- from glucose values, using a parameterized concept that separates a sustained state from an isolated reading.
-\item \textbf{Hypoglycemia} and \textbf{severe hypoglycemia} --- likewise from glucose values.
-\item \textbf{Inpatient acute kidney injury (AKI)} --- from serum creatinine and its ratio to baseline, defined as stage $2$ or above so that stage-$1$ fluctuation does not qualify.
+\item \textbf{Hyperglycemia} --- a glucose measurement $\ge 250$\,mg/dL, or two consecutive measurements $\ge 180$\,mg/dL within $24$ hours.
+\item \textbf{Severe hyperglycemia} --- a glucose measurement $\ge 250$\,mg/dL.
+\item \textbf{Hypoglycemia} --- a glucose measurement $\le 54$\,mg/dL, or two consecutive measurements $\le 70$\,mg/dL within $24$ hours.
+\item \textbf{Severe hypoglycemia} --- a glucose measurement $\le 54$\,mg/dL.
+\item \textbf{Inpatient acute kidney injury (AKI)} --- serum creatinine $\ge 4.0$\,mg/dL or $\ge 2.0$ times the admission baseline, as on MIMIC-IV, i.e.\ stage $2$ or above so that stage-$1$ fluctuation does not qualify. On Kineret the event additionally fires on a coded kidney complication, which the MIMIC-IV extract does not carry.
 \end{itemize}
 
-Precomputed during data preparation and supplied to the engine as primitive concepts, which it re-emits as complication events:
+Computed during data preparation \citep{kineret-etl-github} and supplied to the engine as primitive concepts, which it re-emits as complication events. Each combines several concept types over its own temporal windows:
 
 \begin{itemize}
-\item \textbf{Ketoacidosis}, \textbf{infection}, and \textbf{hyperosmolality} --- each requiring multi-step logic that combines several concept types over their own temporal windows.
+\item \textbf{Ketoacidosis} --- a coded diagnosis of ketoacidosis, or a blood pH $\le 7.3$ with a bicarbonate $\le 10$\,mmol/L within $\pm 24$ hours and intravenous insulin given within $\pm 6$ hours of the pH draw.
+\item \textbf{Hyperosmolality} --- a coded diagnosis of hyperosmolality, or a glucose measurement $\ge 600$\,mg/dL whose effective osmolality, $2\,\mathrm{Na} + \mathrm{glucose}/18$ using the nearest sodium within $\pm 6$ hours, is $\ge 320$\,mOsm/kg, excluding readings within $\pm 6$ hours of an acidosis event so that ketoacidosis is not counted twice.
+\item \textbf{Infection} --- a measurement trigger (fever onset: at least two temperatures $\ge 37.8\,^\circ$C with none above $37.7\,^\circ$C in the preceding $48$ hours; or a white-cell count $\ge 11$ or $\le 4 \times 10^3/\mu$L, or a neutrophil count $\le 1.5 \times 10^3/\mu$L, after a normal value in the preceding $48$ hours), confirmed by a blood or urine culture or chest X-ray within $\pm 24$ hours and by an antibiotic administered after that test and within $72$ hours of the trigger. Triggers within $72$ hours of an accepted episode are merged into it.
 \item \textbf{Inpatient myocardial infarction (MI)} --- requiring evidence of an ischemic cardiac event together with a troponin level of at least $600$, so that coded cardiac history unaccompanied by biochemical evidence of acute injury does not qualify.
 \end{itemize}
 

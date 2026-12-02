@@ -64,6 +64,13 @@ Nothing restricts the approach to recommendations a guideline already contains. 
 
 One aspect of the pre/post comparison serves as a validation of the QA measurement instrument in its own right. The recommendations that were already near-universally implemented before the national release stayed near-universal after it, and the recommendations that were poorly implemented before it stayed poorly implemented after it. If the measurement mechanism had drifted --- if the same behaviour scored differently under the two Mediator runs --- the pre/post contrast would have shifted uniformly across recommendations rather than sparing the ones that were already at ceiling. That the ceiling recommendations do not move is a sanity check on the QA methodology as much as it is a finding about implementation.
 
+\subsection{Why a Graded Score Rather Than a Probability}
+\label{sec:disc-fuzzy}
+
+A natural question is whether the fuzzy compliance score could be replaced by a probability, or improved by one. The two answer different questions. A membership function measures \emph{degree}: insulin given $8$ hours after a hyperglycemic reading is half on time. A probability measures \emph{uncertainty}: how likely it is that something is true. Here the action and its timing are read from the record, so nothing is uncertain except how far the action falls from what the guideline asks. Estimating a probability of compliance would also need ground-truth labels of compliant care, and none exist --- the guideline is itself the definition. The fuzzy score is fixed by the guideline alone, independent of any outcome, and that independence is what lets it serve as the exposure in the outcome analyses without circularity.
+
+Probability could still refine the score in two places. First, documentation: a dose may have been given but not recorded, so a low score partly reflects missing data rather than missing care, and a model of documentation completeness could separate the two. Second, the trapezoid breakpoints are expert choices; outcome-risk curves, such as the risk of a complication as a function of insulin delay, could set them from evidence instead. That second route ties the measure to outcomes, so it would have to be fitted on a separate cohort to keep the outcome analysis free of circularity.
+
 \section{What the Two Studies Say Together}
 \label{sec:disc-joint}
 

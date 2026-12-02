@@ -31,6 +31,15 @@ Total                       & 174 & \\
 \end{tabular}
 \end{table}
 
+\section{The Abstraction Dictionary}
+\label{app:kb-dictionary}
+
+The definitions of every abstraction are given by the TAK files themselves, which the engine validates and executes; the Mediator also exports the whole repository as a single table (\texttt{TAKRepository.export\_metadata()}), one row per unit, with its parents, thresholds, persistence and windows \citep{mediator-github}. Table~\ref{tab:kb-dictionary} is generated from that export (by \path{tools/kb_dictionary.py} in the thesis sources), so its numbers are those of the code rather than a transcription.
+
+The $72$ raw and parameterized raw concepts are the input vocabulary and carry no logic of their own beyond a valid value range. They comprise $32$ measurements (laboratory values, vital signs, weight and body mass index, and five derived quantities: the creatinine ratio and rise relative to the admission baseline, glucose relative to the patient's baseline glucose, and two consecutive-reading glucose filters); $23$ drug administrations (insulin by type, antidiabetic agents, metformin and SGLT2 inhibitors at home and in hospital, and the antibiotics, steroids, heparin and electrolyte treatments that mark acute care); four procedures (blood and urine cultures, chest X-ray, dialysis); admission, discharge and meal markers; the diabetes diagnosis and three glucose-range transition markers; and six complications that are either recorded (death) or computed during data preparation (Appendix~\ref{app:outcomes-kineret}). The $14$ local and global pattern units encode the guideline recommendations of Section~\ref{app:kb-patterns}. The remaining $88$ derived abstractions --- states, trends, events and contexts --- are those the model reads and the patterns are built on, and are listed in full below.
+
+\input{content/appendices/appendix_kb_dictionary}
+
 The Kineret concept index --- roughly $1{,}500$ local hospital codes mapped onto the concepts named above --- is not reproduced in-line here. It is a site-specific lookup and the pipeline input described in Section~\ref{sec:method-preprocessing} rather than a result, but it is published alongside the Kineret ETL pipeline that consumes it \citep{kineret-etl-github} under \path{index/}, split into \path{cohort_filters/} for the concept-id lists that define patient inclusion and \path{explorations/} for the code-to-concept mappings themselves, grouped by target table (\path{clinical_events/}, \path{drug_exposure/}, \path{measurement/}). The same repository carries the ETL code that turns the OMOP extract into the Mediator input consumed by the pipeline.
 
 \section{Assessed Guideline Recommendations}
