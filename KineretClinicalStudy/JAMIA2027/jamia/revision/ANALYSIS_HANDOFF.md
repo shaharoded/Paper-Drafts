@@ -2,7 +2,7 @@
 
 Manuscript `amiajnl-2026-021137` · Working record updated 5 December 2026.
 
-Use this file to find the evidence behind each reviewer response. The [response draft](RESPONSE_TO_REVIEWERS.md) is the journal-facing document. The [work plan](REVISION_PLAN.md) records the proposed analyses. The [results folder](results/README.md) identifies the supplied VM output and its provenance.
+Use this file to find the evidence behind each reviewer response. The [original JAMIA decision letter](JAMIA_DECISION_LETTER.txt) preserves the editor and reviewer comments, with the private submission link redacted. The [response draft](RESPONSE_TO_REVIEWERS.md) is the journal-facing document. The [work plan](REVISION_PLAN.md) records the proposed analyses. The [results folder](results/README.md) identifies the supplied VM output and its provenance.
 
 ## Analyses to use
 

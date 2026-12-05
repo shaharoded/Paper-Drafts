@@ -1,0 +1,120 @@
+17-Nov-2026
+
+Dear Mr. Oded:
+
+Manuscript ID amiajnl-2026-021137 entitled "Automated, Component-Level Assessment of a National Inpatient Diabetes Guideline: Adherence and Its Association with Hospitalization Complications Across Six Hospitals" which you submitted to the Journal of the American Medical Informatics Association, has been reviewed.  The comments of the reviewer(s) are included at the bottom of this letter.
+
+The reviewer(s) recommend major revisions to your manuscript so it can be re-considered for peer review. A request for revision does not imply eventual acceptance.
+
+To revise your manuscript, log into https://mc.manuscriptcentral.com/jamia and enter your Author Center, where you will find your manuscript title listed under "Manuscripts with Decisions."  Under "Actions," click on "Create a Revision."  Your manuscript number has been appended to denote a revision.
+
+Please check that all author names are correctly entered as this will be the name displayed in any PubMed search.
+
+You may also click the below link to start the revision process (or continue the process if you have already started your revision) for your manuscript. If you use the below link you will not be required to login to ScholarOne Manuscripts.
+
+*** PLEASE NOTE: This is a two-step process. After clicking on the link, you will be directed to a webpage to confirm. ***
+
+[Private ScholarOne revision link redacted]
+
+
+You will be unable to make your revisions on the originally submitted version of the manuscript.  Instead, revise your manuscript using a word processing program and save it on your computer.  Please also highlight the changes to your manuscript within the document by using the "track changes" mode in MS Word or by using highlighted or red text. You will need to submit this marked or tracked copy as a "Revised Manuscript Marked Copy" when you submit your revision. You will also need to upload a clean, final copy of your manuscript as the "Main Document" file.
+
+Once the revised manuscript is prepared, you can upload it and submit it through your Author Center.
+
+When submitting your revised manuscript, you should also respond to the comments made by the associate editor and by the reviewer(s) in the space provided in the submission form, or by attaching a separate file where indicated. This point-by-point response to their comments should describe any steps taken to address their concerns, as well as any other changes made to the manuscript during revision. In order to expedite the processing of this revised manuscript, please be as specific as possible in your response.
+
+JAMIA offers authors the opportunity to publish either a video or graphical abstract that illustrates the content of an article. This image can contain text such as labels, but does not have a figure legend. There are no costs to add these features to an article.
+
+IMPORTANT:  Your original files are available to you when you upload your revised manuscript.  Please delete any redundant files before completing the submission.
+
+Because we are trying to facilitate timely publication of manuscripts submitted to the Journal of the American Medical Informatics Association, your revised manuscript should be submitted by 17-Dec-2026.  If it is not possible for you to submit your revision by this date, we may have to consider your paper as a new submission.  Please contact the editorial office at jamia.editorialoffice@jjeditorial.com if you know you will need more time. In the case of any delays, please communicate directly with the Editorial Office.
+
+I hope you will find the comments useful. Again, please do not hesitate to email the Editorial Office if you have any questions during the revision or submission process.
+
+Respectfully,
+Dr. Suzanne Bakken
+Editor in Chief, the Journal of the American Medical Informatics Association
+
+
+Comments from a senior member of the editorial team:
+
+Associate Editor
+Comments to the Author:
+Reviewers agree that this manuscript may be of interest to journal readers. However, there are several important concerns that need to be addressed for manuscript to be considered more strongly, as described in reviewer comments. Most significantly, it will be essential to address issues of control group for the pre-post comparison (Reviewer #2 comment #1) and validation of adherence scores (Reviewer #1 comment #1).
+
+Reviewer(s)' Comments to Author:
+
+Reviewer: 1
+
+Comments to the Author
+This study formalizes 14 recommendations from the 2023 Israeli inpatient diabetes position paper as temporal-abstraction patterns. It scores adherence across 48,354 admissions in six hospitals, compares adherence before and after the guideline was issued, and relates it to ten complications using Firth regression and IPTW. Scoring each recommendation as a pattern that can be tested against outcomes is a valuable idea, the open release of the engine and knowledge base is commendable, and the manuscript is clearly written. My main concerns are that the measurement has not been validated and that structural problems in the outcome analyses likely inflate the reported associations.
+
+Major comments
+
+1. The adherence scores were not validated against chart review. Please audit a stratified sample of admissions across hospitals and score ranges, and report agreement for each recommendation.
+
+2. Insulin after hyperglycemia must fall within ±2 h of a meal, but meal times are assumed rather than recorded, and NPO status appears not to be modeled. This component (mean 0.15, median 0) drives the paper’s central conclusion. Please describe how NPO status and nutrition support are handled, test sensitivity to the meal window, and state whether insulin data come from administrations or orders. The default 81 kg weight also needs a sensitivity analysis.
+
+3. Several patterns depend on pre-admission medications. Please explain how you ascertained these in a hospital-only warehouse. SGLT2 discontinuation scores 1 whenever no inpatient dose is given, so it may reflect formulary practice rather than adherence.
+
+4. Hyperglycemic patients become eligible for the hardest, lowest-scoring patterns, while other patients are scored mostly on near-ceiling admission actions. Early hyperglycemia therefore lowers the overall score and also predicts later hyperglycemia, which likely explains the implausible OR of 0.175. The prominence of “_missing” features among the mortality predictors (Figure 3) supports this reading.
+
+Please:
+1) report how many patterns apply per admission;
+2) adjust for early glycemic status;
+3) stratify the results by early glycemic status;
+4) clarify how patterns that do not apply enter the Firth models.
+
+5. The covariates in the propensity model are not listed. Please list them and provide a balance table. If the model covers little beyond age, sex, CCI and hospital, illness severity is unmeasured; please discuss this and consider E-values or a negative-control outcome.
+
+6. Glucose monitoring was excluded from the glycemic Firth models but remains in the overall score used in Table 3. More monitoring means more opportunity to detect glycemic events. Please rerun these models with the monitoring components removed.
+
+7. The claim that a binary exposure is “intrinsic to the design” is incorrect. Generalized propensity scores for continuous exposures are well established (Hirano & Imbens 2004; Fong et al. 2018). Please revise this statement and ideally add a continuous or dose–response analysis.
+
+8. Eligibility uses glucose values from any point in the admission. For patients without documented diabetes, this can include post-cutoff values that also define the outcome. Please restrict eligibility to information available before the cutoff, or show that the results hold in the diagnosed-diabetes subgroup.
+
+9. Table 1 gives 9.58% mortality (about 4,630 deaths). Table S2 reports about 3,130 deaths, and Figure 2 implies roughly 6–6.5%. Please reconcile these figures. Please also address deaths attributed to more than one admission under the −14/+30-day definition, and add a STROBE/RECORD flow diagram.
+
+10. Figure 1 suggests adherence was already rising before the guideline. An interrupted time series with segmented regression, by hospital, is needed to support the stated objective. The Welch tests also ignore repeated admissions by the same patient. Please show the hospital-level heterogeneity that the text describes.
+
+11. Comparing log-odds ratios across outcomes with different baseline rates does not establish a favorable risk profile. Please report absolute risks per 1,000 admissions. Please also reconcile the negligible hypoglycemia correlation (line 249) with the significant hypoglycemia ORs in Tables 3–4.
+
+12. The study uses one national guideline, available only in Hebrew, and one hospital network. Please:
+1) map each of the 14 recommendations to its ADA Standards of Care and Endocrine Society equivalent, noting any without a counterpart;
+2) state where the Israeli thresholds differ from those standards, ideally rescoring under ADA parameters as a sensitivity analysis;
+3) demonstrate portability on a second dataset (e.g., a standard-vocabulary OMOP instance or MIMIC-IV), or revise the “dataset-agnostic” and “transferable” language. At minimum, report the effort required to build a new concept index.
+
+Minor comments
+
+13. Please add eligible denominators to Table 2. The wide CI for antidiabetic discontinuation after hypoglycemia suggests very few eligible admissions.
+
+14. The trapezoid example conflicts with Table S1, which scores insulin after hyperglycemia as binary.
+
+15. Please report the unadjusted (per 0.1 points) and adjusted (per SD) mortality ORs on the same scale.
+
+16. The statement that mortality fell “from 11% to roughly 3%” relies on a bin of about 200 admissions, and the gradient is not monotonic.
+
+17. Several authors wrote the guideline, so the fidelity review was not independent. Please provide a crosswalk from each recommendation to the source text.
+
+18. Outcome definitions:
+1) Please justify the ketoacidosis definition (bicarbonate ≤10, no ketone requirement).
+2) Please give units and the assay for the troponin threshold.
+3) “Hyperosmolality” and “hyperosmolarity” are both used; please use one term throughout.
+
+19. Please stratify Table 1 by period and by hospital, and add insulin exposure, diabetes type, department mix, and missingness. Please also clarify the patient overlap between periods, since 17,002 + 11,201 does not equal 29,577.
+
+21. Figures:
+
+1) Report P<.001 rather than p=0.0000.
+2) Align Figure 1’s axis with the August 2022 start date.
+
+22. Please cite glucometrics and the CMS hospital-harm glycemic eCQMs in the Background. Please also discuss the basal-bolus trial evidence (e.g., RABBIT 2), and add a citation.
+
+
+Reviewer: 2
+
+Comments to the Author
+This study proposes an automated approach to assessing adherence to inpatient diabetes guidelines using EHR data from 48,354 admissions across six hospitals in Israel. The authors selected 14 recommendations from an existing national guideline, covering glucose monitoring, medication management, and insulin administration. These recommendations were translated into computable temporal rules specifying when certain clinical actions should occur and were used to generate adherence scores ranging from 0 to 1. The authors then examined changes in adherence following guideline publication and its associations with clinical outcomes. The study addresses a relevant clinical informatics problem, but I have three major concerns.
+1. The automated adherence assessment is the main methodological contribution. The authors reported a modest improvement in adherence following guideline publication. However, the pre–post comparison lacks a control group, making it difficult to identify the effect of guideline publication from other changes in clinical practice.
+2. The authors report that higher guideline adherence is associated with lower mortality and hyperglycemia rates. However, the clinical relevance and novelty of these findings are unclear, as the evaluated recommendations are already established clinical guidelines, and their anticipated benefits are generally understood.
+3. Although the authors use propensity score weighting to adjust for differences between high- and low-adherence groups, this approach only balances measured covariates and cannot eliminate residual confounding. Important factors, such as acute illness severity, treatment indications, and contraindications, may influence both adherence and clinical outcomes.
