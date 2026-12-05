@@ -79,10 +79,13 @@ glucose monitoring are instead evaluated by counting qualifying events within
 fixed-length windows.
 
 Compliance is graded rather than binary. Each constraint carries a trapezoidal
-membership function mapping observed timing, frequency, or value to $[0,1]$: if
-correction insulin is expected within 4 hours of a hyperglycemic reading and
-considered missed after 12, insulin given at 8 hours scores 0.5 rather than
-counting as an outright failure. Three constraint types are
+membership function mapping observed timing, frequency, or value to $[0,1]$.
+\rnote{R1.14}{For example, for patients established on basal insulin at home,
+a first inpatient basal dose within 36 hours of admission scores 1, credit
+declines linearly to 0 at 48 hours, and a dose at 42 hours scores 0.5.
+Insulin after hyperglycemia is the exception: it is defined by overlap
+between a meal window and elevated glucose, so each opportunity scores 1 or
+0 (Supplementary Appendix~S3).} Three constraint types are
 used---\emph{time}, \emph{value}, and \emph{cyclic}---corresponding to the
 compliance aspects reported below. An unanswered anchor
 scores 0 where the recommendation requires an action, and 1 where it requires
@@ -166,6 +169,13 @@ mechanism by which those events are detected.
 \rfour{Overall adherence and the recurrent components were also analyzed using
 inverse probability of treatment weighting, comparing admissions above the
 median with those at or below it in each outcome's eligible population.}
+\rnote{R1.7}{The median split was retained for comparison with the submitted
+analysis; it is not required by the design, since propensity methods extend to
+continuous exposures.\citep{hirano2004propensity, fong2018covariate} We
+therefore also modeled adherence as a continuous exposure by logistic outcome
+regression with the same covariates, reporting the OR per 0.1-point increase
+and standardized risks at the 25th and 75th score percentiles, and a
+piecewise-linear dose--response curve with knots at the score quartiles.}
 Propensity scores \citep{rosenbaum1983central} were estimated by bias-reduced logistic
 regression, converted to stabilized weights and trimmed at the 1st and 99th
 percentiles. Balance was assessed by the maximum post-weighting standardized

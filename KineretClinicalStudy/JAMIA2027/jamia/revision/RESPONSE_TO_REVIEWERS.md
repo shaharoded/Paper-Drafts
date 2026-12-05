@@ -47,7 +47,7 @@ We rescored the same random sample of 250 admissions under five schedules. The o
 
 For the default-weight sensitivity, we replayed the basal dose component in a separate random sample of 500 scored admissions. Of 128 admissions with a weight-normalized dose, five required the 81-kg default (25 of 419 doses). Replacing 81 kg with the observed weight quartiles of 65, 75, and 88 kg changed the overall mean by +0.00097, +0.00042, and −0.00041, respectively. Each alternative changed four admission scores. Among the five admissions that used the default, the corresponding mean scores were 0.749, 0.694, and 0.611, compared with 0.652 at 81 kg. Thus, the sample mean was insensitive to the default, while scores for individual admissions could depend on it. Appendix S7 also reports the measured-weight and pre-dose measured-weight subsets.
 
-[Complete the nutrition-support description and insulin administration timestamp provenance before closing R1.2.]
+Insulin data are administration records, not orders. Inpatient drug records in Kineret are documented administrations (drug types 32818 and 32833), and each carries the administration timestamp used by the rule. NPO status and nutrition support were not modeled because the extract contains no structured record of either. A zero for a meal window can therefore include insulin appropriately withheld from a fasting patient, and we state this in the Limitations.
 
 **Location in the revision** Discussion, “Limitations,” and Supplementary Appendices S6 (meal timing) and S7 (default body weight). [Add locations for remaining items and final page/line numbers.]
 
@@ -85,7 +85,7 @@ The primary mortality OR was 0.996 (95% CI 0.918–1.081) using linked death dat
 
 ### R1.7 — Continuous exposure and dose–response
 
-**Response** [Describe the correction to the statistical rationale, cite continuous-exposure methods, and summarize the continuous analysis across the observed score range.]
+**Response** We agree, and we have removed the statement. Propensity methods extend to continuous exposures (Hirano and Imbens 2004; Fong, Hazlett and Imai 2018). We retain the median split only for comparison with the submitted analysis. We added a continuous analysis: logistic outcome regression with the same covariates, reporting the OR per 0.1-point increase in adherence, standardized risks at the 25th and 75th score percentiles, and a piecewise-linear dose–response curve with knots at the score quartiles. [Add the continuous estimates after the R1.4 stratified rerun.]
 
 **Location in the revision** Statistical analysis and outcome results [final page, lines, and table/figure identifiers].
 
@@ -149,9 +149,9 @@ hospital-level estimates, prepublication trends, slope changes, and sensitivity 
 
 ### R1.14 — Trapezoid example and binary insulin rule
 
-**Response** [Identify the actual graded example used and explain the meal-linked rule’s binary scoring.]
+**Response** Thank you. The hypothetical example has been replaced with a rule from the knowledge base. For patients established on basal insulin at home, a first inpatient basal dose within 36 hours of admission scores 1, credit declines linearly to 0 at 48 hours, and a dose at 42 hours scores 0.5. We now state in Methods that insulin after hyperglycemia is the exception. It is defined by overlap between a meal window and elevated glucose, so each opportunity scores 1 or 0, consistent with Table S1. The admission-level value for this rule is the mean of these binary opportunity scores.
 
-**Location in the revision** Methods and Table S1 [final page, lines, and table/figure identifiers].
+**Location in the revision** Methods, “Guideline adherence assessment” [final page and lines].
 
 ### R1.15 — Common scale for mortality ORs
 
@@ -173,7 +173,7 @@ hospital-level estimates, prepublication trends, slope changes, and sensitivity 
 
 ### R1.18 — Ketoacidosis, troponin, and hyperosmolality definitions
 
-**Response** [Explain coded and derived ketoacidosis criteria, ketone availability, and sensitivity results. Specify troponin assays and units by site and confirm the terminology adopted.]
+**Response** (3) We now use “hyperosmolality” throughout the manuscript and supplement. “Hyperosmolar hyperglycemic state” is retained only as the name of the clinical syndrome. [Items 1 and 2: add the ketoacidosis justification, ketone availability and the troponin assay and units after the cohort printout and source documentation.]
 
 **Location in the revision** Outcome definitions and supplementary phenotype specifications [final page, lines, and table/figure identifiers].
 
@@ -191,7 +191,7 @@ hospital-level estimates, prepublication trends, slope changes, and sensitivity 
 
 ### R1.22 — Glucometrics, CMS measures, and basal–bolus evidence
 
-**Response** [Describe the added background on glucometrics and the two CMS hospital-harm measures, and how the RABBIT 2 evidence informs interpretation.]
+**Response** We added a Background sentence citing glucometrics (Goldberg et al. 2006) and the CMS hospital-harm measures for severe hypoglycemia (CMS816) and severe hyperglycemia (CMS871), noting that these measure glycemic outcomes rather than whether the expected care occurred. The Discussion now cites RABBIT 2 (Umpierrez et al. 2007): the lowest-scoring processes in our data are the insulin decisions with the strongest trial support.
 
 **Location in the revision** Background, Discussion, and references [final page, lines, and table/figure identifiers].
 
@@ -211,11 +211,15 @@ around publication.
 
 The pooled level change at formal publication was −0.31 percentage points (95% CI −1.50 to 0.89). [Add the slope estimates and sensitivity results.]
 
+We added two concurrent comparisons. First, a controlled interrupted time series against care processes the guideline does not address, recorded in the same hospitals and EHR over the same months (potassium, hemoglobin and albumin measured in the first 24 hours). Changes shared with these processes reflect secular or documentation trends rather than the guideline. Second, within the guideline, we compare recommendations that the 2023 position paper introduced or changed with recommendations that restated existing practice; the latter act as a within-hospital comparison series. [Add both results from Table 11 of the R1.4 notebook run.]
+
+> Author follow-up: ask the clinical co-authors which of the 14 recommendations were new or changed in the 2023 position paper and which restated earlier practice, and whether anything about local rollout (order sets, training, dates by hospital) should be pointed out here.
+
 **Location in the revision** Objective, temporal analysis, Figure 1, and Discussion [final page, lines, and table/figure identifiers].
 
 ### R2.2 — Clinical relevance and novelty
 
-**Response** [Identify the clinical care processes the validated method can measure and what the results add to established treatment evidence. Give a concrete example supported by the final estimates.]
+**Response** We agree that the recommendations are established, and we have revised the Background to state the contribution more precisely. What is unknown is how consistently each recommendation is carried out in routine care and which care processes account for the gap. Chart review cannot answer this across a national network, and outcome-based measures such as the CMS glycemic harm measures do not identify which process was missed. Measuring each recommendation separately and at scale also makes a second question answerable: which established recommendations matter most for complications in routine care. Trials such as RABBIT 2 evaluated treatment strategies, not individual recommendations. [Add a concrete example from the component-level results after the R1.4 rerun.]
 
 **Location in the revision** Abstract, Background, and Discussion [final page, lines, and table/figure identifiers].
 

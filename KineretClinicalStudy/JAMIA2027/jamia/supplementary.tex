@@ -17,6 +17,7 @@
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
+\DeclareRobustCommand{\rnote}[2]{\ifdefined\JAMIAmarked{\color{red}\textbf{[#1]} #2}\else#2\fi}
 \newcommand{\rthree}[1]{\ifdefined\JAMIAmarked{\color{red}\textbf{[R1.3]} #1}\else#1\fi}
 \usepackage[margin=1in]{geometry}
 \usepackage[numbers,super,sort&compress]{natbib}
@@ -411,7 +412,7 @@ Outcome & 24 h & 48 h & 72 h & Retained & Robust \\
 Inpatient MI         & 175   & 125  & 90   & 13 & 0 \\
 30-day mortality     & 3130  & 3130 & 2793 & 34 & 32 \\
 Hyperglycemia        & 8565  & 2153 & 1135 & 13 & 0 \\
-Hyperosmolarity      & 75    & 58   & 45   & 9  & 0 \\
+Hyperosmolality      & 75    & 58   & 45   & 9  & 0 \\
 Hypoglycemia         & 2437  & 1742 & 1234 & 24 & 0 \\
 Infection            & 898   & 475  & 291  & 12 & 2 \\
 Ketoacidosis         & 46    & 33   & 25   & 9  & 0 \\
