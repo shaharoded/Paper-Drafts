@@ -137,7 +137,11 @@ hospital-level estimates, prepublication trends, slope changes, and sensitivity 
 
 ### R1.12 — International recommendations and portability
 
-**Response** [Summarize the 14-row ADA/Endocrine Society crosswalk, differences in thresholds, any rescoring, and the effort to build a concept index. Describe the scope and results of any INTERVENE MIMIC-IV pilot and qualify portability claims accordingly.]
+**Response** (1–2) [Crosswalk of the 14 recommendations to ADA Standards of Care and Endocrine Society guidance, with threshold differences, in a new supplementary table.]
+
+(3) We applied the same knowledge base to MIMIC-IV, using the cohort of a separate study of ours [Oded S, et al. INTERVenE: Temporal-Abstraction-Interval Based Transformers for Short-Horizon Medical Event Prediction. Under review]. The cohort is drawn from ICU-linked admissions and uses the same entry criteria as the Kineret cohort: adult admissions of 48 hours to 14 days with either a documented diabetes diagnosis or at least two glucose measurements in the first 48 hours, excluding gestational diabetes (57,078 admissions). Porting required one step: mapping MIMIC-IV source records to the knowledge base's concepts. Because MIMIC-IV uses standard vocabularies such as ICD, this mapping was simpler than for Kineret; once records are mapped to concepts, the rest is code. After mapping, the Mediator ran end to end with the knowledge base unchanged; no rule, threshold or engine code was modified. Adherence is assessed retrospectively, so it can be scored on any dataset with the required inputs, regardless of when the data were collected. The main requirement when mapping a new source is temporal: an observation must carry the time it occurred. Observations recorded only at admission or discharge have no temporal value and cannot be used to define in-hospital complications, so the mapping step must verify how each source records time. [Concept-index effort: number of concepts mapped and approximate analyst and clinician time.] We revised “dataset-agnostic” and “transferable” to state what was demonstrated: the pipeline is independent of the source schema, and moving to a new dataset requires rebuilding only the concept index. Because the aim of this paper is the Kineret evaluation, we do not report MIMIC-IV adherence levels.
+
+> Author follow-up: supply the concept-index effort.
 
 **Location in the revision** Guideline crosswalk, sensitivity analyses, and Discussion [final page, lines, and table/figure identifiers].
 
