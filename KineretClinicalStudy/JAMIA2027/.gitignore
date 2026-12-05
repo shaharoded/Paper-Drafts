@@ -6,6 +6,12 @@
 __pycache__/
 *.pyc
 
+# Local revision PDFs and reference letters
+/jamia/revision/cohort-flow.pdf
+/jamia/revision/q4-marked-manuscript.pdf
+/jamia/revision/q4-marked-supplement.pdf
+/jamia/revision/revision_letter_example/
+
 # Local supplementary exports and repository snapshots
 /jamia/supplementary-data/*
 !/jamia/supplementary-data/README.md
