@@ -96,15 +96,9 @@ The current revision uses each hospital's prepublication trajectory as the histo
 
 ## 7. Test portability with the INTERVENE MIMIC-IV pipeline
 
-**Inventory by December 3; pilot conditional on core revision progress · R1.12**
+**Closed · R1.12.3**
 
-The processed MIMIC-IV v3.1 inputs share the event/context structure used in INTERVENE. Use them to test which rules run in a second environment. Patient-specific date shifts and source years preclude using these data as a concurrent control for the September 2023 Israeli publication.
-
-- [ ] Inventory all 14 rows against available MIMIC inputs, units, timestamps, setting, home-medication capture, administrations, and nutrition. Classify each as executable unchanged, executable after mapping, or unsupported. Charted oral intake and scheduled Kineret meals have different meanings.
-- [ ] Prespecify a small runnable set. Admission glucose and creatinine are initial candidates. Extend the adapter where necessary, preserve rule versions, and report eligible counts, score distributions, and traced discrepancies. Add a medication rule only when provenance supports it.
-- [ ] Record analyst time, clinician time, mappings reused or created, code changes, and unresolved dependencies. For original Kineret curation, distinguish logged effort from retrospective estimates. If the pilot cannot be completed, report the inventory and curation effort and narrow portability claims to demonstrated settings.
-
-**Completion check:** The supplement states exactly what transferred, what changed, what was evaluated, and how much work it took.
+The [MIMIC-IV portability audit](results/r1_12_3_mimic_iv_portability.txt) verified scoring coverage across all 14 components. Supplementary Appendix S10 and the [reviewer response](RESPONSE_TO_REVIEWERS.md) report the 10 components with scores, the estimated mapping effort, and the home-medication requirements for the remaining components. The clinical outcome analyses use Kineret. The international guideline crosswalk and threshold comparison remain under R1.12.1–2.
 
 ## 8. Revise the paper and prepare the response package
 

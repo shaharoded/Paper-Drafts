@@ -49,8 +49,8 @@ comorbidity index, threshold acquisition, score aggregation, and software.
 Appendix~\ref{app:definitions} defines the ten complications.
 Appendix~\ref{app:patterns} defines the fourteen assessed guideline
 recommendations. Table~\ref{tab:firth-summary} summarizes the bias-reduced
-regression models. The final section gives an exploratory description of daily
-adherence-score trajectories.
+regression models. Appendix~\ref{app:mimic-portability} reports the
+MIMIC-IV portability assessment.
 
 % =====================================================================
 \section{Data Preparation, Knowledge Acquisition, and Software}
@@ -676,6 +676,35 @@ at each step. Panels B and C show separately constructed analytic
 populations for Figure~2 and Table~S2.}
 \label{fig:cohort-flow}
 \end{figure}
+
+\clearpage
+\section{MIMIC-IV portability assessment}
+\label{app:mimic-portability}
+\rnote{R1.12.3}{We used an existing MIMIC-IV v3.1 extract prepared for a
+separate study.\citep{johnson2024mimiciv,johnson2023mimiciv,pollard2026physionet}
+It comprised 57,078 ICU-linked adult admissions lasting 48 hours to 14 days,
+with a coded diabetes diagnosis or at least two laboratory glucose
+measurements in the first 48 hours. The extract excluded gestational
+diabetes.}
+
+\rnote{R1.12.3}{The mapping linked ICD-9/10 diagnoses, laboratory and chart
+item identifiers, and medication administrations to the knowledge-base
+concepts. It also harmonized units and timestamps. We retrospectively
+estimated 1--2 hours of AI-assisted mapping work.}
+
+\rnote{R1.12.3}{We counted a component as scored if the engine stored at
+least one score for it. The database contained scores for 10 of the 14
+components. The remaining components required documented home medication
+use. MIMIC-IV's hospital and ICU modules lack a dedicated structured record
+of home medication reconciliation. The separate MIMIC-IV-ED resource
+contains reconciliation records for emergency department visits.\citep{johnson2023mimicived}}
+
+\rnote{R1.12.3}{The home-use conditions limit scoring to admissions with a
+relevant medication to withhold or an established basal insulin regimen to
+continue. Mediator can encode rules based on inpatient records alone.
+For these components, substituting inpatient criteria would change which
+admissions are scored. We retained the original definitions for this
+assessment.}
 
 \clearpage
 \bibliographystyle{jamia}

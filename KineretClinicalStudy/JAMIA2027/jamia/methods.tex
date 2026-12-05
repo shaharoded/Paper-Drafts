@@ -17,12 +17,13 @@ later period. The time series includes the intervening months.}
 
 Kineret was not mapped to an international coding system at the time of this
 work, so a dataset-specific concept index---a many-to-one mapping from local
-codes onto the concepts named in the knowledge base---was curated first. That
-index is what makes the remainder of the pipeline dataset-agnostic: once it
-exists, the same knowledge base and engine run unchanged on any source within
-the same clinical scope. The curated indices are provided as supplementary
-material, and the curation procedure is described in Supplementary
-Appendix~S1.
+codes onto the concepts named in the knowledge base---was curated first.
+The curated indices are provided as supplementary material, and the
+curation procedure is described in Supplementary Appendix~S1.
+\rnote{R1.12.3}{The index allows the scoring engine to use a common input
+representation. Applying the rules to another source depends on mapping the
+required concepts, units, and timestamps. We assessed scoring coverage in a
+separately prepared MIMIC-IV extract (Supplementary Appendix~S10).}
 
 \subsection{Cohort definition}
 \label{sec:cohort-definition}

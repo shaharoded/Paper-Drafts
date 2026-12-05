@@ -1,0 +1,77 @@
+R1.12.3 | MIMIC-IV v3.1 portability audit
+Source: local Mediator/backend/data/mediator.db, read-only SQLite queries.
+Cohort and mapping provenance: mimic-dataset/mimic_pipeline.py and CLAUDE.md.
+The database snapshot is the source for counts. The ETL README describes a different output snapshot.
+
+Admissions with an ADMISSION marker: 57078
+Distinct populated InputPatientData concept names: 52
+The concept count includes normalized measurements and drugs, structural markers, and derived concepts.
+Stored QA rows: 876344
+Admissions with any stored QA: 57078
+Coverage: 9/13 study patterns and 10/14 study components. Basal frequency and dose are separate components.
+A scored admission has at least one QA row for the specified component. Zero scores count as scored.
+
+pattern_base|aspect|stored_pattern|qa_rows|admissions_scored|limitation
+ROUTINE_GLUCOSE_MEASURE_ON_ADMISSION|CyclicConstraint|ROUTINE_GLUCOSE_MEASURE_ON_ADMISSION_PATTERN|131024|57078|
+ROUTINE_GLUCOSE_MEASURE|CyclicConstraint|ROUTINE_GLUCOSE_MEASURE_PATTERN|363747|57078|
+ROUTINE_GLUCOSE_MEASURE_ON_STEROIDS|CyclicConstraint|ROUTINE_GLUCOSE_MEASURE_ON_STEROIDS_PATTERN|78783|5861|
+BMI_MEASURE_ON_ADMISSION|TimeConstraint|BMI_MEASURE_ON_ADMISSION|57078|57078|
+CREATININE_MEASURE_ON_ADMISSION|TimeConstraint|CREATININE_MEASURE_ON_ADMISSION|57078|57078|
+STOP_ANTIDIABETICS_ON_ADMISSION|TimeConstraint|NA|0|0|home antidiabetic history absent
+STOP_SGLT2_ON_ADMISSION|TimeConstraint|NA|0|0|home SGLT2-group history absent
+CONTINUE_BASAL_ON_ADMISSION|TimeConstraint|NA|0|0|home basal history absent
+INSULIN_ON_HYPERGLYCEMIA|TimeConstraint|INSULIN_ON_HYPERGLYCEMIA_PATTERN|32421|10213|
+STOP_ANTIDIABETICS_ON_HYPOGLYCEMIA|TimeConstraint|NA|0|0|home antidiabetic history absent
+REDUCE_BASAL_ON_HYPOGLYCEMIA|ValueConstraint|REDUCE_BASAL_ON_HYPOGLYCEMIA_PATTERN|12362|4940|
+REDUCE_BOLUS_ON_HYPOGLYCEMIA|ValueConstraint|REDUCE_BOLUS_ON_HYPOGLYCEMIA_PATTERN|715|538|
+ROUTINE_BASAL_DOSAGE|CyclicConstraint|ROUTINE_BASAL_DOSAGE_PATTERN|71568|20224|
+ROUTINE_BASAL_DOSAGE|ValueConstraint|ROUTINE_BASAL_DOSAGE_PATTERN|71568|20224|
+
+Selected raw input coverage
+concept|rows|admissions
+ADMISSION|57078|57078
+GLUCOSE_MEASURE|1045468|57065
+CREATININE_SERUM_MEASURE|485371|57042
+BMI_MEASURE|137222|28808
+WEIGHT_MEASURE|224946|56965
+MEAL|208776|40650
+BASAL_DOSAGE|19629|10141
+BOLUS_DOSAGE|46198|10336
+INSULIN_IV_DOSAGE|144803|16699
+STEROIDS_PO_BITZUA|29120|4619
+STEROIDS_IV_BITZUA|20495|3631
+BASAL_HOME_BITZUA|0|0
+ANTIDIABETIC_HIGH_HYPO_HOME_BITZUA|0|0
+ANTIDIABETIC_HOME_BITZUA|0|0
+SGLT2_HOME_BITZUA|0|0
+ANTIDIABETIC_HIGH_HYPO_HOSPITAL_BITZUA|3531|790
+SGLT2_HOSPITAL_BITZUA|214|68
+
+Mapping work documented in the ETL
+Admission, discharge and ICU episode linkage; ICD-9/10 diagnosis selection;
+MIMIC-specific laboratory and chart item mapping; unit and timestamp normalization;
+medication name, route and administration mapping from eMAR/pharmacy and ICU inputevents;
+classification of oral intake records by time of day.
+For glucose, the current ETL lists four laboratory and four bedside-chart item identifiers.
+For creatinine, it lists three laboratory item identifiers.
+The processed cohort uses a diabetes billing code or two laboratory glucose measurements in the first 48 h.
+It also requires an ICU-linked adult admission of 48 h to 14 d and excludes gestational diabetes.
+The ETL used only the MIMIC-IV hospital and ICU modules. MIMIC-IV-ED supplies the separate ED medrecon table.
+Documentation: https://physionet.org/content/mimiciv/3.1/#data-description
+Medication reconciliation: https://physionet.org/content/mimic-iv-ed/2.2/#medrecon
+The corresponding author retrospectively estimated 1-2 hours of AI-assisted mapping work.
+Separate clinician time was unavailable.
+
+Query for coverage:
+SELECT PatternName, ComplianceType, count(*), count(DISTINCT PatientId)
+FROM PatientQAScores GROUP BY PatternName, ComplianceType;
+Query for raw concept coverage (one bound value per query):
+SELECT count(*), count(DISTINCT PatientId) FROM InputPatientData WHERE ConceptName=?;
+Query for the number of distinct recorded concept names (index-assisted):
+WITH RECURSIVE names(concept) AS (
+    SELECT min(ConceptName) FROM InputPatientData
+    UNION ALL
+    SELECT (SELECT min(i.ConceptName) FROM InputPatientData i WHERE i.ConceptName > names.concept)
+    FROM names WHERE concept IS NOT NULL
+)
+SELECT count(concept) FROM names;

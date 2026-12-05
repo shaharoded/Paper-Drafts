@@ -1,12 +1,13 @@
 # Revision analysis results
 
-These files transcribe aggregate values from the notebook outputs supplied by the author. Where a screenshot showed rounded values, the transcription keeps that precision. The original CSVs and score caches are on the VM.
+These files contain aggregate revision results. Transcriptions preserve the precision displayed in the author's screenshots. The original Kineret CSVs and score caches are on the VM.
 
 | File | Source and coverage |
 |---|---|
 | [Combined run summary](revision_e1va3c4s_summary.txt) | `revision_e1va3c4s` notebook prints. Includes the cohort check, publication-level changes, same-scale mortality, and corrected pooled estimates at 24, 48, and 72 hours. |
 | [48-hour outcomes report](revision_e1va3c4s_outcomes.txt) | `REPORT = 'outcomes'` screens from the completed run. Includes absolute risks, paired monitoring results, eligibility, balance, and continuous-score and onset sensitivities. |
 | [Earlier supporting runs](reviewer1_supporting_runs.txt) | Supplied outputs from meal and weight sensitivity, applicability, archived monitoring, and mortality reconciliation. Additional audited counts appear in [Appendix S9](../../supplementary.tex) and the [cohort flow source](../../figures/cohort-flow.tex). |
+| [MIMIC-IV portability audit](r1_12_3_mimic_iv_portability.txt) | Read-only queries of the local MIMIC-IV Mediator database, with component scoring coverage and source mapping details. |
 
 ## Retrieve additional results
 

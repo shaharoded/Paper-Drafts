@@ -10,7 +10,7 @@ The [analysis handoff](ANALYSIS_HANDOFF.md) records the latest status by reviewe
 | T4 | Rebuild exposure windows and applicability-aware scores | T1 baseline; incorporate T3 corrections | Verified 24-, 48-, and 72-hour cohorts with a record of score and group changes | Open |
 | T5 | Refit outcome models and quantify absolute risks | T3–T4 | Reconciled estimates, balance tables, subgroup and sensitivity results | Open |
 | T6 | Analyze hospital trends and investigate a comparison group | Check rollout dates now; use T1 and corrected scores for estimates | Six hospital trends, segmented estimates, and decision on permissible attribution | Open |
-| T7 | Inventory MIMIC-IV portability and scope a pilot | Inventory can begin now; pilot follows core analyses | Rule coverage, mapping effort, and evidence for the portability claim | Open |
+| T7 | Assess portability on MIMIC-IV | Completed using existing Mediator scores | [Rule coverage and mapping effort](results/r1_12_3_mimic_iv_portability.txt), Supplementary Appendix S10 | Closed for R1.12.3 |
 | T8 | Revise manuscript and finalize the point-by-point letter | Verified outputs from preceding tasks; supervisor’s example for letter style | Clean and marked manuscripts, supplement, figures, and response with verified locations | Open |
 
 ## First VM session
@@ -37,7 +37,7 @@ The [analysis handoff](ANALYSIS_HANDOFF.md) records the latest status by reviewe
 
 **Combined revision run completed on the VM.** The [revised causality notebook](../../../../../Mediator/analysis/revision/causality_analysis_revision.ipynb) produced `revision_e1va3c4s`. The [48-hour outcomes report](results/revision_e1va3c4s_outcomes.txt) now records weighted absolute risks, paired monitoring, documented-diabetes and continuous-score results, detailed balance for hyperglycemia and mortality, and diagnostics for the shared early-HYPER propensity fit that did not converge. Incorporate these outputs in the manuscript and response. Component estimates, hospital slopes, cohort profiles, and the updated figures are still awaiting their VM reports.
 
-**Inputs outside the combined run.** Chart agreement needs independent chart review. Causal inference about implementation needs a credible comparison series or documented rollout variation. Mapping fidelity, the portability pilot, and source-level clinical provenance require their own documentation or data.
+**Inputs outside the combined run.** Chart agreement needs independent chart review. Causal inference about implementation needs a credible comparison series or documented rollout variation. Mapping fidelity and source-level clinical provenance require their own documentation or data.
 
 **R1.10 and R2.1 wording and level estimate drafted.** Each hospital's prepublication trajectory is the reference. The pooled immediate change was −0.31 percentage points (95% CI −1.50 to 0.89). Review the slope and breakpoint sensitivities, then incorporate the updated Figure 1.
 
