@@ -1,0 +1,130 @@
+Source: author-supplied screens from REPORT = 'outcomes' for VM run revision_e1va3c4s.
+Aggregate transcription. RD = weighted high-adherence risk minus low-adherence risk.
+
+48 h weighted risks per 1,000
+outcome|n|low_risk|high_risk|RD|RD_low|RD_high|p_fdr
+Hyper|42583|608.748|658.382|49.6341|37.9119|61.3564|7.79058e-16
+Severe hyper|42583|464.022|515.047|51.0253|39.0122|63.0385|4.48243e-16
+Hypo|42583|39.4418|65.4322|25.9904|20.325|31.6558|6.67095e-22
+Severe hypo|42583|27.1677|44.3816|17.2139|12.4813|21.9465|1.6652e-14
+Kidney|38818|21.3591|21.4874|0.128251|-2.9964|3.2529|0.93587
+INFECTION|44728|9.72447|9.87595|0.151484|-1.85787|2.16084|0.93587
+Cardiovascular|46047|2.28513|1.98141|-0.303713|-1.18622|0.57879|0.832302
+HYPEROSMOLALITY|46804|1.11307|1.45587|0.342797|-0.428964|1.11456|0.730643
+KETOACIDOSIS|46683|0.631763|0.546865|-0.0848979|-0.590912|0.421116|0.93587
+DEATH|47301|64.5758|64.3391|-0.236651|-5.16841|4.69511|0.93587
+
+paired_routine_removed
+outcome|group|n|OR|ci_low|ci_high|max_abs_smd|status
+Hyper|pooled|34530|0.75244|0.716797|0.789856|0.0874695|ok
+Severe hyper|pooled|34530|0.783709|0.74976|0.819195|0.0874695|ok
+Hypo|pooled|34530|1.51764|1.37519|1.67485|0.0874695|ok
+Severe hypo|pooled|34530|1.43061|1.26969|1.61192|0.0874695|ok
+
+paired_all_monitoring_removed
+outcome|group|n|OR|ci_low|ci_high|max_abs_smd|status
+Hyper|pooled|34530|2.33672|2.20311|2.47843|0.0856553|ok
+Severe hyper|pooled|34530|2.19986|2.09142|2.31392|0.0856553|ok
+Hypo|pooled|34530|1.85737|1.67779|2.05617|0.0856553|ok
+Severe hypo|pooled|34530|1.96554|1.74038|2.21984|0.0856553|ok
+
+documented_diabetes
+outcome|group|n|OR|ci_low|ci_high|max_abs_smd|status
+Hyper|pooled|29554|1.25358|1.17631|1.33591|0.0975527|ok
+Severe hyper|pooled|29554|1.23343|1.16148|1.30983|0.0975527|ok
+Hypo|pooled|29554|1.76011|1.54512|2.00501|0.0975527|ok
+Severe hypo|pooled|29554|1.76643|1.51257|2.06288|0.0975527|ok
+
+early_profile_sensitivity
+outcome|group|n|OR|ci_low|ci_high|max_abs_smd|status
+Hyper|pooled|42583|0.952469|0.906355|1.00093|0.158552|residual imbalance
+Severe hyper|pooled|42583|0.965829|0.921169|1.01265|0.158552|residual imbalance
+Hypo|pooled|42583|1.1837|1.06594|1.31448|0.158552|residual imbalance
+Severe hypo|pooled|42583|1.11751|0.984585|1.26838|0.158552|residual imbalance
+DEATH|pooled|47301|0.777755|0.716161|0.844646|0.207788|residual imbalance
+
+glycemic_onset_risk_set | within-group median split
+outcome|group|n|OR|ci_low|ci_high|max_abs_smd|status
+Hyper|no_prior_same_event|7526|2.0844|1.85605|2.34086|0.0154758|ok
+Hyper|prior_same_event|35057|0.740841|0.705978|0.777426|0.00117332|ok
+Severe hyper|no_prior_same_event|16225|1.32271|1.20835|1.4479|0.0634618|ok
+Severe hyper|prior_same_event|26358|0.84968|0.806804|0.894835|0.00203408|ok
+Hypo|no_prior_same_event|41003|1.44712|1.28485|1.62989|0.0937128|ok
+Hypo|prior_same_event|1580|1.45719|1.10933|1.91415|0.248662|residual imbalance
+Severe hypo|no_prior_same_event|41450|1.38681|1.20513|1.59588|0.091994|ok
+Severe hypo|prior_same_event|1133|1.56209|1.11275|2.19289|0.260136|residual imbalance
+
+all_followup_recorded_events
+outcome|group|n|OR|ci_low|ci_high|max_abs_smd|status
+Hyper|pooled|47333|1.29194|1.22969|1.35734|0.119356|residual imbalance
+Severe hyper|pooled|47333|1.26596|1.20684|1.32799|0.119356|residual imbalance
+Hypo|pooled|47333|1.76661|1.58371|1.97064|0.119356|residual imbalance
+Severe hypo|pooled|47333|1.73002|1.51665|1.97341|0.119356|residual imbalance
+
+48 h stratified propensity diagnostics | pooled threshold
+outcomes|group|n|propensity_iterations|propensity_rank|propensity_gradient
+all four glycemic outcomes|early_hyper|35057|17|9|0.000105858
+
+48 h Hyper covariate balance
+covariate|smd_before|smd_after
+age_years|-0.00701326|-0.00621351
+CCI_LIKE_SCORE|0.0464379|0.00886512
+early_hyper|-0.767285|-0.0222371
+gender_code_1.0|-0.00250504|-0.00331772
+hospital_Bz|0.0977725|-0.021508
+hospital_Gmc|-0.358307|0.0825655
+hospital_Hy|-0.0252159|-0.0176602
+hospital_Poria|0.200757|-0.0202386
+hospital_Shamir|0.0240177|-0.0291477
+
+48 h DEATH covariate balance
+covariate|smd_before|smd_after
+age_years|0.0687015|0.00857744
+CCI_LIKE_SCORE|0.0291938|0.00513027
+early_hyper|-0.565182|-0.0726834
+gender_code_1.0|0.00810882|0.00258899
+hospital_Bz|0.049375|-0.00326277
+hospital_Gmc|-0.381694|0.0124052
+hospital_Hy|0.0483534|-0.0135586
+hospital_Poria|0.147291|-0.00259863
+hospital_Shamir|0.0607741|-0.012562
+
+48 h weight overlap and effective sample size
+outcome|overlap_low_p05|overlap_low_p95|overlap_high_p05|overlap_high_p95|ess_low|ess_high
+Hyper|0.0758551|0.497813|0.234169|0.852064|21674.4|10153.1
+Severe hyper|0.0758551|0.497813|0.234169|0.852064|21674.4|10153.1
+Hypo|0.0758551|0.497813|0.234169|0.852064|21674.4|10153.1
+Severe hypo|0.0758551|0.497813|0.234169|0.852064|21674.4|10153.1
+Kidney|0.166596|0.578002|0.17792|0.866673|16708.4|15348.3
+INFECTION|0.1816|0.609176|0.195435|0.870968|19096.8|18306.2
+Cardiovascular|0.183789|0.612665|0.19782|0.869506|19612.4|18927
+HYPEROSMOLALITY|0.179988|0.609839|0.193488|0.871874|19908.6|19084.7
+KETOACIDOSIS|0.177338|0.605724|0.191837|0.872608|19842|18972
+DEATH|0.182425|0.609868|0.195523|0.87055|20184.5|19354.6
+
+48 h early cohort entry
+entry_route|early_hyper|admissions|people
+documented_diabetes|False|8236|7552
+documented_diabetes|True|25015|14235
+glucose_only|False|700|686
+glucose_only|True|13406|9332
+not_eligible_by_landmark|False|936|862
+not_eligible_by_landmark|True|59|58
+
+48 h continuous adherence
+outcome|n|OR_per_0_1|ci_low|ci_high|risk_p25_per_1000|risk_p75_per_1000|status
+Hyper|42583|1.06251|1.05041|1.07475|607.294|646.649|ok
+Severe hyper|42583|1.03601|1.02494|1.04721|468.519|494.421|ok
+Hypo|42583|1.15506|1.12999|1.18069|36.0618|56.6356|ok
+Severe hypo|42583|1.14083|1.11077|1.17169|24.938|38.0163|ok
+Kidney|38818|1.01051|0.971512|1.05108|21.1027|21.6456|ok
+INFECTION|44728|1.0064|0.957548|1.05775|9.76688|9.92829|ok
+Cardiovascular|46047|0.975215|0.888443|1.07046|2.28547|2.14514|ok
+HYPEROSMOLALITY|46804|1.15527|0.957792|1.39346|1.01468|1.46339|ok
+KETOACIDOSIS|46683|1.06862|0.890895|1.28179|0.529049|0.626451|ok
+DEATH|47301|1.01352|0.991614|1.03591|61.7051|63.6478|ok
+
+48 h aligned hypoglycemia comparisons
+outcome|n|pearson_score_vs_event_day_burden|pearson_score_vs_binary_event|weighted_OR|ci_low|ci_high|status
+Hypo|34365|0.0488884|0.0522255|1.60943|1.45095|1.78521|ok
+Severe hypo|34365|0.0506482|0.052505|1.68268|1.48706|1.90403|ok

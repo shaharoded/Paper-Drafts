@@ -33,6 +33,10 @@
 \usepackage{makecell}
 \usepackage{multirow}
 \usepackage{xcolor}
+\newcommand{\rthree}[1]{\ifdefined\JAMIAmarked{\color{red}\textbf{[R1.3]} #1}\else#1\fi}
+\DeclareRobustCommand{\rnine}[1]{\ifdefined\JAMIAmarked{\color{red}\textbf{[R1.9]} #1}\else#1\fi}
+\DeclareRobustCommand{\rfour}[1]{\ifdefined\JAMIAmarked{\color{red}\textbf{[R1.4]} #1}\else#1\fi}
+\DeclareRobustCommand{\rtemporal}[1]{\ifdefined\JAMIAmarked{\color{red}\textbf{[R1.10/R2.1]} #1}\else#1\fi}
 \usepackage[margin=1in]{geometry}
 \usepackage{titlesec}
 \usepackage{authblk}

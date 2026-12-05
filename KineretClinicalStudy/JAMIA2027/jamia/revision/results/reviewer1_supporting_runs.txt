@@ -1,0 +1,95 @@
+Source: author-supplied VM notebook screenshots. Aggregate results from separate runs before the combined revision run.
+
+R1.2 | Meal timing and window sensitivity
+scenario|sampled|eligible|gained|lost|opportunities|mean_score|zero_fraction|paired_n|paired_mean_change
+original|250|210|0|0|2007|0.174091|0.514286|210|0.000000
+earlier_1h|250|211|1|0|2013|0.151574|0.530806|210|-0.021795
+later_1h|250|210|0|0|1935|0.199465|0.514286|210|0.025374
+window_1h|250|209|0|1|1913|0.130363|0.535885|209|-0.044560
+window_3h|250|211|1|0|2053|0.177719|0.516588|210|0.004475
+
+R1.2 | Basal weight sample and dose coverage
+group|admissions|with_weight|without_weight|normalized_windows|normalized_doses|doses_using_fallback
+all_scored|500|461|39|1512|419|25
+weight_rule_applicable|481|445|36|1512|419|25
+weight_rule_with_dose|128|123|5|550|419|25
+fallback_used_for_dose|5|0|5|31|25|25
+measured_weight_with_dose|123|123|0|519|394|0
+measured_by_first_normalized_dose|120|120|0|505|382|0
+
+R1.2 | Basal weight sensitivity, selected rows
+fallback_kg|group|admissions|mean_score|mean_paired_change|changed_admissions
+81|all_scored|500|0.193159|0.000000|0
+65|all_scored|500|0.194129|0.000970|4
+75|all_scored|500|0.193574|0.000415|4
+88|all_scored|500|0.192746|-0.000413|4
+81|fallback_used_for_dose|5|0.652422|0.000000|0
+65|fallback_used_for_dose|5|0.749428|0.097006|4
+75|fallback_used_for_dose|5|0.693949|0.041527|4
+88|fallback_used_for_dose|5|0.611131|-0.041291|4
+
+R1.4 | Applicability | run_0dwhcb2x screenshot
+scope|glycemia|admissions|scored|observed_mean|mix_only_mean|patterns_p25|patterns_median|patterns_p75|components_p25|components_median|components_p75
+whole_stay|all|48352|48352|0.690304|0.695307|6|6|7|7|7|8
+whole_stay|early_hyperglycemia|39666|39666|0.673572|0.663793|6|6|7|7|7|8
+whole_stay|measured_no_qualifying_hyperglycemia|8606|8606|0.770449|0.839260|4|4|5|4|4|5
+whole_stay|no_valid_measurement|80|80|0.365054|0.834978|4|4|5|4|4|5
+closed_by_48h|all|48352|48144|0.629128|0.653438|3|4|4|3|4|5
+closed_by_48h|early_hyperglycemia|39666|39644|0.604610|0.602094|3|4|4|3|5|5
+closed_by_48h|measured_no_qualifying_hyperglycemia|8606|8457|0.747259|0.892977|2|2|2|2|2|2
+closed_by_48h|no_valid_measurement|80|43|0.000000|0.878693|0|1|1|0|1|1
+This notebook defines early glycemia by glucose entry criteria. The combined outcome run stratifies on an early Mediator HYPER event.
+
+R1.4 | Selected descriptive component scoring counts
+component|scope|early_qualifying_n_scored|measured_nonqualifying_n_scored
+INSULIN_ON_HYPERGLYCEMIA_PATTERN|whole_stay|38537|1802
+INSULIN_ON_HYPERGLYCEMIA_PATTERN|closed_by_48h|37185|487
+ROUTINE_BASAL_DOSAGE_PATTERN|whole_stay|38600|1702
+ROUTINE_BASAL_DOSAGE_PATTERN|closed_by_48h|22543|86
+
+R1.6 | Archived exposure reconstruction | original archive aggregation
+outcome|n|archived_original_OR|archived_no_glucose_monitoring_OR|no_glucose_monitoring_ci_low|no_glucose_monitoring_ci_high
+Hyperglycemia|10510|0.175168|NA|NA|NA
+Severe hyperglycemia|20450|0.485022|0.201854|0.181947|0.223939
+Hypoglycemia|48724|1.204148|1.229680|1.114207|1.357121
+Severe hypoglycemia|49244|1.129152|1.232520|1.095922|1.386143
+The optimized Firth propensity fit recovered the original hyperglycemia OR (95% CI 0.153739 to 0.199584). With monitoring removed, 3/10,510 scored above the median and all three had the event. Maximum absolute SMD was 1.746394, and no finite OR was reported. July 2022 records account for the date-window audit count and were accepted by the author for the archive replay.
+
+R1.9 | Mortality denominators
+analysis|unit|denominator|positives|rate_pct
+Table 1|people|29577|2834|9.581770
+Table 1|admissions|48354|3000|6.204244
+Table S2 archived 24h|admissions|50536|3130|6.193605
+Table S2 archived 48h|admissions|50536|3130|6.193605
+Table S2 archived 72h|admissions|50199|2793|5.563856
+Figure 2 scored before bin exclusion|admissions|48450|3009|6.210526
+Figure 2 plotted bins|admissions|48425|3007|6.209602
+
+R1.9 | Attribution and timestamps
+person_death_pairs_with_one_admission|2679
+person_death_pairs_with_two_admissions|148
+person_death_pairs_with_three_admissions|7
+person_death_pairs_with_four_admissions|1
+person_death_pairs_with_multiple_admissions|156
+extra_admission_links|165
+people_with_conflicting_death_times|17
+comparison_admissions_excluded_for_conflicting_death_times|36
+paired_table1_admissions|48318
+paired_table1_original_positive_admissions|2992
+paired_table1_single_admission_positives|2834
+archived_48h_positive_admissions_lost_at_72h|337
+with_discharge_stamped_marker_between_48h_and_72h|337
+with_actual_death_between_48h_and_72h|8
+
+R1.16 | Archived Figure 2 score bins
+bin|admissions|people|deaths|mean_score|include_in_plot|mortality_pct
+(-0.002,0.1]|8|8|0|0.017361|false|0.000000
+(0.1,0.2]|17|17|2|0.175612|false|11.764706
+(0.2,0.3]|204|199|22|0.264171|true|10.784314
+(0.3,0.4]|985|916|76|0.366112|true|7.715736
+(0.4,0.5]|4978|4297|408|0.466974|true|8.196063
+(0.5,0.6]|5291|4753|495|0.557050|true|9.355509
+(0.6,0.7]|16236|12710|937|0.653130|true|5.771126
+(0.7,0.8]|9245|7643|638|0.745200|true|6.901028
+(0.8,0.9]|6742|5274|305|0.848207|true|4.523880
+(0.9,1.0]|4744|4363|126|0.956441|true|2.655987

@@ -8,11 +8,12 @@ data from six Israeli general hospitals, drawn from Kineret,\citep{rappoport2025
 network, represented in the Observational Medical Outcomes Partnership (OMOP)
 common data model. The assessed recommendations are those of the national
 position paper on the treatment of diabetes in hospitalization in a general
-hospital,\citep{hochberg2023inpatient} issued in September 2023. The
-pre-intervention period ends immediately before publication (August 2022--July
-2023) and the post-intervention period begins a year after it (August
-2024--December 2025), the intervening months being excluded to allow for
-staggered adoption.
+hospital,\citep{hochberg2023inpatient} issued in September 2023.
+\rtemporal{Several recommendations were already reflected in care before
+formal publication. September 2023 is the common reference point for the
+time-series analysis. The descriptive comparison uses August 2022--July
+2023 as the prepublication period and August 2024--December 2025 as the
+later period. The time series includes the intervening months.}
 
 Kineret was not mapped to an international coding system at the time of this
 work, so a dataset-specific concept index---a many-to-one mapping from local
@@ -40,6 +41,8 @@ Hypoglycemia was deliberately not an entry criterion: the cohort is defined by
 hyperglycemic burden, and hypoglycemia is treated throughout as an outcome
 rather than as a route into the study population. Full eligibility rules are
 given in Supplementary Appendix~S1.
+\rnine{Supplementary Figure~S1 shows cohort selection and the analytic
+populations for the mortality analyses.}
 
 \subsection{Abstraction input}
 
@@ -50,6 +53,10 @@ to fall at fixed daily times because meal times are not recorded in the source
 data. The \emph{context input} holds one row per admission of baseline
 characteristics from the first 48 hours, from which a modified Charlson
 comorbidity index (CCI) was computed (Supplementary Appendix~S1).
+
+\rthree{Home medication use was ascertained from the chronic-medication list
+recorded by a clinician at admission (Kineret drug type 32865). Inpatient
+administrations were identified separately (drug types 32818 and 32833).}
 
 \subsection{Guideline adherence assessment}
 
@@ -100,8 +107,13 @@ so that outcome ascertainment and adherence assessment draw on a single
 explicit knowledge base. Thirty-day mortality was taken from linked death
 records, defined as death between 14 days before and 30 days after the recorded
 discharge datetime, the backward tolerance capturing in-hospital deaths whose
-death record precedes the discharge timestamp. Operational definitions are
-given in Supplementary Appendix~S2.
+death record precedes the discharge timestamp.
+\rnine{The original linkage was applied to each admission, allowing multiple
+admissions to link to the same death. Data preparation encoded the flag as a
+death marker at recorded discharge. The submitted mortality models applied
+their time cutoffs to this marker. The mortality audit used the linked death
+date to check timing and repeated attribution (Supplementary Appendix~S9).}
+Operational definitions are given in Supplementary Appendix~S2.
 
 \subsection{Statistical analysis}
 
@@ -117,22 +129,31 @@ unadjusted Welch $t$-intervals, and $P$ values were adjusted across
 component-level comparisons by the Benjamini--Hochberg false discovery rate
 (FDR) procedure.\citep{benjamini1995controlling} Monthly means carry 95\% CIs
 from the within-month standard error, and the temporal trend is an ordinary
-least-squares fit to those means.
+least-squares fit to those means in the descriptive plot.
 
-Whole-admission adherence was compared between admissions ending in death
-within 30 days and those not, and the graded relationship tested by logistic
-regression on the continuous score, reported as the odds ratio (OR) per
-0.1-point increase, then adjusted for age, sex, modified CCI, and hospital with
-standard errors clustered on patient identity. Both are descriptive, since
-whole-admission adherence does not strictly precede the outcome.
+\rtemporal{We used the prepublication trend as the reference for segmented
+regression of monthly mean adherence, pooled across hospitals and fitted
+for each hospital. The models estimate the change in level and the change
+in slope at September 2023. The pooled model includes hospital fixed
+effects, and monthly uncertainty estimates account for serial correlation.
+Sensitivity analyses use October 2023 as the first full month after
+publication and admission-level models with uncertainty clustered by
+patient.}
+
+\rnine{Whole-admission mortality models used the same complete-case sample
+for the unadjusted estimates and the estimates adjusted for age, sex,
+modified CCI, and hospital. We report both odds ratios (ORs) per 0.1-point
+increase in adherence, with standard errors clustered by patient. We
+compared the original linkage rule with one admission per linked death.
+These models describe associations with adherence across the whole stay.}
 
 To identify which individual recommendations were associated with each
 complication, one model was fitted per complication at cutoffs of 24, 48, and
-72 hours. Each row is an admission--complication pair, labelled positive if the
-complication first occurred at or after the cutoff and negative if it never
-occurred; admissions in which it occurred \emph{before} the cutoff were
-excluded, since a pre-existing condition cannot be attributed to subsequent
-in-stay care, and adherence and covariates were computed only up to the cutoff.
+72 hours. \rfour{In the submitted analyses, the cutoff determined eligibility
+for each admission--complication pair. Admissions with a recorded event before
+the cutoff were excluded. Adherence was summarized from admission until the
+first later recorded event for positive admissions or until discharge for
+negative admissions.}
 Models were fitted by bias-reduced (Firth penalized-likelihood) logistic
 regression,\citep{firth1993bias} unpenalized maximum likelihood having failed
 to converge under separation for most complications. Correlated predictors were
@@ -142,19 +163,32 @@ windows. To avoid mechanical circularity, routine glucose monitoring was
 excluded from the glycemic models, since glucose measurement is itself the
 mechanism by which those events are detected.
 
-Because these models estimate conditional predictive associations rather than
-treatment effects, overall adherence and the recurrent components were
-re-evaluated by inverse probability of treatment weighting, with adherence
-dichotomized at the median of each outcome's eligible population. The binary
-exposure is intrinsic to the design rather than a simplification, since the
-propensity score \citep{rosenbaum1983central} and the standardized mean
-differences (SMDs) used to verify balance \citep{austin2009balance} are
-two-group constructs undefined for a continuous exposure; retaining continuous
-adherence in the regressions above therefore makes the two designs
-complementary. Propensity scores were estimated by bias-reduced logistic
+\rfour{Overall adherence and the recurrent components were also analyzed using
+inverse probability of treatment weighting, comparing admissions above the
+median with those at or below it in each outcome's eligible population.}
+Propensity scores \citep{rosenbaum1983central} were estimated by bias-reduced logistic
 regression, converted to stabilized weights and trimmed at the 1st and 99th
-percentiles. Balance was assessed by the maximum post-weighting SMD, with
+percentiles. Balance was assessed by the maximum post-weighting standardized
+mean difference (SMD),\citep{austin2009balance} with
 $<$0.10 required for an estimate to be interpretable; pairs failing this are
 reported as non-estimable. Confidence intervals are unadjusted throughout, so an
 interval excluding the null may accompany a nonsignificant adjusted $P$ value.
 Analyses used Python 3.13 (Supplementary Appendix~S1).
+
+\rfour{The revised outcome analyses used 48 hours as the primary landmark
+and 24 and 72 hours as sensitivities. Eligibility required continued
+observation and a diabetes diagnosis or qualifying glucose measurements
+recorded by the landmark. Adherence used only opportunities completed by
+that time. Glycemic models required a later glucose measurement and counted
+recorded events after the landmark. Other inpatient models used first
+recorded onsets after the landmark. Mortality used linked death dates and
+was also assessed with one admission per death.}
+
+\rfour{Pooled propensity models included age, sex, hospital, comorbidity
+score, and a recorded hyperglycemia event before the landmark. The
+24-hour models omitted the comorbidity summary because the input could
+include information through hour 48. We also fit models within each early
+hyperglycemia stratum using the pooled adherence threshold. Glycemic models
+excluded routine glucose monitoring from the score, with a sensitivity
+excluding all glucose-monitoring components. Revised confidence intervals
+accounted for repeated admissions within patients (Appendix~S8).}

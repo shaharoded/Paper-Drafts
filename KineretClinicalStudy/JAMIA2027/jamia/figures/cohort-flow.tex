@@ -1,0 +1,72 @@
+% Cohort flow from the R1.9 VM audit. Requires TikZ and arrows.meta.
+\begingroup
+\fontencoding{OT1}\selectfont
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    box/.style={anchor=north west, align=left, rounded corners=2pt,
+        draw=black!45, fill=black!3, text width=5.93cm, minimum height=9.5mm,
+        inner xsep=5pt, inner ysep=4pt},
+    final/.style={box, draw=blue!50!black, fill=blue!6},
+    heading/.style={anchor=north west, inner sep=0pt, font=\sffamily\small\bfseries},
+    note/.style={anchor=west, inner sep=0pt, align=left, font=\sffamily\scriptsize, text=black!80},
+    link/.style={-{Stealth[length=2mm]}, draw=black!65, line width=0.55pt}
+]
+
+\node[heading] at (0,0) {A. Study cohort (Table 1)};
+\node[note, anchor=north west, font=\sffamily\scriptsize\bfseries]
+    at (6.57,-0.28) {Visit IDs\\excluded};
+\node[box] (source) at (0,-0.65)
+    {\textbf{Source visit master}\\3,101,518 visit IDs, 78,708 people};
+\node[box] (dates) at (0,-1.93)
+    {\textbf{August 2022 to December 2025}\\801,994 visit IDs, 77,869 people};
+\node[box] (inpatient) at (0,-3.21)
+    {\textbf{Inpatient visits}\\195,258 admissions, 76,675 people};
+\node[box] (linkage) at (0,-4.49)
+    {\textbf{Unambiguous visit linkage}\\183,374 admissions, 73,877 people};
+\node[box] (department) at (0,-5.77)
+    {\textbf{Eligible department}\\168,676 admissions, 67,115 people};
+\node[box] (stay) at (0,-7.05)
+    {\textbf{Stay of 48 hours to 14 days}\\123,960 admissions, 61,268 people};
+\node[box] (alive) at (0,-8.33)
+    {\textbf{Alive beyond 48 hours}\\123,957 admissions, 61,268 people};
+\node[box] (adult) at (0,-9.61)
+    {\textbf{Adult at admission}\\123,388 admissions, 60,766 people};
+\node[final] (cohort) at (0,-10.89)
+    {\textbf{Diabetes or qualifying hyperglycemia}\\48,354 admissions, 29,577 people};
+\node[note, anchor=north west] at (0,-12.04)
+    {All 48,354 study admissions were present in Mediator.};
+
+\foreach \previousnode/\nextnode/\excludedIDs in {
+    source/dates/{2,299,524}, dates/inpatient/{606,736},
+    inpatient/linkage/{11,884}, linkage/department/{14,698},
+    department/stay/{44,716}, stay/alive/{3}, alive/adult/{569},
+    adult/cohort/{75,034}
+}{
+    \draw[link] (\previousnode.south) -- node[midway, coordinate] (midpoint) {} (\nextnode.north);
+    \node[note] at (6.57,0 |- midpoint) {\excludedIDs};
+}
+
+\node[heading] at (8.85,0) {B. Scored admissions (Figure 2)};
+\node[box] (scored) at (8.85,-0.65)
+    {\textbf{Available pattern scores}\\98,050 admissions, 36,962 people};
+\node[final] (windowed) at (8.85,-2.25)
+    {\textbf{First pattern score in figure window}\\48,450 admissions, 29,632 people};
+\node[final] (plotted) at (8.85,-3.85)
+    {\textbf{Admissions in displayed bins}\\48,425 admissions, 29,619 people};
+\draw[link] (scored.south) -- (windowed.north)
+    node[midway, note, right=4pt] {49,600 outside score window};
+\draw[link] (windowed.south) -- (plotted.north)
+    node[midway, note, right=4pt] {25 in bins with fewer than 30};
+\node[note, anchor=north west, text width=6.25cm] at (8.85,-5.04)
+    {All passed visit linkage, length-of-stay,\\and mortality-label checks.};
+
+\node[heading] at (8.85,-6.3) {C. Archived mortality models (Table S2)};
+\node[box] (earlymodels) at (8.85,-6.92)
+    {\textbf{24- and 48-hour model populations}\\50,536 admissions, 30,646 people};
+\node[final] (latemodel) at (8.85,-8.52)
+    {\textbf{72-hour model population}\\50,199 admissions, 30,488 people};
+\draw[link] (earlymodels.south) -- (latemodel.north)
+    node[midway, note, right=4pt] {337 excluded at 72 hours};
+
+\end{tikzpicture}
+\endgroup

@@ -28,7 +28,8 @@ Unique patients & 29,577 \\
 Age, mean (median), y & 71.9 (73.3) \\
 Male sex & 54.3\% \\
 Length of stay, median, d & 5.55 \\
-30-day mortality & 9.58\% \\
+\rnine{Patients with at least one death-linked admission} & \rnine{2,834/29,577 (9.58\%)} \\
+\rnine{Death-linked admissions} & \rnine{3,000/48,354 (6.20\%)} \\
 \midrule
 Documented diabetes diagnosis & 35.3\% \\
 Recurrent hyperglycemia & 74.7\% \\
@@ -36,22 +37,23 @@ Extreme glucose ($\geq$250 mg/dL) & 60.2\% \\
 Hyperglycemia among admissions with diabetes & 50.3\% \\
 Diabetes diagnosis among admissions with hyperglycemia & 21.5\% \\
 \midrule
-Pre-intervention cohort &
+\rtemporal{Prepublication cohort} &
 \makecell[r]{21,605 admissions\\17,002 patients} \\
-Post-intervention cohort &
+\rtemporal{Later comparison cohort} &
 \makecell[r]{16,182 admissions\\11,201 patients} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Adherence and its change following national implementation}
+\subsection{Adherence around guideline publication}
 \label{sec:adherence-results}
 
 Adherence varied sharply across recommendations, and the split followed the
 kind of action required rather than its clinical weight
 (Table~\ref{tab:adherence}). Single discrete actions on admission were
-near-universal: SGLT2 discontinuation was complete (1.00) and creatinine
-measurement almost so (0.98). Recommendations calling for repeated insulin
+near-universal: \rthree{the mean score for withholding selected home
+antidiabetic drugs throughout hospitalization was 1.00} and the mean score
+for creatinine measurement was 0.98. Recommendations calling for repeated insulin
 decisions across the stay were not: insulin following hyperglycemia scored 0.15, the
 two routine basal dosing components 0.21 and 0.23, and bolus reduction after
 hypoglycemia 0.28---all with a median of zero, meaning the expected action
@@ -61,13 +63,22 @@ largely independent of whether diabetes had been formally documented (0.669 vs
 0.661 among admissions with hyperglycemia in the first 48 hours), a difference
 reaching significance only by virtue of the sample size.
 
+\ifdefined\JAMIAmarked\begingroup\color{red}\textbf{[R1.4]} \fi
+Among 48,352 admissions still in hospital after 48 hours, those with early
+qualifying hyperglycemia had a median of six scored patterns over the stay,
+compared with four among those with measured glucose who did not meet the
+early glycemic entry criteria. Mean adherence was 0.674 and 0.770,
+respectively. Insulin after hyperglycemia contributed to 97.2\% and 20.9\%
+of scores, respectively (Supplementary Appendix~S8).
+\ifdefined\JAMIAmarked\endgroup\fi
+
 \begin{table}[t]
 \centering
 \caption{Adherence to each assessed inpatient diabetes guideline
-recommendation over the whole study period, and its change following
-national implementation. Scores range from 0 (nonadherence) to 1 (complete
+recommendation over the whole study period and in the two
+\rtemporal{publication comparison periods}. Scores range from 0 (nonadherence) to 1 (complete
 adherence). $\Delta$ is the absolute difference in mean adherence between the
-post- and pre-intervention periods, with unadjusted 95\% CIs; $P$ values were
+later and prepublication periods, with unadjusted 95\% CIs; $P$ values were
 adjusted across component-level comparisons using the Benjamini--Hochberg
 false discovery rate procedure.}
 \label{tab:adherence}
@@ -92,7 +103,7 @@ Creatinine measurement on admission
   & 0.98 & 1.00 & 0.98 & 0.99 & $+$0.01 (0.008 to 0.014) & $<.001$ \\
 Antidiabetic discontinuation on admission
   & 0.66 & 0.86 & 0.62 & 0.75 & $+$0.13 (0.075 to 0.192) & $<.001$ \\
-SGLT2 discontinuation on admission
+\rthree{Withholding selected home drugs throughout stay}
   & 1.00 & 1.00 & 1.00 & 1.00 & 0.00 (--) & -- \\
 Basal insulin continuation on admission
   & 0.66 & 1.00 & 0.63 & 0.67 & $+$0.04 (0.002 to 0.089) & .054 \\
@@ -112,30 +123,33 @@ Routine basal dosage (dose)
 \end{tabularx}
 \end{table}
 
-Overall adherence rose from 0.682 before the guideline to 0.703 after
-($P<.001$; Figure~\ref{fig:adherence-trend}), with monthly scores trending
-upward across the period. The absolute change is small, and its significance
-reflects the number of admissions rather than the size of the shift.
+\rtemporal{In the descriptive comparison, mean adherence was 0.682 in the
+prepublication period and 0.703 in the later period ($P<.001$,
+Figure~\ref{fig:adherence-trend}). Monthly scores trended upward across
+the study period.}
 Component-level changes were uneven (Table~\ref{tab:adherence}). Glucose
 monitoring improved most---on admission from 0.78 to 0.93---and discontinuation
 of high-hypoglycemia-risk antidiabetic agents on admission rose from 0.62 to
 0.75. Gains in the insulin-management components were significant but marginal
 ($+$0.01 to $+$0.03), leaving them close to their already low baselines, while
-dose reduction after hypoglycemia did not change and SGLT2 discontinuation was
-already complete in both periods. Center-level trajectories ranged from
+dose reduction after hypoglycemia did not change and \rthree{withholding selected home drugs
+throughout the stay scored 1.00 in both periods}. Center-level trajectories ranged from
 improvement through no measurable change to modest decreases, so the pooled
 increase conceals substantial inter-hospital heterogeneity.
 
+\rtemporal{The pooled segmented analysis estimated an immediate change of
+$-0.31$ percentage points at formal publication in September 2023
+(95\% CI $-1.50$ to 0.89). Hospital estimates ranged from $-2.94$ to
+$+1.20$ percentage points. Barzilai Medical Center had the largest
+estimated increase ($+1.20$, 95\% CI 0.55 to 1.85).}
+
 \subsection{Adherence and clinical outcomes}
 
-Higher adherence was associated with lower 30-day mortality
-(Figure~\ref{fig:adherence-mortality}). Survivors had a higher mean adherence
-score than those who died (0.693 vs 0.652, $P<.001$), and mortality fell across
-adherence strata from 11\% to roughly 3\%. On the continuous score, each
-0.1-point increase carried 16.8\% lower odds of death (OR, 0.832; 95\% CI,
-0.811--0.853), so the association is graded rather than threshold-like, and
-adjusting for age, sex, comorbidity burden and hospital left it intact
-(adjusted OR, 0.757; 95\% CI, 0.727--0.788, per 1-SD increase). Adherence to the insulin-management
+\rnine{In the descriptive analysis of whole-admission adherence, unadjusted
+and adjusted mortality ORs per 0.1-point increase were 0.829 (95\% CI
+0.809--0.850) and 0.827 (0.805--0.849) on the same 48,316 admissions.
+With one admission per linked death, the corresponding ORs were 0.824
+(0.804--0.844) and 0.821 (0.800--0.844).} Adherence to the insulin-management
 recommendations showed negligible correlation with subsequent hypoglycemic
 burden, for both hypoglycemia ($r=0.052$) and severe hypoglycemia ($r=0.056$;
 $n=40{,}719$).
@@ -156,24 +170,34 @@ basal-dose components appeared in fewer, more outcome-specific models.
 Direction was not uniform---the same component could carry opposite signs for
 different endpoints.
 
-\subsection{Propensity-weighted evaluation}
+\subsection{Association with outcomes after accounting for early hyperglycemia}
 
-The overall-adherence analyses achieved satisfactory covariate balance (maximum
-post-weighting SMD $<$0.08). Relative to the low-adherence group, above-median
-adherence carried 44\% lower odds of 30-day mortality (OR, 0.557; 95\% CI,
-0.514--0.603), 82\% lower odds of hyperglycemia (OR, 0.175) and 52\% lower odds
-of severe hyperglycemia (OR, 0.485), all adjusted $P<.001$, against 20\% higher
-odds of hypoglycemia (OR, 1.204; 95\% CI, 1.090--1.331;
-Table~\ref{tab:iptw-overall}). Nothing survived correction for the remaining
-five outcomes. The asymmetry between those two directions is the substantive
-result: the reduction in hyperglycemic burden is roughly ninefold larger on the
-log-odds scale than the accompanying increase in hypoglycemia, and the increase
-in \emph{severe} hypoglycemia did not reach significance (OR, 1.129; adjusted
-$P=.096$).
+\rfour{At the 48-hour landmark, 47,357 admissions met the entry criteria.
+Each pooled glycemic model included 42,583 admissions with later glucose
+testing, a defined score, and complete covariates. Above-median adherence
+was associated with higher odds of recorded hyperglycemia (OR 1.239,
+95\% CI 1.177--1.304), severe hyperglycemia (1.227, 1.169--1.287),
+hypoglycemia (1.705, 1.533--1.896), and severe hypoglycemia (1.663,
+1.463--1.890). The pooled glycemic models had a maximum post-weighting SMD
+of 0.083. The shared propensity fit for these outcomes in the early
+hyperglycemia stratum at 48 hours did not converge.}
+
+\rnine{The pooled 48-hour OR for linked mortality was 0.996 (95\% CI
+0.918--1.081), and the OR assigning each death to one admission was 0.977
+(0.899--1.063). Both 24-hour intervals included 1. Both 72-hour estimates
+were below 1 in the smaller population still observed at that landmark
+(Appendix~S8).}
+
+\subsection{Submitted propensity-weighted comparisons}
+
+\rfour{Tables~\ref{tab:iptw-overall} and~\ref{tab:iptw-patterns} show the
+submitted overall and component-level results for reference. Those models
+used outcome-specific admission windows and excluded admissions with an
+event before the model cutoff.}
 
 \begin{table}[t]
 \centering
-\caption{Inverse probability of treatment weighting analysis of overall
+\caption{\rfour{Submitted} inverse probability of treatment weighting analysis of overall
 guideline adherence. Adherence was dichotomized at the median of each
 outcome's eligible population, so $\beta$ is the log-odds ratio comparing the
 above-median with the at-or-below-median group and OR $=\exp(\beta)$.
@@ -212,24 +236,16 @@ that dichotomizing at the median produces groups too dissimilar to balance;
 those coefficients were numerically degenerate and are reported as
 non-estimable.
 
-Eight associations were both significant and adequately balanced
-(Table~\ref{tab:iptw-patterns}). Above-median adherence to routine basal
-insulin dosing, routine glucose monitoring and insulin administration following
-hyperglycemia each remained associated with lower 30-day mortality. For
-glycemic outcomes, insulin following hyperglycemia (78\% lower odds; OR, 0.220)
-and routine basal insulin dosing (60\% lower odds; OR, 0.402) were associated
-with substantially lower odds of subsequent severe hyperglycemia, while insulin
-following hyperglycemia also carried 28\% higher odds of hypoglycemia (OR,
-1.283)---the same trade-off seen at the level of overall adherence. Adherence to glucose monitoring on
-admission was associated with a higher recorded incidence of hyperglycemia and
-severe hyperglycemia; since these outcomes are ascertained from glucose
-measurements, more frequent early measurement mechanically increases the chance
-of recording an event, so both associations likely reflect ascertainment rather
-than harm.
+\rfour{Eight component associations in the submitted analysis met the
+significance and balance criteria (Table~\ref{tab:iptw-patterns}). The estimates
+include associations between insulin management scores and recorded glycemic
+events and linked mortality. Glucose monitoring on admission was associated
+with greater odds of recorded hyperglycemia and severe hyperglycemia. More
+frequent testing provides more opportunities to detect these events.}
 
 \begin{table}[t]
 \centering
-\caption{Inverse probability of treatment weighting analysis of individual
+\caption{\rfour{Submitted} inverse probability of treatment weighting analysis of individual
 guideline recommendations. Rows are the component--outcome pairs that were
 both statistically significant after false discovery rate correction and
 adequately balanced after weighting (maximum standardized mean difference
@@ -268,12 +284,6 @@ Hypoglycemia & Insulin after hyperglycemia
 \bottomrule
 \end{tabular}
 \end{table}
-
-These are the same components that showed the largest implementation gaps:
-insulin following hyperglycemia (mean adherence, 0.15) and routine basal
-insulin dosing (0.21--0.23) are simultaneously the least-implemented
-recommendations assessed and, after weighting, among those most strongly
-associated with mortality and with severe hyperglycemia.
 
 % =====================================================================
 % Table 2 -- merged overall adherence + pre/post change

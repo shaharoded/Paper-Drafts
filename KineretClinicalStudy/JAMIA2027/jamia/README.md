@@ -2,6 +2,10 @@
 
 Prepared against [JAMIA's instructions to authors](https://academic.oup.com/jamia/pages/General_Instructions), checked 17 October 2026. Article type: Research and Applications (4,000-word body, 250-word structured abstract, at most four tables and six figures).
 
+## Major revision
+
+The [analysis handoff](revision/ANALYSIS_HANDOFF.md) links each reviewer comment to its evidence and open work. The [response draft](revision/RESPONSE_TO_REVIEWERS.md) is the journal-facing reply. Compile the marked versions from this directory using [the main wrapper](revision/marked.tex) and [the supplement wrapper](revision/marked_supplementary.tex).
+
 ## Sources and build
 
 `main.tex` includes the abstract, background/objective, methods, results, discussion, conclusion, statements, references, and finally `figure-legends.tex`. Legends include the existing alt text and retain the figure labels used in the body. Figures are supplied separately; tables are located in the source after their first citing paragraph. `supplementary.tex` compiles independently and shares `references.bib`. Scientific content is retained from the supplied draft.

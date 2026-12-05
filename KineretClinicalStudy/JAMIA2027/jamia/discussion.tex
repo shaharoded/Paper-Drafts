@@ -3,11 +3,10 @@
 
 \subsection{Principal findings}
 
-Adherence to the national inpatient hyperglycemia recommendations improved
-after their introduction, and higher adherence was consistently associated with
-lower mortality and reduced hyperglycemic complications. Adherence was not
-uniform: near-universal implementation was observed for several admission and
-medication-management actions, whereas the largest gaps were concentrated in
+\rtemporal{Adherence was modestly higher in the later comparison period.
+Several recommendations were already part of recorded care before they
+were formally published.} Near-universal implementation was observed
+for several admission and medication-management actions, whereas the largest gaps were concentrated in
 insulin management. This pattern separates recommendations satisfied by a single
 discrete action, such as ordering a laboratory test or discontinuing a
 medication on admission, from those requiring repeated insulin decisions
@@ -16,46 +15,28 @@ value reflecting the number of admissions rather than the size of the effect,
 and it was accompanied by substantial inter-hospital heterogeneity that the data
 do not explain.
 
-The clearest outcome signal was for 30-day mortality. The propensity-weighted
-estimate is primary, being the only one whose exposure window---a fixed
-early-admission period---is guaranteed to precede the outcome. Two descriptive
-estimates agree in direction: whole-admission adherence adjusted for baseline
-characteristics, and a graded fall in mortality across the adherence range. A
-graded association is harder to explain by a simple difference in case mix,
-though it shares the whole-admission timing concern noted below. Because the
-three use different exposure definitions, they corroborate direction rather
-than magnitude.
+\rfour{Early glycemic status affected which care processes contributed to
+the adherence score. In the revised 48-hour analysis, higher adherence was
+associated with higher odds of all four recorded glycemic outcomes.
+The same direction was observed in the pooled 24- and 72-hour models.
+The 48-hour estimates for linked mortality were close to the null under
+both attribution rules. The 72-hour mortality estimates were below 1 in
+a different population defined by continued observation at 72 hours.}
 
-The glycemic findings show a favorable risk profile. Greater adherence bought a
-large reduction in hyperglycemic burden---roughly ninefold larger on the
-log-odds scale than the accompanying rise in hypoglycemia---at the cost of a
-small increase in mild hypoglycemia and no detectable increase in severe
-hypoglycemia, which is the balance the recommendations are intended to strike.
-The same asymmetry appears at component level, where insulin following
-hyperglycemia tracked lower severe hyperglycemia alongside more hypoglycemia.
-Since nonsignificance is not evidence of absence, the severe-hypoglycemia
-result shows no signal of harm at this sample size rather than establishing
-none exists.
-
-Adherence features ranked among the strongest retained predictors alongside
-established clinical variables---the practical requirement for treating them
-as monitorable quality targets. These findings have no direct precedent: the
-position paper was issued in 2023, and no prior study has measured adherence
-to it at this scale.
+\rfour{The glycemic models measure recorded events, whose detection depends
+on testing. Differences in illness severity, clinical indications for
+treatment, and glucose surveillance may contribute to the associations.
+The effect of implementing the guideline on complications remains
+uncertain.}
 
 \subsection{Implications}
 
-The most actionable pattern in these results is a convergence. The
-recommendations showing the largest implementation gaps---insulin following
-hyperglycemia, and the frequency and dose components of routine basal
-insulin---are also among those most consistently associated with subsequent
-outcomes after balancing measured baseline characteristics. The components
-where practice departs most from the guideline are therefore not peripheral
-ones, and this identifies them as natural targets for decision support: they
-are repeated insulin decisions distributed across a hospitalization,
-precisely the kind of task where a prompt at the point of care can plausibly
-help, and unlike the admission recommendations they are not already at
-ceiling.
+\rfour{Insulin following hyperglycemia and the frequency and dose components
+of routine basal insulin had the lowest measured adherence. These repeated
+care processes can be examined individually to understand when the expected
+actions were recorded and what circumstances may explain low scores.
+Estimating the clinical consequences of higher adherence requires
+accounting for the timing and indications for treatment.}
 
 This should not be read as an attribution of fault. A low adherence score
 records that the action expected by the guideline is absent from the record,
@@ -81,6 +62,22 @@ here.
 
 \subsection{Limitations}
 
+\ifdefined\JAMIAmarked\begingroup\color{red}\textbf{[R1.2]} \fi
+For insulin after hyperglycemia, the rule scores a missed dose only when a
+scheduled meal window overlaps a high-glucose interval and no modeled
+insulin-coverage interval overlaps that window. The rule assigns four hours
+of coverage after a qualifying insulin record. High glucose outside these windows
+creates no additional missed-dose penalty. Actual meal times and fasting
+status were unavailable, so a zero score may include appropriate withholding.
+In a sensitivity sample of 250 admissions, the mean score was 0.174 under
+the original schedule and ranged from 0.130 to 0.199 when we varied meal
+timing or window width (Supplementary Appendix~S6).
+In a separate sample of 500 admissions with a basal dose score, five used
+the default weight to score a dose. Varying the default from 65 to 88~kg
+changed the sample mean by less than 0.001, although the mean in those
+five admissions ranged from 0.611 to 0.749 (Supplementary Appendix~S7).
+\ifdefined\JAMIAmarked\endgroup\fi
+
 The design is observational, and none of the estimates should be read as causal
 effects. Residual confounding remains throughout: weighting balances only
 measured covariates, and unmeasured factors---real-time illness severity above
@@ -88,28 +85,26 @@ all, and decisions to limit or de-escalate treatment---cannot be excluded.
 Direction was not uniform across outcomes, reflecting differences in indication
 and applicability.
 
-The mortality analyses divide by exposure definition. The component-level and
-propensity-weighted models score adherence over a fixed early-admission window,
-so exposure strictly precedes outcome. The adjusted estimate instead averages
-adherence over the whole admission and is descriptive: because 30-day mortality
-is predominantly an end-of-admission event, and guideline-concordant management
-is frequently de-escalated in patients on a deteriorating trajectory, that
-average incorporates the period immediately preceding death, where adherence
-may reflect the course of care rather than determine it. Dichotomizing
-adherence at the median, as the weighting requires, discards dose-response
-information and costs power.
+\rnine{Whole-admission scores can reflect changes in care during clinical
+deterioration. In the revised landmark analyses, we used the linked
+death date and checked sensitivity to assigning a death to one admission.
+Eligibility at each landmark conditions on the patient still being in
+hospital at that time.} \rfour{Dichotomizing adherence at the median
+summarizes a contrast between two score groups and obscures variation
+within those groups.}
 
 Adherence and outcomes were ascertained during the same hospitalization, and
 detecting glycemic events depends on glucose being measured; routine glucose
 monitoring was therefore excluded from the glycemic models, though residual
-detection effects may remain for other monitoring recommendations. The
-pre--post comparison is uncontrolled, so secular trends in inpatient care
-cannot be separated from the implementation itself, and the non-mortality
-models do not account for the competing risk of death, which biases those
-endpoints conservatively. The findings come from adult inpatients in Israeli
-general hospitals under a single national guideline, so the adherence levels
-observed and the components that proved most consequential may differ
-elsewhere. Finally, the data are assembled from hospital admissions rather than
+detection effects may remain for other monitoring recommendations.
+\rtemporal{The time series uses each hospital's prepublication trajectory as
+its reference. Secular trends and changes in practice around the same time
+could contribute to departures from that trajectory, so we interpret them
+as changes around publication.} The non-mortality models do not account
+for the competing risk of death, which biases those endpoints conservatively.
+The findings come from adult inpatients in Israeli
+general hospitals under a single national guideline. \rfour{Adherence levels
+and outcome associations may differ elsewhere.} Finally, the data are assembled from hospital admissions rather than
 from a longitudinal record, so chronic diagnoses managed in the community may
 be incompletely captured; ascertaining eligibility and glycemic outcomes from
 glucose measurements rather than diagnosis codes limits the consequences, but
