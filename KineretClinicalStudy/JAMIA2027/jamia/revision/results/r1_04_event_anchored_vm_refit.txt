@@ -1,0 +1,1061 @@
+R1.4 | Kineret VM event-anchored models with updated estimators
+Source: author-supplied screenshots from the rerun of Reviewer_1_Comment_04_stratified_qatp_families.ipynb.
+UPDATED MODEL RUN
+Tables 1 and 2 and the input coverage are in r1_04_event_anchored_vm_results.txt.
+Use the refit entries here for the current model results. The first VM run is retained for comparison.
+The table numbers match the notebook. Each section starts with its TABLE heading.
+The first pipe-delimited line in each section is the column header. A blank field reproduces a blank in the output.
+For Tables 3, 5 through 8, and 10, see the status column for fit diagnostics. In Table 4, a fit status appears in the outcome column when an OR is unavailable.
+
+TABLE INDEX
+  3  Primary HYPER-anchored glycemic analysis. 63 rows by exposure and outcome.
+  4  HYPER-anchored sensitivity analyses (R1.5, R1.7, R1.8). 21 rows by exposure, covariate set and method.
+  5  48-hour landmark, early-HYPER stratum (R1.4). 36 rows by exposure and outcome.
+  6  48-hour landmark, no-early-HYPER stratum. 48 rows by exposure, outcome and covariate set. A separate block contains 10 covariate diagnostics.
+  7  HYPO-anchored hypoglycemia-response analysis. 20 rows by exposure and outcome.
+  8  Non-glycemic outcomes and mortality at 48 hours. 42 rows by outcome, early glycemic status and method.
+  9  Covariate balance for the primary HYPER-anchored fit (R1.5). 27 covariates and effective sample sizes for EB and IPTW.
+  10 Component screen (R2.2, R1.11). 62 rows by outcome and recommendation, with fit statuses and BH-FDR-adjusted P values.
+  11 Interrupted time series (R1.10, R2.1). 40 pooled fits across two breakpoints, 41 pooled monthly rows, and 18 fits by hospital and control.
+  12 Ketoacidosis phenotype and troponin audit (R1.18). Concept counts, source overlap, event-window labs and 24 troponin site-year rows.
+  13 Earlier combined-run reports. R1.10 models, R1.19 cohort summaries and inventory, R1.13 denominators, and R1.16 and R1.21 figure data.
+
+TABLE 3. Insulin recommendations vs glycemic outcomes, HYPER-anchored (primary)
+PRIMARY: HYPER-anchored cohort, extended covariates, entropy balancing.
+Adherence through 48h after the first HYPER; outcomes from then to day 14 or discharge.
+Transcription coverage: all 63 rows. Values and statuses follow the rerun printout.
+
+exposure|outcome|n (hi/lo)|split|OR (95% CI)|diff (95% CI)|hi vs lo|SMD b/a|ESS hi/lo|E-value (CI)|tests/day hi/lo|status
+Insulin after hyperglycemia|Hyper|32950 (11519/21431)|any credit 0.00|2.044 (1.914 to 2.182)|139.5 (127.9 to 151.1) per 1000|796.6 vs 657.1|0.54/0.000|8544/18697|1.72 (1.67)|3.59/3.19|ok
+Insulin after hyperglycemia|Severe hyper|32950 (11519/21431)|any credit 0.00|1.845 (1.745 to 1.951)|148.5 (135.4 to 161.7) per 1000|648.4 vs 499.8|0.54/0.000|8544/18697|1.92 (1.85)|3.59/3.19|ok
+Insulin after hyperglycemia|Hypo|32950 (11519/21431)|any credit 0.00|1.298 (1.158 to 1.454)|13.2 (7.3 to 19.2) per 1000|60.6 vs 47.3|0.54/0.000|8544/18697|1.88 (1.56)|3.59/3.19|ok
+Insulin after hyperglycemia|Severe hypo|32950 (11519/21431)|any credit 0.00|1.321 (1.153 to 1.514)|9.6 (4.8 to 14.4) per 1000|40.8 vs 31.2|0.54/0.000|8544/18697|1.94 (1.56)|3.59/3.19|ok
+Insulin after hyperglycemia|Days >=250|32950 (11519/21431)|any credit 0.00||12.3 (11.3 to 13.4) per 100 days|44.2 vs 31.8|0.54/0.000|8544/18697||3.59/3.19|ok
+Insulin after hyperglycemia|Days >=180|32950 (11519/21431)|any credit 0.00||13.2 (12.2 to 14.1) per 100 days|76.8 vs 63.7|0.54/0.000|8544/18697||3.59/3.19|ok
+Insulin after hyperglycemia|Days <70|32950 (11519/21431)|any credit 0.00||1.0 (0.7 to 1.4) per 100 days|4.2 vs 3.1|0.54/0.000|8544/18697||3.59/3.19|ok
+Insulin after hyperglycemia|Days <54|32950 (11519/21431)|any credit 0.00||0.2 (0.1 to 0.4) per 100 days|1.1 vs 0.9|0.54/0.000|8544/18697||3.59/3.19|ok
+Insulin after hyperglycemia|Day-mean glucose|32950 (11519/21431)|any credit 0.00||16.0 (14.4 to 17.6) mg/dL|201.8 vs 185.8|0.54/0.000|8544/18697||3.59/3.19|ok
+Routine basal frequency|Hyper|24074 (6618/17456)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Routine basal frequency|Severe hyper|24074 (6618/17456)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Routine basal frequency|Hypo|24074 (6618/17456)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Routine basal frequency|Severe hypo|24074 (6618/17456)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Routine basal frequency|Days >=250|24074 (6618/17456)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Routine basal frequency|Days >=180|24074 (6618/17456)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Routine basal frequency|Days <70|24074 (6618/17456)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Routine basal frequency|Days <54|24074 (6618/17456)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Routine basal frequency|Day-mean glucose|24074 (6618/17456)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Routine basal dose|Hyper|24074 (6609/17465)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Routine basal dose|Severe hyper|24074 (6609/17465)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Routine basal dose|Hypo|24074 (6609/17465)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Routine basal dose|Severe hypo|24074 (6609/17465)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Routine basal dose|Days >=250|24074 (6609/17465)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Routine basal dose|Days >=180|24074 (6609/17465)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Routine basal dose|Days <70|24074 (6609/17465)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Routine basal dose|Days <54|24074 (6609/17465)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Routine basal dose|Day-mean glucose|24074 (6609/17465)|any credit 0.00||||0.49/-||||EB no support (high score: hospital_Gmc)
+Continue home basal|Hyper|1402 (916/486)|at max 1.00|1.069 (0.788 to 1.452)|9.5 (-34.1 to 53.2) per 1000|833.6 vs 824.1|0.35/0.000|872/420|1.12 (1.00)|3.69/3.76|ok
+Continue home basal|Severe hyper|1402 (916/486)|at max 1.00|0.813 (0.635 to 1.042)|-45.1 (-98.5 to 8.2) per 1000|653.6 vs 698.8|0.35/0.000|872/420|1.34 (1.00)|3.69/3.76|ok
+Continue home basal|Hypo|1402 (916/486)|at max 1.00|0.950 (0.591 to 1.526)|-3.1 (-31.9 to 25.7) per 1000|63.0 vs 66.1|0.35/0.000|872/420|1.28 (1.00)|3.69/3.76|ok
+Continue home basal|Severe hypo|1402 (916/486)|at max 1.00|1.171 (0.638 to 2.151)|6.1 (-16.8 to 29.0) per 1000|43.4 vs 37.3|0.35/0.000|872/420|1.60 (1.00)|3.69/3.76|ok
+Continue home basal|Days >=250|1402 (916/486)|at max 1.00||-2.7 (-7.4 to 2.0) per 100 days|46.2 vs 48.9|0.35/0.000|872/420||3.69/3.76|ok
+Continue home basal|Days >=180|1402 (916/486)|at max 1.00||1.4 (-2.3 to 5.1) per 100 days|80.2 vs 78.8|0.35/0.000|872/420||3.69/3.76|ok
+Continue home basal|Days <70|1402 (916/486)|at max 1.00||1.2 (-0.3 to 2.7) per 100 days|4.7 vs 3.5|0.35/0.000|872/420||3.69/3.76|ok
+Continue home basal|Days <54|1402 (916/486)|at max 1.00||0.4 (-0.3 to 1.1) per 100 days|1.2 vs 0.8|0.35/0.000|872/420||3.69/3.76|ok
+Continue home basal|Day-mean glucose|1402 (916/486)|at max 1.00||-5.1 (-12.1 to 1.9) mg/dL|201.8 vs 206.9|0.35/0.000|872/420||3.69/3.76|ok
+Insulin family (mean)|Hyper|32986 (12208/20778)|any credit 0.00|1.936 (1.817 to 2.063)|130.4 (118.8 to 141.9) per 1000|788.4 vs 658.0|0.51/0.000|9141/17740|1.69 (1.64)|3.58/3.19|ok
+Insulin family (mean)|Severe hyper|32986 (12208/20778)|any credit 0.00|1.762 (1.667 to 1.862)|137.8 (124.8 to 150.9) per 1000|639.1 vs 501.3|0.51/0.000|9141/17740|1.87 (1.80)|3.58/3.19|ok
+Insulin family (mean)|Hypo|32986 (12208/20778)|any credit 0.00|1.373 (1.226 to 1.538)|16.0 (10.1 to 21.9) per 1000|61.7 vs 45.7|0.51/0.000|9141/17740|2.04 (1.72)|3.58/3.19|ok
+Insulin family (mean)|Severe hypo|32986 (12208/20778)|any credit 0.00|1.396 (1.217 to 1.601)|11.4 (6.6 to 16.2) per 1000|41.6 vs 30.2|0.51/0.000|9141/17740|2.10 (1.71)|3.58/3.19|ok
+Insulin family (mean)|Days >=250|32986 (12208/20778)|any credit 0.00||11.2 (10.1 to 12.3) per 100 days|43.2 vs 32.0|0.51/0.000|9141/17740||3.58/3.19|ok
+Insulin family (mean)|Days >=180|32986 (12208/20778)|any credit 0.00||12.4 (11.4 to 13.4) per 100 days|76.1 vs 63.7|0.51/0.000|9141/17740||3.58/3.19|ok
+Insulin family (mean)|Days <70|32986 (12208/20778)|any credit 0.00||1.2 (0.9 to 1.6) per 100 days|4.2 vs 3.0|0.51/0.000|9141/17740||3.58/3.19|ok
+Insulin family (mean)|Days <54|32986 (12208/20778)|any credit 0.00||0.3 (0.1 to 0.5) per 100 days|1.1 vs 0.8|0.51/0.000|9141/17740||3.58/3.19|ok
+Insulin family (mean)|Day-mean glucose|32986 (12208/20778)|any credit 0.00||14.0 (12.4 to 15.6) mg/dL|200.2 vs 186.2|0.51/0.000|9141/17740||3.58/3.19|ok
+Protocol w/o all monitoring|Hyper|33017 (16143/16874)|any credit 0.00||||0.52/-||||EB no support (low score: early_hypo)
+Protocol w/o all monitoring|Severe hyper|33017 (16143/16874)|any credit 0.00||||0.52/-||||EB no support (low score: early_hypo)
+Protocol w/o all monitoring|Hypo|33017 (16143/16874)|any credit 0.00||||0.52/-||||EB no support (low score: early_hypo)
+Protocol w/o all monitoring|Severe hypo|33017 (16143/16874)|any credit 0.00||||0.52/-||||EB no support (low score: early_hypo)
+Protocol w/o all monitoring|Days >=250|33017 (16143/16874)|any credit 0.00||||0.52/-||||EB no support (low score: early_hypo)
+Protocol w/o all monitoring|Days >=180|33017 (16143/16874)|any credit 0.00||||0.52/-||||EB no support (low score: early_hypo)
+Protocol w/o all monitoring|Days <70|33017 (16143/16874)|any credit 0.00||||0.52/-||||EB no support (low score: early_hypo)
+Protocol w/o all monitoring|Days <54|33017 (16143/16874)|any credit 0.00||||0.52/-||||EB no support (low score: early_hypo)
+Protocol w/o all monitoring|Day-mean glucose|33017 (16143/16874)|any credit 0.00||||0.52/-||||EB no support (low score: early_hypo)
+Protocol w/o routine monitoring (prior primary)|Hyper|33121 (16437/16684)|median 0.50|0.739 (0.699 to 0.780)|-63.8 (-75.3 to -52.4) per 1000|664.7 vs 728.5|0.52/0.000|14345/12103|1.42 (1.37)|3.43/3.27|ok
+Protocol w/o routine monitoring (prior primary)|Severe hyper|33121 (16437/16684)|median 0.50|0.792 (0.753 to 0.833)|-57.9 (-70.3 to -45.4) per 1000|513.4 vs 571.3|0.52/0.000|14345/12103|1.47 (1.40)|3.43/3.27|ok
+Protocol w/o routine monitoring (prior primary)|Hypo|33121 (16437/16684)|median 0.50|1.463 (1.311 to 1.633)|18.6 (13.4 to 23.9) per 1000|61.5 vs 42.9|0.52/0.000|14345/12103|2.22 (1.91)|3.43/3.27|ok
+Protocol w/o routine monitoring (prior primary)|Severe hypo|33121 (16437/16684)|median 0.50|1.347 (1.180 to 1.538)|9.9 (5.6 to 14.2) per 1000|39.6 vs 29.7|0.52/0.000|14345/12103|2.00 (1.62)|3.43/3.27|ok
+Protocol w/o routine monitoring (prior primary)|Days >=250|33121 (16437/16684)|median 0.50||-4.3 (-5.3 to -3.3) per 100 days|33.6 vs 37.9|0.52/0.000|14345/12103||3.43/3.27|ok
+Protocol w/o routine monitoring (prior primary)|Days >=180|33121 (16437/16684)|median 0.50||-5.6 (-6.6 to -4.6) per 100 days|64.6 vs 70.2|0.52/0.000|14345/12103||3.43/3.27|ok
+Protocol w/o routine monitoring (prior primary)|Days <70|33121 (16437/16684)|median 0.50||1.4 (1.0 to 1.7) per 100 days|4.2 vs 2.8|0.52/0.000|14345/12103||3.43/3.27|ok
+Protocol w/o routine monitoring (prior primary)|Days <54|33121 (16437/16684)|median 0.50||0.3 (0.1 to 0.4) per 100 days|1.1 vs 0.9|0.52/0.000|14345/12103||3.43/3.27|ok
+Protocol w/o routine monitoring (prior primary)|Day-mean glucose|33121 (16437/16684)|median 0.50||-10.5 (-11.9 to -9.0) mg/dL|185.0 vs 195.4|0.52/0.000|14345/12103||3.43/3.27|ok
+
+TABLE 4. Sensitivity of the HYPER-anchored estimates (R1.5, R1.7, R1.8)
+HYPER-anchored: adjustment set x method; whole-stay events for comparability.
+
+exposure|adj|method|Hyper|Severe hyper|Hypo|Severe hypo|Hyper (whole stay)|Hypo (whole stay)
+Insulin after hyperglycemia|core|EB|2.571 (2.416 to 2.735)|2.361 (2.240 to 2.489)|1.496 (1.345 to 1.664)|1.582 (1.393 to 1.797)|2.571 (2.416 to 2.735)|1.496 (1.345 to 1.664)
+Insulin after hyperglycemia|core|IPTW|2.597 (2.442 to 2.762)|2.383 (2.262 to 2.512)|1.507 (1.355 to 1.675)|1.598 (1.408 to 1.814)|2.597 (2.442 to 2.762)|1.507 (1.355 to 1.675)
+Insulin after hyperglycemia|core|CONT|1.146 (1.129 to 1.163)|1.128 (1.114 to 1.141)|1.063 (1.042 to 1.084)|1.076 (1.052 to 1.101)|1.146 (1.129 to 1.163)|1.063 (1.042 to 1.084)
+Insulin after hyperglycemia|extended|EB|2.044 (1.914 to 2.182)|1.845 (1.745 to 1.951)|1.298 (1.158 to 1.454)|1.321 (1.153 to 1.514)|2.044 (1.914 to 2.182)|1.298 (1.158 to 1.454)
+Insulin after hyperglycemia|extended|IPTW|2.122 (1.989 to 2.264)|1.910 (1.807 to 2.019)|1.321 (1.181 to 1.477)|1.356 (1.187 to 1.550)|2.122 (1.989 to 2.264)|1.321 (1.181 to 1.477)
+Insulin after hyperglycemia|extended|CONT|1.101 (1.086 to 1.117)|1.085 (1.072 to 1.098)|1.034 (1.013 to 1.056)|1.044 (1.019 to 1.070)|1.101 (1.086 to 1.117)|1.034 (1.013 to 1.056)
+Insulin family (mean)|core|EB|2.442 (2.299 to 2.594)|2.260 (2.146 to 2.381)|1.588 (1.428 to 1.765)|1.686 (1.485 to 1.915)|2.442 (2.299 to 2.594)|1.588 (1.428 to 1.765)
+Insulin family (mean)|core|IPTW|2.469 (2.325 to 2.622)|2.282 (2.167 to 2.403)|1.597 (1.437 to 1.775)|1.700 (1.498 to 1.930)|2.469 (2.325 to 2.622)|1.597 (1.437 to 1.775)
+Insulin family (mean)|core|CONT|1.128 (1.114 to 1.141)|1.111 (1.101 to 1.122)|1.067 (1.048 to 1.086)|1.070 (1.048 to 1.092)|1.128 (1.114 to 1.141)|1.067 (1.048 to 1.086)
+Insulin family (mean)|extended|EB|1.936 (1.817 to 2.063)|1.762 (1.667 to 1.862)|1.373 (1.226 to 1.538)|1.396 (1.217 to 1.601)|1.936 (1.817 to 2.063)|1.373 (1.226 to 1.538)
+Insulin family (mean)|extended|IPTW|2.015 (1.893 to 2.145)|1.829 (1.732 to 1.932)|1.393 (1.245 to 1.558)|1.431 (1.251 to 1.637)|2.015 (1.893 to 2.145)|1.393 (1.245 to 1.558)
+Insulin family (mean)|extended|CONT|1.093 (1.080 to 1.106)|1.079 (1.068 to 1.090)|1.047 (1.027 to 1.067)|1.047 (1.025 to 1.070)|1.093 (1.080 to 1.106)|1.047 (1.027 to 1.067)
+Protocol w/o all monitoring|core|EB|1.486 (1.413 to 1.563)|1.472 (1.405 to 1.543)|1.538 (1.385 to 1.708)|1.618 (1.425 to 1.837)|1.486 (1.413 to 1.563)|1.538 (1.385 to 1.708)
+Protocol w/o all monitoring|core|IPTW|1.491 (1.418 to 1.568)|1.480 (1.412 to 1.550)|1.535 (1.383 to 1.705)|1.618 (1.425 to 1.837)|1.491 (1.418 to 1.568)|1.535 (1.383 to 1.705)
+Protocol w/o all monitoring|core|CONT|1.015 (1.006 to 1.024)|1.019 (1.011 to 1.027)|1.057 (1.040 to 1.075)|1.060 (1.040 to 1.081)|1.015 (1.006 to 1.024)|1.057 (1.040 to 1.075)
+Protocol w/o all monitoring|extended|EB|EB no support (low score: early_hypo)|EB no support (low score: early_hypo)|EB no support (low score: early_hypo)|EB no support (low score: early_hypo)|EB no support (low score: early_hypo)|EB no support (low score: early_hypo)
+Protocol w/o all monitoring|extended|IPTW|residual imbalance|residual imbalance|residual imbalance|residual imbalance|residual imbalance|residual imbalance
+Protocol w/o all monitoring|extended|CONT|1.045 (1.034 to 1.056)|1.047 (1.038 to 1.057)|1.049 (1.030 to 1.069)|1.052 (1.029 to 1.075)|1.045 (1.034 to 1.056)|1.049 (1.030 to 1.069)
+Insulin after hyperglycemia|extended, documented diabetes (R1.8)|EB|1.742 (1.608 to 1.887)|1.622 (1.515 to 1.737)|1.289 (1.128 to 1.473)|1.312 (1.118 to 1.540)|1.742 (1.608 to 1.887)|1.289 (1.128 to 1.473)
+Insulin family (mean)|extended, documented diabetes (R1.8)|EB|1.637 (1.514 to 1.770)|1.535 (1.435 to 1.642)|1.332 (1.164 to 1.523)|1.366 (1.162 to 1.606)|1.637 (1.514 to 1.770)|1.332 (1.164 to 1.523)
+Protocol w/o all monitoring|extended, documented diabetes (R1.8)|EB|EB no support (low score: early_hypo)|EB no support (low score: early_hypo)|EB no support (low score: early_hypo)|EB no support (low score: early_hypo)|EB no support (low score: early_hypo)|EB no support (low score: early_hypo)
+
+CONT = OR per 0.1-point increase from outcome regression.
+EB/IPTW compare above vs at-or-below the split, or maximum vs below maximum if the median is the maximum.
+
+TABLE 5. 48h landmark, early-HYPER stratum (R1.4 items 2 and 3)
+Reviewer 1 item 3: stratify by early glycemic status. 48h landmark, early-HYPER stratum, extended covariates, EB.
+
+exposure|outcome|n (hi/lo)|split|OR (95% CI)|diff (95% CI)|hi vs lo|SMD b/a|ESS hi/lo|E-value (CI)|tests/day hi/lo|status
+Insulin after hyperglycemia|Hyper|34313 (11107/23206)|any credit 0.00|1.268 (1.175 to 1.368)|46.2 (31.9 to 60.4) per 1000|757.3 vs 711.1|0.81/0.000|5832/19357|1.33 (1.26)|3.49/3.36|ok
+Insulin after hyperglycemia|Severe hyper|34313 (11107/23206)|any credit 0.00|1.237 (1.161 to 1.318)|51.7 (36.5 to 67.0) per 1000|604.9 vs 553.1|0.81/0.000|5832/19357|1.41 (1.33)|3.49/3.36|ok
+Insulin after hyperglycemia|Hypo|34313 (11107/23206)|any credit 0.00|1.275 (1.126 to 1.443)|12.7 (5.9 to 19.5) per 1000|62.2 vs 49.5|0.81/0.000|5832/19357|1.83 (1.48)|3.49/3.36|ok
+Insulin after hyperglycemia|Severe hypo|34313 (11107/23206)|any credit 0.00|1.192 (1.031 to 1.378)|6.2 (0.9 to 11.5) per 1000|40.1 vs 33.8|0.81/0.000|5832/19357|1.65 (1.21)|3.49/3.36|ok
+Insulin after hyperglycemia|Days >=250|34313 (11107/23206)|any credit 0.00||3.8 (2.6 to 5.0) per 100 days|39.8 vs 36.0|0.81/0.000|5832/19357||3.49/3.36|ok
+Insulin after hyperglycemia|Days >=180|34313 (11107/23206)|any credit 0.00||5.4 (4.2 to 6.6) per 100 days|73.3 vs 67.9|0.81/0.000|5832/19357||3.49/3.36|ok
+Insulin after hyperglycemia|Days <70|34313 (11107/23206)|any credit 0.00||1.1 (0.7 to 1.5) per 100 days|4.3 vs 3.2|0.81/0.000|5832/19357||3.49/3.36|ok
+Insulin after hyperglycemia|Days <54|34313 (11107/23206)|any credit 0.00||0.2 (0.0 to 0.4) per 100 days|1.1 vs 0.9|0.81/0.000|5832/19357||3.49/3.36|ok
+Insulin after hyperglycemia|Day-mean glucose|34313 (11107/23206)|any credit 0.00||3.3 (1.4 to 5.1) mg/dL|195.0 vs 191.7|0.81/0.000|5832/19357||3.49/3.36|ok
+Insulin family (mean)|Hyper|34365 (11664/22701)|any credit 0.00|1.252 (1.163 to 1.347)|43.9 (30.1 to 57.8) per 1000|754.6 vs 710.7|0.77/0.000|6331/18505|1.32 (1.25)|3.48/3.36|ok
+Insulin family (mean)|Severe hyper|34365 (11664/22701)|any credit 0.00|1.221 (1.148 to 1.299)|48.8 (33.9 to 63.6) per 1000|602.3 vs 553.6|0.77/0.000|6331/18505|1.40 (1.32)|3.48/3.36|ok
+Insulin family (mean)|Hypo|34365 (11664/22701)|any credit 0.00|1.269 (1.125 to 1.433)|12.5 (5.9 to 19.0) per 1000|61.8 vs 49.3|0.77/0.000|6331/18505|1.82 (1.48)|3.48/3.36|ok
+Insulin family (mean)|Severe hypo|34365 (11664/22701)|any credit 0.00|1.204 (1.043 to 1.388)|6.6 (1.4 to 11.7) per 1000|40.2 vs 33.6|0.77/0.000|6331/18505|1.68 (1.25)|3.48/3.36|ok
+Insulin family (mean)|Days >=250|34365 (11664/22701)|any credit 0.00||3.5 (2.3 to 4.6) per 100 days|39.6 vs 36.1|0.77/0.000|6331/18505||3.48/3.36|ok
+Insulin family (mean)|Days >=180|34365 (11664/22701)|any credit 0.00||5.3 (4.1 to 6.4) per 100 days|73.2 vs 67.9|0.77/0.000|6331/18505||3.48/3.36|ok
+Insulin family (mean)|Days <70|34365 (11664/22701)|any credit 0.00||1.2 (0.8 to 1.6) per 100 days|4.3 vs 3.1|0.77/0.000|6331/18505||3.48/3.36|ok
+Insulin family (mean)|Days <54|34365 (11664/22701)|any credit 0.00||0.2 (0.0 to 0.4) per 100 days|1.1 vs 0.9|0.77/0.000|6331/18505||3.48/3.36|ok
+Insulin family (mean)|Day-mean glucose|34365 (11664/22701)|any credit 0.00||3.0 (1.1 to 4.8) mg/dL|194.8 vs 191.9|0.77/0.000|6331/18505||3.48/3.36|ok
+Protocol w/o all monitoring|Hyper|34402 (12205/22197)|any credit 0.00|1.259 (1.171 to 1.353)|45.0 (31.3 to 58.6) per 1000|755.0 vs 710.0|0.74/0.000|6630/16995|1.32 (1.26)|3.47/3.39|ok
+Protocol w/o all monitoring|Severe hyper|34402 (12205/22197)|any credit 0.00|1.230 (1.157 to 1.308)|50.5 (35.8 to 65.2) per 1000|602.5 vs 552.0|0.74/0.000|6630/16995|1.41 (1.33)|3.47/3.39|ok
+Protocol w/o all monitoring|Hypo|34402 (12205/22197)|any credit 0.00|1.133 (0.997 to 1.288)|6.5 (-0.2 to 13.2) per 1000|58.6 vs 52.1|0.74/0.000|6630/16995|1.50 (1.00)|3.47/3.39|ok
+Protocol w/o all monitoring|Severe hypo|34402 (12205/22197)|any credit 0.00|1.049 (0.901 to 1.221)|1.7 (-3.7 to 7.1) per 1000|37.7 vs 36.0|0.74/0.000|6630/16995|1.27 (1.00)|3.47/3.39|ok
+Protocol w/o all monitoring|Days >=250|34402 (12205/22197)|any credit 0.00||3.8 (2.6 to 4.9) per 100 days|39.6 vs 35.9|0.74/0.000|6630/16995||3.47/3.39|ok
+Protocol w/o all monitoring|Days >=180|34402 (12205/22197)|any credit 0.00||5.5 (4.3 to 6.6) per 100 days|73.2 vs 67.8|0.74/0.000|6630/16995||3.47/3.39|ok
+Protocol w/o all monitoring|Days <70|34402 (12205/22197)|any credit 0.00||0.8 (0.4 to 1.2) per 100 days|4.2 vs 3.4|0.74/0.000|6630/16995||3.47/3.39|ok
+Protocol w/o all monitoring|Days <54|34402 (12205/22197)|any credit 0.00||0.1 (-0.1 to 0.3) per 100 days|1.1 vs 1.0|0.74/0.000|6630/16995||3.47/3.39|ok
+Protocol w/o all monitoring|Day-mean glucose|34402 (12205/22197)|any credit 0.00||3.8 (2.0 to 5.6) mg/dL|195.1 vs 191.3|0.74/0.000|6630/16995||3.47/3.39|ok
+Protocol w/o routine monitoring (prior primary)|Hyper|35057 (17478/17579)|median 0.49|0.983 (0.923 to 1.047)|-3.4 (-16.4 to 9.5) per 1000|713.0 vs 716.4|0.48/0.000|8564/12430|1.07 (1.00)|3.34/3.39|ok
+Protocol w/o routine monitoring (prior primary)|Severe hyper|35057 (17478/17579)|median 0.49|0.986 (0.932 to 1.043)|-3.5 (-17.3 to 10.3) per 1000|556.8 vs 560.3|0.48/0.000|8564/12430|1.09 (1.00)|3.34/3.39|ok
+Protocol w/o routine monitoring (prior primary)|Hypo|35057 (17478/17579)|median 0.49|0.948 (0.843 to 1.066)|-2.6 (-8.3 to 3.1) per 1000|49.6 vs 52.2|0.48/0.000|8564/12430|1.29 (1.00)|3.34/3.39|ok
+Protocol w/o routine monitoring (prior primary)|Severe hypo|35057 (17478/17579)|median 0.49|0.900 (0.780 to 1.039)|-3.5 (-8.4 to 1.3) per 1000|32.9 vs 36.4|0.48/0.000|8564/12430|1.45 (1.00)|3.34/3.39|ok
+Protocol w/o routine monitoring (prior primary)|Days >=250|35057 (17478/17579)|median 0.49||0.3 (-0.9 to 1.4) per 100 days|36.7 vs 36.4|0.48/0.000|8564/12430||3.34/3.39|ok
+Protocol w/o routine monitoring (prior primary)|Days >=180|35057 (17478/17579)|median 0.49||0.6 (-0.5 to 1.7) per 100 days|68.8 vs 68.2|0.48/0.000|8564/12430||3.34/3.39|ok
+Protocol w/o routine monitoring (prior primary)|Days <70|35057 (17478/17579)|median 0.49||-0.1 (-0.5 to 0.3) per 100 days|3.4 vs 3.5|0.48/0.000|8564/12430||3.34/3.39|ok
+Protocol w/o routine monitoring (prior primary)|Days <54|35057 (17478/17579)|median 0.49||-0.1 (-0.3 to 0.1) per 100 days|0.9 vs 1.0|0.48/0.000|8564/12430||3.34/3.39|ok
+Protocol w/o routine monitoring (prior primary)|Day-mean glucose|35057 (17478/17579)|median 0.49||0.9 (-0.9 to 2.6) mg/dL|192.0 vs 191.1|0.48/0.000|8564/12430||3.34/3.39|ok
+
+TABLE 6. 48h landmark, no-early-HYPER stratum
+48h landmark, no-early-HYPER stratum: insulin correction rarely applies here. Core vs extended adjustment shows how much the association reflects who is scored (home insulin, steroids, diabetes) rather than care.
+Transcription coverage: all 48 model rows and 10 covariate balance rows.
+
+exposure|outcome|n (hi/lo)|split|adj|OR (95% CI)|diff (95% CI)|hi vs lo|SMD b/a|ESS hi/lo|E-value (CI)|tests/day hi/lo|status
+Admission actions (mean)|Hyper|(/)||core||||||||score column absent
+Admission actions (mean)|Hyper|(/)||extended||||||||score column absent
+Admission actions (mean)|Severe hyper|(/)||core||||||||score column absent
+Admission actions (mean)|Severe hyper|(/)||extended||||||||score column absent
+Admission actions (mean)|Hypo|(/)||core||||||||score column absent
+Admission actions (mean)|Hypo|(/)||extended||||||||score column absent
+Admission actions (mean)|Severe hypo|(/)||core||||||||score column absent
+Admission actions (mean)|Severe hypo|(/)||extended||||||||score column absent
+Admission actions (mean)|Days >=250|(/)||core||||||||score column absent
+Admission actions (mean)|Days >=250|(/)||extended||||||||score column absent
+Admission actions (mean)|Days <70|(/)||core||||||||score column absent
+Admission actions (mean)|Days <70|(/)||extended||||||||score column absent
+Continue home basal|Hyper|(/)||core||||||||score column absent
+Continue home basal|Hyper|(/)||extended||||||||score column absent
+Continue home basal|Severe hyper|(/)||core||||||||score column absent
+Continue home basal|Severe hyper|(/)||extended||||||||score column absent
+Continue home basal|Hypo|(/)||core||||||||score column absent
+Continue home basal|Hypo|(/)||extended||||||||score column absent
+Continue home basal|Severe hypo|(/)||core||||||||score column absent
+Continue home basal|Severe hypo|(/)||extended||||||||score column absent
+Continue home basal|Days >=250|(/)||core||||||||score column absent
+Continue home basal|Days >=250|(/)||extended||||||||score column absent
+Continue home basal|Days <70|(/)||core||||||||score column absent
+Continue home basal|Days <70|(/)||extended||||||||score column absent
+Protocol w/o all monitoring|Hyper|128 (122/6)|at max 1.00|core||||||||too few in adherence group
+Protocol w/o all monitoring|Hyper|128 (122/6)|at max 1.00|extended||||||||too few in adherence group
+Protocol w/o all monitoring|Severe hyper|128 (122/6)|at max 1.00|core||||||||too few in adherence group
+Protocol w/o all monitoring|Severe hyper|128 (122/6)|at max 1.00|extended||||||||too few in adherence group
+Protocol w/o all monitoring|Hypo|128 (122/6)|at max 1.00|core||||||||too few in adherence group
+Protocol w/o all monitoring|Hypo|128 (122/6)|at max 1.00|extended||||||||too few in adherence group
+Protocol w/o all monitoring|Severe hypo|128 (122/6)|at max 1.00|core||||||||too few in adherence group
+Protocol w/o all monitoring|Severe hypo|128 (122/6)|at max 1.00|extended||||||||too few in adherence group
+Protocol w/o all monitoring|Days >=250|128 (122/6)|at max 1.00|core||||||||too few in adherence group
+Protocol w/o all monitoring|Days >=250|128 (122/6)|at max 1.00|extended||||||||too few in adherence group
+Protocol w/o all monitoring|Days <70|128 (122/6)|at max 1.00|core||||||||too few in adherence group
+Protocol w/o all monitoring|Days <70|128 (122/6)|at max 1.00|extended||||||||too few in adherence group
+Protocol w/o routine monitoring (prior primary)|Hyper|7526 (3455/4071)|median 0.83|core|1.869 (1.649 to 2.118)|117.6 (93.7 to 141.6) per 1000|315.4 vs 197.7|0.61/0.000|2157/3591|2.57 (2.27)|2.98/2.04|ok
+Protocol w/o routine monitoring (prior primary)|Hyper|7526 (3455/4071)|median 0.83|extended||||1.38/-||||EB no support (high score: early_glucose_missing)
+Protocol w/o routine monitoring (prior primary)|Severe hyper|7526 (3455/4071)|median 0.83|core|1.523 (1.305 to 1.777)|52.7 (32.8 to 72.7) per 1000|174.9 vs 122.1|0.61/0.000|2157/3591|2.22 (1.82)|2.98/2.04|ok
+Protocol w/o routine monitoring (prior primary)|Severe hyper|7526 (3455/4071)|median 0.83|extended||||1.38/-||||EB no support (high score: early_glucose_missing)
+Protocol w/o routine monitoring (prior primary)|Hypo|7526 (3455/4071)|median 0.83|core|2.470 (1.748 to 3.490)|23.6 (13.9 to 33.3) per 1000|40.3 vs 16.7|0.61/0.000|2157/3591|4.25 (2.84)|2.98/2.04|ok
+Protocol w/o routine monitoring (prior primary)|Hypo|7526 (3455/4071)|median 0.83|extended||||1.38/-||||EB no support (high score: early_glucose_missing)
+Protocol w/o routine monitoring (prior primary)|Severe hypo|7526 (3455/4071)|median 0.83|core|2.510 (1.641 to 3.839)|16.4 (8.0 to 24.7) per 1000|27.5 vs 11.2|0.61/0.000|2157/3591|4.37 (2.64)|2.98/2.04|ok
+Protocol w/o routine monitoring (prior primary)|Severe hypo|7526 (3455/4071)|median 0.83|extended||||1.38/-||||EB no support (high score: early_glucose_missing)
+Protocol w/o routine monitoring (prior primary)|Days >=250|7526 (3455/4071)|median 0.83|core||1.9 (0.8 to 3.1) per 100 days|7.8 vs 5.8|0.61/0.000|2157/3591||2.98/2.04|ok
+Protocol w/o routine monitoring (prior primary)|Days >=250|7526 (3455/4071)|median 0.83|extended||||1.38/-||||EB no support (high score: early_glucose_missing)
+Protocol w/o routine monitoring (prior primary)|Days <70|7526 (3455/4071)|median 0.83|core||1.5 (0.9 to 2.2) per 100 days|3.2 vs 1.7|0.61/0.000|2157/3591||2.98/2.04|ok
+Protocol w/o routine monitoring (prior primary)|Days <70|7526 (3455/4071)|median 0.83|extended||||1.38/-||||EB no support (high score: early_glucose_missing)
+
+Largest covariate differences before weighting (prior primary score, no early HYPER):
+covariate|before|after
+log_early_tests|1.381|NaN
+hospital_Gmc|-0.606|NaN
+log_n180|0.601|NaN
+early_peak_pre|0.532|NaN
+diabetes_by_landmark|-0.494|NaN
+admit_year_2025|0.303|NaN
+admit_year_2023|-0.283|NaN
+hospital_Hy|0.247|NaN
+admit_year_2024|0.244|NaN
+early_hypo|0.216|NaN
+
+AGENT NOTE FOR TABLE 6
+Is the admission-action comparison in the no-early-HYPER group important enough to extend the scoring window, or should we keep the 48-hour results and report those comparisons as unavailable? Consider extending the window only if it would materially address a reviewer question. If so, check which rules would complete and start outcome follow-up after the new cutoff.
+
+TABLE 7. Hypoglycemia-response recommendations vs recurrent hypoglycemia, HYPO-anchored
+HYPO-anchored: adherence through 48h after the first HYPO; outcomes from then to day 14 or discharge. n=2,234
+Transcription coverage: all 20 rows. A follow-up screenshot confirms the status for stopping antidiabetics and Days <70.
+
+exposure|outcome|n (hi/lo)|split|OR (95% CI)|diff (95% CI)|hi vs lo|SMD b/a|ESS hi/lo|E-value (CI)|tests/day hi/lo|status
+Hypoglycemia response (mean)|Hypo|2234 (1781/453)|at max 1.00|0.820 (0.590 to 1.140)|-31.3 (-85.5 to 22.9) per 1000|180.5 vs 211.8|0.60/0.000|1705/184|1.62 (1.00)|3.75/3.88|ok
+Hypoglycemia response (mean)|Severe hypo|2234 (1781/453)|at max 1.00|0.704 (0.494 to 1.002)|-44.3 (-92.9 to 4.3) per 1000|126.9 vs 171.2|0.60/0.000|1705/184|2.04 (1.07)|3.75/3.88|ok
+Hypoglycemia response (mean)|Days <70|2234 (1781/453)|at max 1.00||-4.4 (-8.2 to -0.6) per 100 days|11.7 vs 16.1|0.60/0.000|1705/184||3.75/3.88|ok
+Hypoglycemia response (mean)|Days <54|2234 (1781/453)|at max 1.00||-2.6 (-5.1 to -0.1) per 100 days|4.3 vs 6.9|0.60/0.000|1705/184||3.75/3.88|ok
+Hypoglycemia response (mean)|Hyper|2234 (1781/453)|at max 1.00|1.075 (0.777 to 1.486)|16.6 (-58.9 to 92.2) per 1000|645.1 vs 628.5|0.60/0.000|1705/184|1.19 (1.00)|3.75/3.88|ok
+STOP_ANTIDIABETICS_ON_HYPOGLYCEMIA|Hypo|(/)|||||||||score column absent
+STOP_ANTIDIABETICS_ON_HYPOGLYCEMIA|Severe hypo|(/)|||||||||score column absent
+STOP_ANTIDIABETICS_ON_HYPOGLYCEMIA|Days <70|(/)|||||||||score column absent
+STOP_ANTIDIABETICS_ON_HYPOGLYCEMIA|Days <54|(/)|||||||||score column absent
+STOP_ANTIDIABETICS_ON_HYPOGLYCEMIA|Hyper|(/)|||||||||score column absent
+REDUCE_BASAL_ON_HYPOGLYCEMIA|Hypo|2234 (1922/312)|at max 1.00||||0.70/-||||EB no support (low score: hospital_Gmc)
+REDUCE_BASAL_ON_HYPOGLYCEMIA|Severe hypo|2234 (1922/312)|at max 1.00||||0.70/-||||EB no support (low score: hospital_Gmc)
+REDUCE_BASAL_ON_HYPOGLYCEMIA|Days <70|2234 (1922/312)|at max 1.00||||0.70/-||||EB no support (low score: hospital_Gmc)
+REDUCE_BASAL_ON_HYPOGLYCEMIA|Days <54|2234 (1922/312)|at max 1.00||||0.70/-||||EB no support (low score: hospital_Gmc)
+REDUCE_BASAL_ON_HYPOGLYCEMIA|Hyper|2234 (1922/312)|at max 1.00||||0.70/-||||EB no support (low score: hospital_Gmc)
+REDUCE_BOLUS_ON_HYPOGLYCEMIA|Hypo|242 (67/175)|any credit 0.00||||0.54/-||||EB no support (high score: creatinine_missing)
+REDUCE_BOLUS_ON_HYPOGLYCEMIA|Severe hypo|242 (67/175)|any credit 0.00||||0.54/-||||EB no support (high score: creatinine_missing)
+REDUCE_BOLUS_ON_HYPOGLYCEMIA|Days <70|242 (67/175)|any credit 0.00||||0.54/-||||EB no support (high score: creatinine_missing)
+REDUCE_BOLUS_ON_HYPOGLYCEMIA|Days <54|242 (67/175)|any credit 0.00||||0.54/-||||EB no support (high score: creatinine_missing)
+REDUCE_BOLUS_ON_HYPOGLYCEMIA|Hyper|242 (67/175)|any credit 0.00||||0.54/-||||EB no support (high score: creatinine_missing)
+
+TABLE 8. Non-glycemic outcomes and mortality, 48h landmark, by early glycemic status
+Full protocol score with detection-linked components removed per outcome. Extended covariates.
+Transcription coverage: all 42 rows. The early-HYPER hyperosmolality EB row was supplied separately.
+CONT reports the OR per 0.1-point increase in the score. The n (hi/lo) field reproduces the printed score split counts for both methods.
+
+outcome|group|n (hi/lo)|split|method|OR (95% CI)|diff (95% CI)|hi vs lo|SMD b/a|ESS hi/lo|E-value (CI)|status
+Kidney complication|pooled|38818 (19226/19592)|median 0.62|EB||||0.63/-|||EB no support (high score: early_glucose_missing)
+Kidney complication|pooled|38818 (19226/19592)||CONT|0.920 (0.873 to 0.968)||||||ok
+Kidney complication|early HYPER|31406 (15592/15814)|median 0.60|EB|0.950 (0.779 to 1.157)|-1.1 (-5.5 to 3.2) per 1000|22.0 vs 23.2|0.52/0.000|4367/10913|1.28 (1.00)|ok
+Kidney complication|early HYPER|31406 (15592/15814)||CONT|0.928 (0.877 to 0.981)||||||ok
+Kidney complication|no early HYPER|7412 (3494/3918)|median 0.90|EB||||1.38/-|||EB no support (high score: early_glucose_missing)
+Kidney complication|no early HYPER|7412 (3494/3918)||CONT|0.934 (0.790 to 1.103)||||||ok
+Infection|pooled|44728 (22359/22369)|median 0.63|EB||||0.64/-|||EB no support (high score: early_glucose_missing)
+Infection|pooled|44728 (22359/22369)||CONT|0.956 (0.893 to 1.023)||||||ok
+Infection|early HYPER|36292 (18040/18252)|median 0.60|EB|0.908 (0.699 to 1.180)|-1.0 (-3.6 to 1.7) per 1000|9.7 vs 10.7|0.50/0.000|6365/12713|1.43 (1.00)|ok
+Infection|early HYPER|36292 (18040/18252)||CONT|0.956 (0.884 to 1.034)||||||ok
+Infection|no early HYPER|8436 (4024/4412)|median 0.90|EB||||1.39/-|||EB no support (high score: early_glucose_missing)
+Infection|no early HYPER|8436 (4024/4412)||CONT|1.073 (0.910 to 1.266)||||||ok
+Cardio vascular disorder|pooled|46047 (23021/23026)|median 0.63|EB||||0.63/-|||EB no support (high score: early_glucose_missing)
+Cardio vascular disorder|pooled|46047 (23021/23026)||CONT|0.995 (0.872 to 1.137)||||||ok
+Cardio vascular disorder|early HYPER|37384 (18510/18874)|median 0.60|EB|0.575 (0.336 to 0.987)|-1.2 (-2.5 to 0.0) per 1000|1.7 vs 2.9|0.51/0.000|6569/13092|2.87 (1.13)|ok
+Cardio vascular disorder|early HYPER|37384 (18510/18874)||CONT|0.963 (0.816 to 1.135)||||||ok
+Cardio vascular disorder|no early HYPER|8663 (4098/4565)|median 0.90|EB||||1.39/-|||EB no support (high score: early_glucose_missing)
+Cardio vascular disorder|no early HYPER|8663 (4098/4565)||CONT|1.014 (0.800 to 1.284)||||||ok
+Hyperosmolality|pooled|37390 (12851/24539)|any credit 0.00|EB|1.940 (0.893 to 4.215)|1.2 (-0.5 to 2.8) per 1000|2.4 vs 1.2|0.71/0.000|6928/16661|3.29 (1.00)|ok
+Hyperosmolality|pooled|37390 (12851/24539)||CONT|1.108 (1.006 to 1.220)||||||ok
+Hyperosmolality|early HYPER|37242 (12705/24537)|any credit 0.00|EB|1.934 (0.871 to 4.295)|1.2 (-0.5 to 2.8) per 1000|2.4 vs 1.2|0.73/0.000|6836/18997|3.27 (1.00)|ok
+Hyperosmolality|early HYPER|37242 (12705/24537)||CONT|1.111 (1.008 to 1.224)||||||ok
+Hyperosmolality|no early HYPER|148 (142/6)|at max 1.00|EB|||||||too few in adherence group
+Hyperosmolality|no early HYPER|148 (142/6)||CONT|||||||too few for continuous regression
+Ketoacidosis|pooled|37245 (12751/24494)|any credit 0.00|EB|0.745 (0.301 to 1.844)|-0.2 (-0.7 to 0.4) per 1000|0.5 vs 0.7|0.72/0.000|6832/16706|2.02 (1.00)|ok
+Ketoacidosis|pooled|37245 (12751/24494)||CONT|0.976 (0.792 to 1.203)||||||ok
+Ketoacidosis|early HYPER|37100 (12608/24492)|any credit 0.00|EB|0.752 (0.303 to 1.867)|-0.2 (-0.7 to 0.4) per 1000|0.5 vs 0.7|0.74/0.000|6742/18966|1.99 (1.00)|ok
+Ketoacidosis|early HYPER|37100 (12608/24492)||CONT|0.976 (0.792 to 1.203)||||||ok
+Ketoacidosis|no early HYPER|145 (139/6)|at max 1.00|EB|||||||too few in adherence group
+Ketoacidosis|no early HYPER|145 (139/6)||CONT|||||||too few for continuous regression
+Death (linked)|pooled|47301 (23650/23651)|median 0.63|EB||||0.63/-|||EB no support (high score: early_glucose_missing)
+Death (linked)|pooled|47301 (23650/23651)||CONT|0.871 (0.846 to 0.896)||||||ok
+Death (linked)|early HYPER|38388 (19006/19382)|median 0.60|EB|0.843 (0.764 to 0.931)|-10.8 (-17.0 to -4.5) per 1000|62.5 vs 73.2|0.51/0.000|6760/13496|1.62 (1.34)|ok
+Death (linked)|early HYPER|38388 (19006/19382)||CONT|0.866 (0.839 to 0.893)||||||ok
+Death (linked)|no early HYPER|8913 (4217/4696)|median 0.90|EB||||1.39/-|||EB no support (high score: early_glucose_missing)
+Death (linked)|no early HYPER|8913 (4217/4696)||CONT|1.038 (0.941 to 1.145)||||||ok
+Death (one admission)|pooled|47301 (23650/23651)|median 0.63|EB||||0.63/-|||EB no support (high score: early_glucose_missing)
+Death (one admission)|pooled|47301 (23650/23651)||CONT|0.863 (0.838 to 0.888)||||||ok
+Death (one admission)|early HYPER|38388 (19006/19382)|median 0.60|EB|0.834 (0.753 to 0.924)|-10.9 (-17.0 to -4.7) per 1000|58.8 vs 69.6|0.51/0.000|6760/13496|1.65 (1.37)|ok
+Death (one admission)|early HYPER|38388 (19006/19382)||CONT|0.858 (0.831 to 0.886)||||||ok
+Death (one admission)|no early HYPER|8913 (4217/4696)|median 0.90|EB||||1.39/-|||EB no support (high score: early_glucose_missing)
+Death (one admission)|no early HYPER|8913 (4217/4696)||CONT|1.029 (0.933 to 1.136)||||||ok
+
+Infection, cardiovascular and kidney outcomes double as negative-control outcomes for general severity.
+
+TABLE 9. Covariate balance for the primary fit (R1.5): insulin after hyperglycemia, HYPER-anchored
+EB status: ok; IPTW status: ok
+Transcription coverage: all 27 covariate rows and both effective sample sizes.
+
+covariate|before|EB after|IPTW after
+age_years|-0.157|-0.0|-0.002
+CCI_LIKE_SCORE|-0.008|0.0|0.002
+log_early_tests|-0.240|-0.0|-0.003
+early_mean|0.504|0.0|0.023
+early_peak_pre|0.540|-0.0|0.029
+log_n180|-0.272|-0.0|-0.005
+log_n250|0.353|-0.0|0.008
+log_hours_to_anchor|-0.194|-0.0|-0.010
+early_hypo|-0.011|-0.0|0.000
+diabetes_by_landmark|0.187|0.0|0.001
+home_basal|0.221|-0.0|0.014
+home_antidiabetic|-0.013|-0.0|0.002
+home_sglt2|-0.000|0.0|0.005
+early_steroids|-0.090|-0.0|-0.014
+log_creatinine|0.096|0.0|0.018
+creatinine_missing|0.137|-0.0|-0.006
+past6m_inpt_f|0.070|-0.0|0.010
+past6m_emerg_f|0.061|0.0|0.004
+gender_code_1.0|0.008|-0.0|-0.000
+hospital_Bz|0.154|-0.0|0.004
+hospital_Gmc|-0.292|-0.0|-0.026
+hospital_Hy|0.016|0.0|0.003
+hospital_Poria|0.409|-0.0|0.022
+hospital_Shamir|-0.066|-0.0|0.008
+admit_year_2023|-0.033|0.0|-0.000
+admit_year_2024|0.042|0.0|0.004
+admit_year_2025|0.039|0.0|0.006
+
+ESS high/low after EB: 8544/18697
+ESS high/low after IPTW: 8834/18798
+
+TABLE 10. Component screen: each recommendation vs each outcome (R2.2, R1.11)
+Every recommendation and aspect vs every outcome, in the admissions where it applies. Extended covariates (pooled, including early HYPER and hyperglycemic burden), entropy balancing. Detection-linked pairs are skipped.
+BH-FDR across all estimable rows. This is the screen behind "which recommendations matter for complications".
+Transcription coverage: all 62 rows.
+
+outcome|recommendation|n (hi/lo)|split|OR (95% CI)|RD per 1000 (95% CI)|SMD after|p_fdr|status
+Hyper|INSULIN_ON_HYPERGLYCEMIA|34313 (11107/23206)|any credit 0.00|1.268 (1.175 to 1.368)|46.2 (31.9 to 60.4)|0.000|9.63e-09|ok
+Hyper|REDUCE_BASAL_ON_HYPOGLYCEMIA|948 (904/44)|at max 1.00|||||EB no support (low score: hospital_Gmc)
+Hyper|REDUCE_BOLUS_ON_HYPOGLYCEMIA|78 (28/50)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Hyper|ROUTINE_BASAL_DOSAGE frequency|21267 (4973/16294)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Hyper|ROUTINE_BASAL_DOSAGE dose|21267 (4969/16298)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Severe hyper|INSULIN_ON_HYPERGLYCEMIA|34313 (11107/23206)|any credit 0.00|1.237 (1.161 to 1.318)|51.7 (36.5 to 67.0)|0.000|9.57e-10|ok
+Severe hyper|REDUCE_BASAL_ON_HYPOGLYCEMIA|948 (904/44)|at max 1.00|||||EB no support (low score: hospital_Gmc)
+Severe hyper|REDUCE_BOLUS_ON_HYPOGLYCEMIA|78 (28/50)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Severe hyper|ROUTINE_BASAL_DOSAGE frequency|21267 (4973/16294)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Severe hyper|ROUTINE_BASAL_DOSAGE dose|21267 (4969/16298)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Hypo|INSULIN_ON_HYPERGLYCEMIA|34313 (11107/23206)|any credit 0.00|1.275 (1.126 to 1.443)|12.7 (5.9 to 19.5)|0.000|0.000566|ok
+Hypo|REDUCE_BASAL_ON_HYPOGLYCEMIA|948 (904/44)|at max 1.00|||||EB no support (low score: hospital_Gmc)
+Hypo|REDUCE_BOLUS_ON_HYPOGLYCEMIA|78 (28/50)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Hypo|ROUTINE_BASAL_DOSAGE frequency|21267 (4973/16294)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Hypo|ROUTINE_BASAL_DOSAGE dose|21267 (4969/16298)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Severe hypo|INSULIN_ON_HYPERGLYCEMIA|34313 (11107/23206)|any credit 0.00|1.192 (1.031 to 1.378)|6.2 (0.9 to 11.5)|0.000|0.064|ok
+Severe hypo|REDUCE_BASAL_ON_HYPOGLYCEMIA|948 (904/44)|at max 1.00|||||EB no support (low score: hospital_Gmc)
+Severe hypo|REDUCE_BOLUS_ON_HYPOGLYCEMIA|78 (28/50)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Severe hypo|ROUTINE_BASAL_DOSAGE frequency|21267 (4973/16294)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Severe hypo|ROUTINE_BASAL_DOSAGE dose|21267 (4969/16298)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Kidney complication|ROUTINE_GLUCOSE_MEASURE_ON_ADMISSION|38231 (26894/11337)|at max 1.00|||||EB no support (high score: early_glucose_missing)
+Kidney complication|ROUTINE_GLUCOSE_MEASURE|35362 (23620/11742)|at max 1.00|1.044 (0.746 to 1.461)|0.9 (-6.4 to 8.2)|0.000|0.9|ok
+Kidney complication|ROUTINE_GLUCOSE_MEASURE_ON_STEROIDS|6382 (3190/3192)|median 0.75|0.850 (0.545 to 1.328)|-3.2 (-11.8 to 5.5)|0.013|0.659|ok
+Kidney complication|INSULIN_ON_HYPERGLYCEMIA|30783 (9426/21357)|any credit 0.00|0.848 (0.690 to 1.041)|-3.5 (-7.8 to 0.7)|0.000|0.241|ok
+Kidney complication|REDUCE_BASAL_ON_HYPOGLYCEMIA|712 (679/33)|at max 1.00|||||too few outcome events in adherence group
+Kidney complication|REDUCE_BOLUS_ON_HYPOGLYCEMIA|52 (22/30)|any credit 0.00|||||too few outcome events in adherence group
+Kidney complication|ROUTINE_BASAL_DOSAGE frequency|18435 (4278/14157)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Kidney complication|ROUTINE_BASAL_DOSAGE dose|18435 (4273/14162)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Infection|ROUTINE_GLUCOSE_MEASURE_ON_ADMISSION|44099 (31337/12762)|at max 1.00|||||EB no support (high score: early_glucose_missing)
+Infection|ROUTINE_GLUCOSE_MEASURE|40961 (27548/13413)|at max 1.00|0.949 (0.549 to 1.639)|-0.6 (-6.4 to 5.3)|0.000|0.9|ok
+Infection|ROUTINE_GLUCOSE_MEASURE_ON_STEROIDS|7266 (3629/3637)|median 0.80|1.300 (0.535 to 3.159)|3.2 (-8.5 to 14.9)|0.012|0.677|ok
+Infection|INSULIN_ON_HYPERGLYCEMIA|35538 (11237/24301)|any credit 0.00|1.173 (0.867 to 1.588)|1.6 (-1.5 to 4.6)|0.000|0.492|ok
+Infection|REDUCE_BASAL_ON_HYPOGLYCEMIA|991 (946/45)|at max 1.00|||||too few outcome events in adherence group
+Infection|REDUCE_BOLUS_ON_HYPOGLYCEMIA|83 (28/55)|any credit 0.00|||||too few outcome events in adherence group
+Infection|ROUTINE_BASAL_DOSAGE frequency|21397 (4985/16412)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Infection|ROUTINE_BASAL_DOSAGE dose|21397 (4980/16417)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Cardio vascular disorder|ROUTINE_GLUCOSE_MEASURE_ON_ADMISSION|45396 (32140/13256)|at max 1.00|||||EB no support (high score: early_glucose_missing)
+Cardio vascular disorder|ROUTINE_GLUCOSE_MEASURE|42157 (28373/13784)|at max 1.00|1.748 (0.994 to 3.075)|0.8 (0.1 to 1.5)|0.000|0.157|ok
+Cardio vascular disorder|ROUTINE_GLUCOSE_MEASURE_ON_STEROIDS|7537 (3766/3771)|median 0.78|1.551 (0.562 to 4.278)|1.2 (-1.5 to 3.9)|0.012|0.595|ok
+Cardio vascular disorder|INSULIN_ON_HYPERGLYCEMIA|36618 (11564/25054)|any credit 0.00|0.980 (0.509 to 1.888)|-0.0 (-1.3 to 1.2)|0.000|0.953|ok
+Cardio vascular disorder|REDUCE_BASAL_ON_HYPOGLYCEMIA|1021 (975/46)|at max 1.00|||||too few outcome events in adherence group
+Cardio vascular disorder|REDUCE_BOLUS_ON_HYPOGLYCEMIA|85 (29/56)|any credit 0.00|||||too few outcome events in adherence group
+Cardio vascular disorder|ROUTINE_BASAL_DOSAGE frequency|22020 (5107/16913)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Cardio vascular disorder|ROUTINE_BASAL_DOSAGE dose|22020 (5102/16918)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Hyperosmolality|INSULIN_ON_HYPERGLYCEMIA|37150 (11539/25611)|any credit 0.00|1.886 (0.846 to 4.203)|1.1 (-0.6 to 2.8)|0.000|0.241|ok
+Hyperosmolality|REDUCE_BASAL_ON_HYPOGLYCEMIA|1016 (971/45)|at max 1.00|||||too few outcome events in adherence group
+Hyperosmolality|REDUCE_BOLUS_ON_HYPOGLYCEMIA|81 (26/55)|any credit 0.00|||||too few outcome events in adherence group
+Hyperosmolality|ROUTINE_BASAL_DOSAGE frequency|22247 (5150/17097)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Hyperosmolality|ROUTINE_BASAL_DOSAGE dose|22247 (5146/17101)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Ketoacidosis|INSULIN_ON_HYPERGLYCEMIA|37011 (11444/25567)|any credit 0.00|0.764 (0.307 to 1.904)|-0.2 (-0.7 to 0.4)|0.000|0.677|ok
+Ketoacidosis|REDUCE_BASAL_ON_HYPOGLYCEMIA|992 (948/44)|at max 1.00|||||too few outcome events in adherence group
+Ketoacidosis|REDUCE_BOLUS_ON_HYPOGLYCEMIA|69 (19/50)|any credit 0.00|||||too few in adherence group
+Ketoacidosis|ROUTINE_BASAL_DOSAGE frequency|22118 (5150/16968)|any credit 0.00|||||too few outcome events in adherence group
+Ketoacidosis|ROUTINE_BASAL_DOSAGE dose|22118 (5145/16973)|any credit 0.00|||||too few outcome events in adherence group
+Death (linked)|ROUTINE_GLUCOSE_MEASURE_ON_ADMISSION|46635 (33032/13603)|at max 1.00|||||EB no support (high score: early_glucose_missing)
+Death (linked)|ROUTINE_GLUCOSE_MEASURE|43275 (29169/14106)|at max 1.00|0.822 (0.607 to 1.114)|-12.5 (-33.4 to 8.3)|0.000|0.371|ok
+Death (linked)|ROUTINE_GLUCOSE_MEASURE_ON_STEROIDS|7649 (3820/3829)|median 0.80|0.834 (0.670 to 1.038)|-16.4 (-35.7 to 2.8)|0.011|0.241|ok
+Death (linked)|INSULIN_ON_HYPERGLYCEMIA|37595 (11868/25727)|any credit 0.00|0.724 (0.645 to 0.813)|-19.6 (-26.2 to -13.1)|0.000|2.84e-07|ok
+Death (linked)|REDUCE_BASAL_ON_HYPOGLYCEMIA|1036 (989/47)|at max 1.00|||||too few outcome events in adherence group
+Death (linked)|REDUCE_BOLUS_ON_HYPOGLYCEMIA|85 (29/56)|any credit 0.00|||||too few outcome events in adherence group
+Death (linked)|ROUTINE_BASAL_DOSAGE frequency|22612 (5243/17369)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+Death (linked)|ROUTINE_BASAL_DOSAGE dose|22612 (5238/17374)|any credit 0.00|||||EB no support (high score: hospital_Gmc)
+
+TABLE 11. Interrupted time series by recommendation, with non-guideline process controls (R1.10, R2.1)
+Percentage points; slopes per month. Controls are care processes the diabetes guideline does not address, recorded in the same EHR. "Score minus control" rows are the controlled interrupted time series.
+Transcription coverage: all 40 pooled fits, 41 pooled months, and 18 hospital-controlled fits.
+
+TABLE 11A. Pooled segmented fits by series and breakpoint
+
+series|break|pre slope|level change|slope change|post slope|months pre/post|status
+Whole-admission score|2023-09|-0.03 (-0.12 to +0.07)|+0.84 (-0.02 to +1.71)|+0.10 (-0.01 to +0.20)|+0.07 (+0.02 to +0.12)|13/28|ok
+BMI_MEASURE_ON_ADMISSION|2023-09|+0.20 (+0.12 to +0.28)|-0.28 (-1.65 to +1.08)|-0.18 (-0.30 to -0.05)|+0.03 (-0.07 to +0.13)|13/28|ok
+CONTINUE_BASAL_ON_ADMISSION|2023-09|-0.05 (-1.38 to +1.28)|+6.63 (-4.08 to +17.33)|-0.20 (-1.58 to +1.18)|-0.25 (-0.60 to +0.11)|13/28|ok
+CREATININE_MEASURE_ON_ADMISSION|2023-09|-0.02 (-0.07 to +0.04)|+0.90 (+0.19 to +1.60)|+0.02 (-0.04 to +0.08)|+0.00 (-0.03 to +0.03)|13/28|ok
+INSULIN_ON_HYPERGLYCEMIA|2023-09|-0.07 (-0.15 to +0.01)|+2.39 (+1.53 to +3.24)|+0.05 (-0.05 to +0.14)|-0.02 (-0.06 to +0.02)|13/28|ok
+REDUCE_BASAL_ON_HYPOGLYCEMIA|2023-09|+0.05 (-0.30 to +0.40)|-0.90 (-4.32 to +2.52)|-0.00 (-0.38 to +0.38)|+0.05 (-0.09 to +0.19)|13/28|ok
+REDUCE_BOLUS_ON_HYPOGLYCEMIA|2023-09|-1.01 (-1.68 to -0.34)|-4.47 (-13.74 to +4.80)|+1.23 (+0.25 to +2.21)|+0.22 (-0.39 to +0.84)|13/28|ok
+ROUTINE_BASAL_DOSAGE|2023-09|+0.01 (-0.18 to +0.21)|+4.12 (+2.37 to +5.88)|-0.03 (-0.25 to +0.19)|-0.01 (-0.11 to +0.08)|13/28|ok
+ROUTINE_GLUCOSE_MEASURE|2023-09|+0.02 (-0.04 to +0.08)|+5.03 (+3.33 to +6.73)|+0.27 (+0.18 to +0.35)|+0.29 (+0.22 to +0.36)|13/28|ok
+ROUTINE_GLUCOSE_MEASURE_ON_ADMISSION|2023-09|+0.03 (-0.12 to +0.19)|+6.57 (+4.29 to +8.85)|+0.37 (+0.20 to +0.54)|+0.40 (+0.32 to +0.49)|13/28|ok
+ROUTINE_GLUCOSE_MEASURE_ON_STEROIDS|2023-09|+0.17 (-0.02 to +0.36)|+2.11 (+0.15 to +4.08)|+0.00 (-0.21 to +0.22)|+0.18 (+0.08 to +0.27)|13/28|ok
+STOP_ANTIDIABETICS_ON_ADMISSION|2023-09|-0.38 (-1.39 to +0.62)|+6.69 (-2.73 to +16.12)|+0.91 (-0.52 to +2.33)|+0.52 (-0.33 to +1.38)|13/27|ok
+STOP_ANTIDIABETICS_ON_HYPOGLYCEMIA|2023-09|+0.68 (-0.78 to +2.14)|-9.45 (-32.77 to +13.87)|-0.29 (-1.76 to +1.17)|+0.39 (-0.62 to +1.39)|8/15|ok
+STOP_SGLT2_ON_ADMISSION|2023-09|+0.00 (-0.00 to +0.00)|-0.00 (-0.00 to +0.00)|-0.00 (-0.00 to +0.00)|+0.00 (-0.00 to +0.00)|13/28|ok
+Potassium in first 24h|2023-09|-0.03 (-0.18 to +0.11)|+2.35 (+1.07 to +3.63)|+0.04 (-0.11 to +0.20)|+0.01 (-0.03 to +0.05)|13/28|ok
+Hemoglobin in first 24h|2023-09|-0.01 (-0.11 to +0.09)|+1.50 (+0.31 to +2.70)|+0.04 (-0.07 to +0.15)|+0.03 (-0.01 to +0.07)|13/28|ok
+Albumin in first 24h|2023-09|+0.02 (-0.19 to +0.22)|+3.74 (+1.29 to +6.18)|+0.05 (-0.19 to +0.29)|+0.07 (-0.04 to +0.18)|13/28|ok
+Score minus potassium|2023-09|+0.00 (-0.11 to +0.12)|-1.51 (-2.70 to -0.31)|+0.05 (-0.09 to +0.20)|+0.06 (-0.01 to +0.13)|13/28|ok
+Score minus hemoglobin|2023-09|-0.02 (-0.12 to +0.08)|-0.66 (-1.69 to +0.37)|+0.06 (-0.06 to +0.17)|+0.04 (-0.00 to +0.08)|13/28|ok
+Score minus albumin|2023-09|-0.04 (-0.21 to +0.12)|-2.89 (-5.10 to -0.68)|+0.04 (-0.17 to +0.26)|+0.00 (-0.12 to +0.12)|13/28|ok
+Whole-admission score|2023-10|-0.02 (-0.10 to +0.05)|+0.98 (+0.22 to +1.75)|+0.08 (-0.01 to +0.18)|+0.06 (+0.01 to +0.11)|14/27|ok
+BMI_MEASURE_ON_ADMISSION|2023-10|+0.20 (+0.13 to +0.27)|-0.49 (-1.92 to +0.95)|-0.17 (-0.30 to -0.04)|+0.03 (-0.08 to +0.14)|14/27|ok
+CONTINUE_BASAL_ON_ADMISSION|2023-10|+0.09 (-1.09 to +1.26)|+5.37 (-4.78 to +15.52)|-0.35 (-1.61 to +0.91)|-0.26 (-0.66 to +0.13)|14/27|ok
+CREATININE_MEASURE_ON_ADMISSION|2023-10|+0.01 (-0.05 to +0.07)|+0.70 (-0.08 to +1.48)|-0.00 (-0.07 to +0.06)|+0.00 (-0.03 to +0.04)|14/27|ok
+INSULIN_ON_HYPERGLYCEMIA|2023-10|-0.02 (-0.11 to +0.08)|+2.01 (+0.98 to +3.05)|-0.01 (-0.12 to +0.10)|-0.03 (-0.07 to +0.02)|14/27|ok
+REDUCE_BASAL_ON_HYPOGLYCEMIA|2023-10|+0.09 (-0.22 to +0.40)|-1.66 (-4.85 to +1.52)|-0.02 (-0.36 to +0.32)|+0.07 (-0.08 to +0.22)|14/27|ok
+REDUCE_BOLUS_ON_HYPOGLYCEMIA|2023-10|-1.00 (-1.51 to -0.48)|-4.12 (-13.32 to +5.09)|+1.26 (+0.38 to +2.15)|+0.27 (-0.39 to +0.93)|14/27|ok
+ROUTINE_BASAL_DOSAGE|2023-10|+0.15 (-0.14 to +0.44)|+2.67 (-0.35 to +5.70)|-0.16 (-0.46 to +0.14)|-0.01 (-0.11 to +0.09)|14/27|ok
+ROUTINE_GLUCOSE_MEASURE|2023-10|+0.11 (-0.03 to +0.25)|+4.68 (+2.70 to +6.65)|+0.16 (-0.02 to +0.34)|+0.27 (+0.19 to +0.35)|14/27|ok
+ROUTINE_GLUCOSE_MEASURE_ON_ADMISSION|2023-10|+0.18 (-0.10 to +0.45)|+5.77 (+2.72 to +8.82)|+0.21 (-0.09 to +0.52)|+0.39 (+0.29 to +0.49)|14/27|ok
+ROUTINE_GLUCOSE_MEASURE_ON_STEROIDS|2023-10|+0.22 (+0.03 to +0.40)|+1.72 (-0.42 to +3.87)|-0.05 (-0.27 to +0.18)|+0.17 (+0.06 to +0.28)|14/27|ok
+STOP_ANTIDIABETICS_ON_ADMISSION|2023-10|-0.89 (-2.14 to +0.37)|+16.28 (+3.08 to +29.49)|+1.20 (-0.31 to +2.71)|+0.31 (-0.52 to +1.15)|14/26|ok
+STOP_ANTIDIABETICS_ON_HYPOGLYCEMIA|2023-10|+0.68 (-0.78 to +2.14)|-9.74 (-33.31 to +13.82)|-0.29 (-1.76 to +1.17)|+0.39 (-0.62 to +1.39)|8/15|ok
+STOP_SGLT2_ON_ADMISSION|2023-10|-0.00 (-0.00 to +0.00)|+0.00 (-0.00 to +0.00)|+0.00 (-0.00 to +0.00)|-0.00 (-0.00 to +0.00)|14/27|ok
+Potassium in first 24h|2023-10|+0.03 (-0.14 to +0.19)|+1.83 (+0.44 to +3.23)|-0.02 (-0.20 to +0.16)|+0.01 (-0.04 to +0.05)|14/27|ok
+Hemoglobin in first 24h|2023-10|+0.02 (-0.08 to +0.13)|+1.26 (+0.05 to +2.48)|+0.00 (-0.12 to +0.12)|+0.03 (-0.02 to +0.07)|14/27|ok
+Albumin in first 24h|2023-10|+0.09 (-0.13 to +0.31)|+3.28 (+0.80 to +5.76)|-0.03 (-0.32 to +0.26)|+0.06 (-0.08 to +0.19)|14/27|ok
+Score minus potassium|2023-10|-0.05 (-0.19 to +0.09)|-0.85 (-2.27 to +0.58)|+0.11 (-0.07 to +0.28)|+0.06 (-0.01 to +0.13)|14/27|ok
+Score minus hemoglobin|2023-10|-0.05 (-0.15 to +0.06)|-0.28 (-1.41 to +0.86)|+0.08 (-0.03 to +0.19)|+0.04 (-0.01 to +0.08)|14/27|ok
+Score minus albumin|2023-10|-0.11 (-0.30 to +0.08)|-2.29 (-4.60 to +0.01)|+0.11 (-0.15 to +0.38)|+0.01 (-0.13 to +0.14)|14/27|ok
+
+TABLE 11B. Monthly values (pooled across hospitals)
+Full series names replace the abbreviated headers in the notebook printout. Printed precision and NaN values are preserved.
+
+month|admissions|Whole-admission score|BMI_MEASURE_ON_ADMISSION|CONTINUE_BASAL_ON_ADMISSION|CREATININE_MEASURE_ON_ADMISSION|INSULIN_ON_HYPERGLYCEMIA|REDUCE_BASAL_ON_HYPOGLYCEMIA|REDUCE_BOLUS_ON_HYPOGLYCEMIA|ROUTINE_BASAL_DOSAGE|ROUTINE_GLUCOSE_MEASURE|ROUTINE_GLUCOSE_MEASURE_ON_ADMISSION|ROUTINE_GLUCOSE_MEASURE_ON_STEROIDS|STOP_ANTIDIABETICS_ON_ADMISSION|STOP_ANTIDIABETICS_ON_HYPOGLYCEMIA|STOP_SGLT2_ON_ADMISSION|Potassium in first 24h|Hemoglobin in first 24h|Albumin in first 24h|Score minus potassium|Score minus hemoglobin|Score minus albumin
+2022-08-01|1731|0.692|0.862|0.758|0.981|0.144|0.907|0.426|0.220|0.839|0.790|0.516|0.741|0.951|1.0|0.947|0.952|0.671|-0.255|-0.260|0.021
+2022-09-01|1634|0.688|0.849|0.699|0.980|0.140|0.871|0.352|0.204|0.836|0.791|0.516|0.521|NaN|1.0|0.946|0.947|0.655|-0.258|-0.260|0.033
+2022-10-01|1677|0.678|0.864|0.591|0.973|0.134|0.873|0.300|0.189|0.827|0.774|0.476|0.511|1.000|1.0|0.928|0.946|0.639|-0.249|-0.267|0.040
+2022-11-01|1716|0.677|0.847|0.590|0.974|0.127|0.831|0.393|0.180|0.837|0.786|0.484|0.597|0.673|1.0|0.928|0.941|0.663|-0.251|-0.264|0.014
+2022-12-01|1973|0.683|0.864|0.592|0.980|0.140|0.898|0.333|0.195|0.835|0.784|0.502|0.637|1.000|1.0|0.939|0.955|0.638|-0.256|-0.272|0.046
+2023-01-01|1996|0.672|0.844|0.567|0.973|0.138|0.820|0.226|0.187|0.834|0.780|0.500|0.633|NaN|1.0|0.931|0.944|0.645|-0.260|-0.272|0.027
+2023-02-01|1774|0.674|0.863|0.651|0.958|0.167|0.791|0.409|0.201|0.816|0.749|0.509|0.689|NaN|1.0|0.912|0.911|0.611|-0.238|-0.236|0.063
+2023-03-01|1847|0.687|0.873|0.603|0.979|0.135|0.890|0.406|0.216|0.843|0.794|0.507|0.548|0.680|1.0|0.937|0.950|0.658|-0.250|-0.263|0.029
+2023-04-01|1671|0.679|0.865|0.575|0.976|0.137|0.893|0.167|0.194|0.835|0.787|0.529|0.641|NaN|1.0|0.929|0.945|0.648|-0.250|-0.266|0.031
+2023-05-01|1871|0.680|0.870|0.647|0.975|0.131|0.887|0.273|0.190|0.827|0.773|0.511|0.614|1.000|1.0|0.923|0.934|0.659|-0.244|-0.255|0.021
+2023-06-01|1829|0.692|0.872|0.570|0.982|0.132|0.877|0.152|0.189|0.845|0.785|0.497|0.652|1.000|1.0|0.946|0.958|0.659|-0.254|-0.266|0.033
+2023-07-01|1886|0.686|0.885|0.667|0.970|0.129|0.888|0.417|0.204|0.831|0.778|0.532|0.601|1.000|1.0|0.927|0.937|0.636|-0.241|-0.250|0.051
+2023-08-01|936|0.673|0.870|0.755|0.979|0.134|0.868|0.250|0.214|0.841|0.807|0.517|0.468|NaN|1.0|0.946|0.955|0.674|-0.272|-0.282|-0.001
+2023-09-01|756|0.681|0.878|0.680|0.982|0.151|0.887|0.250|0.247|0.867|0.835|0.536|0.401|NaN|1.0|0.952|0.955|0.676|-0.271|-0.274|0.006
+2023-10-01|672|0.688|0.851|0.741|0.985|0.160|0.830|0.359|0.248|0.895|0.861|0.569|0.722|NaN|1.0|0.972|0.967|0.728|-0.284|-0.279|-0.040
+2023-11-01|685|0.694|0.883|0.681|0.969|0.158|0.889|0.000|0.224|0.910|0.866|0.544|0.619|0.635|1.0|0.950|0.953|0.702|-0.257|-0.260|-0.009
+2023-12-01|798|0.689|0.876|0.630|0.991|0.163|0.883|0.400|0.219|0.914|0.883|0.523|0.720|1.000|1.0|0.965|0.960|0.712|-0.276|-0.271|-0.022
+2024-01-01|825|0.691|0.855|0.649|0.973|0.167|0.854|0.104|0.247|0.903|0.876|0.579|0.576|NaN|1.0|0.932|0.950|0.699|-0.241|-0.259|-0.008
+2024-02-01|853|0.687|0.856|0.661|0.982|0.148|0.813|0.429|0.265|0.901|0.867|0.546|0.941|0.893|1.0|0.943|0.955|0.628|-0.255|-0.268|0.059
+2024-03-01|854|0.692|0.872|0.639|0.984|0.156|0.833|0.000|0.264|0.898|0.859|0.547|0.545|NaN|1.0|0.957|0.945|0.673|-0.265|-0.253|0.018
+2024-04-01|774|0.690|0.880|0.654|0.978|0.158|0.875|0.000|0.242|0.901|0.866|0.524|0.638|1.000|1.0|0.955|0.955|0.671|-0.264|-0.264|0.020
+2024-05-01|880|0.689|0.883|0.587|0.979|0.155|0.813|0.125|0.254|0.882|0.849|0.529|0.771|NaN|1.0|0.958|0.961|0.697|-0.269|-0.272|-0.007
+2024-06-01|1302|0.691|0.882|0.768|0.990|0.154|0.916|0.250|0.265|0.881|0.862|0.524|0.817|1.000|1.0|0.959|0.965|0.694|-0.268|-0.274|-0.002
+2024-07-01|1232|0.685|0.884|0.680|0.987|0.153|0.901|0.325|0.235|0.883|0.862|0.528|0.520|1.000|1.0|0.949|0.962|0.688|-0.264|-0.277|-0.003
+2024-08-01|1147|0.695|0.889|0.791|0.989|0.151|0.915|0.236|0.221|0.912|0.894|0.548|0.756|NaN|1.0|0.965|0.964|0.707|-0.270|-0.269|-0.012
+2024-09-01|1152|0.705|0.886|0.757|0.985|0.149|0.881|0.000|0.230|0.942|0.929|0.586|0.707|1.000|1.0|0.953|0.970|0.698|-0.248|-0.265|0.007
+2024-10-01|1113|0.703|0.879|0.611|0.987|0.135|0.878|0.389|0.212|0.949|0.937|0.598|0.700|1.000|1.0|0.965|0.974|0.717|-0.262|-0.271|-0.014
+2024-11-01|1165|0.710|0.896|0.691|0.990|0.158|0.860|0.190|0.246|0.938|0.936|0.607|0.770|1.000|1.0|0.961|0.967|0.702|-0.251|-0.257|0.008
+2024-12-01|1296|0.699|0.887|0.696|0.988|0.152|0.883|0.318|0.233|0.943|0.923|0.571|0.670|0.622|1.0|0.961|0.969|0.721|-0.263|-0.270|-0.023
+2025-01-01|1432|0.693|0.887|0.632|0.990|0.139|0.865|0.317|0.209|0.937|0.921|0.561|0.621|0.593|1.0|0.954|0.971|0.710|-0.261|-0.278|-0.017
+2025-02-01|1297|0.706|0.893|0.717|0.983|0.158|0.850|0.125|0.224|0.943|0.931|0.586|0.803|NaN|1.0|0.958|0.965|0.689|-0.252|-0.258|0.017
+2025-03-01|1323|0.701|0.878|0.727|0.986|0.153|0.885|0.350|0.227|0.943|0.926|0.597|0.721|1.000|1.0|0.960|0.966|0.684|-0.259|-0.265|0.017
+2025-04-01|1258|0.711|0.895|0.633|0.992|0.164|0.872|0.205|0.225|0.951|0.939|0.594|0.865|NaN|1.0|0.965|0.976|0.714|-0.254|-0.265|-0.003
+2025-05-01|1237|0.707|0.895|0.587|0.985|0.164|0.878|0.222|0.231|0.945|0.937|0.589|0.893|1.000|1.0|0.959|0.968|0.716|-0.252|-0.262|-0.010
+2025-06-01|1108|0.705|0.880|0.664|0.985|0.156|0.941|0.111|0.220|0.946|0.937|0.573|0.808|1.000|1.0|0.958|0.967|0.697|-0.253|-0.262|0.008
+2025-07-01|530|0.712|0.885|0.742|0.981|0.148|0.807|0.500|0.268|0.951|0.937|0.582|NaN|NaN|1.0|0.938|0.960|0.723|-0.226|-0.249|-0.011
+2025-08-01|455|0.705|0.886|0.656|0.978|0.166|0.868|0.429|0.258|0.948|0.948|0.558|0.774|1.000|1.0|0.947|0.956|0.688|-0.242|-0.251|0.018
+2025-09-01|419|0.710|0.884|0.750|0.989|0.166|0.864|0.400|0.263|0.952|0.944|0.560|0.740|NaN|1.0|0.967|0.962|0.680|-0.257|-0.252|0.029
+2025-10-01|368|0.699|0.855|0.469|0.984|0.154|0.819|0.000|0.254|0.957|0.943|0.585|1.000|NaN|1.0|0.957|0.967|0.690|-0.258|-0.268|0.009
+2025-11-01|426|0.689|0.840|0.570|0.974|0.136|0.909|0.417|0.223|0.957|0.939|0.558|1.000|NaN|1.0|0.953|0.955|0.730|-0.264|-0.266|-0.041
+2025-12-01|456|0.694|0.883|0.572|0.977|0.142|0.900|0.000|0.238|0.950|0.943|0.600|0.166|NaN|1.0|0.961|0.958|0.706|-0.267|-0.264|-0.012
+
+TABLE 11C. Controlled ITS by hospital, September 2023 break
+
+site|controlled by|pre slope|level change|slope change|post slope|months pre/post|status
+Barzilai|Potassium in first 24h|+0.12 (-0.02 to +0.25)|-0.30 (-1.94 to +1.35)|-0.15 (-0.30 to -0.01)|-0.04 (-0.12 to +0.04)|13/28|ok
+Barzilai|Hemoglobin in first 24h|+0.01 (-0.09 to +0.10)|+0.09 (-1.28 to +1.45)|-0.02 (-0.15 to +0.11)|-0.02 (-0.11 to +0.08)|13/28|ok
+Barzilai|Albumin in first 24h|-0.17 (-0.65 to +0.31)|-6.63 (-10.44 to -2.82)|+0.26 (-0.35 to +0.86)|+0.08 (-0.17 to +0.33)|13/28|ok
+Bz|Potassium in first 24h|-0.22 (-0.96 to +0.53)|-8.19 (-15.19 to -1.19)|+0.07 (-0.74 to +0.87)|-0.15 (-0.33 to +0.02)|13/28|ok
+Bz|Hemoglobin in first 24h|+0.10 (-0.38 to +0.58)|-6.66 (-12.69 to -0.64)|-0.37 (-0.91 to +0.17)|-0.27 (-0.50 to -0.03)|13/28|ok
+Bz|Albumin in first 24h|+0.44 (-0.60 to +1.48)|-7.26 (-19.04 to +4.52)|-1.04 (-2.02 to -0.05)|-0.60 (-0.84 to -0.36)|13/28|ok
+Gmc|Potassium in first 24h|+0.00 (-0.19 to +0.20)|-3.84 (-7.15 to -0.52)|+0.62 (+0.35 to +0.89)|+0.62 (+0.45 to +0.80)|13/28|ok
+Gmc|Hemoglobin in first 24h|-0.07 (-0.23 to +0.09)|-0.66 (-4.21 to +2.90)|+0.63 (+0.39 to +0.87)|+0.56 (+0.39 to +0.74)|13/28|ok
+Gmc|Albumin in first 24h|-0.10 (-0.59 to +0.38)|-4.74 (-10.07 to +0.59)|+0.70 (+0.18 to +1.22)|+0.60 (+0.37 to +0.83)|13/28|ok
+Hy|Potassium in first 24h|+0.22 (+0.03 to +0.41)|-2.24 (-4.08 to -0.40)|-0.27 (-0.49 to -0.05)|-0.05 (-0.16 to +0.06)|13/28|ok
+Hy|Hemoglobin in first 24h|-0.01 (-0.17 to +0.16)|-1.35 (-2.88 to +0.19)|-0.06 (-0.24 to +0.13)|-0.06 (-0.15 to +0.02)|13/28|ok
+Hy|Albumin in first 24h|-0.02 (-0.34 to +0.30)|-3.35 (-7.18 to +0.49)|+0.12 (-0.21 to +0.44)|+0.10 (-0.03 to +0.23)|13/28|ok
+Poria|Potassium in first 24h|-0.17 (-0.31 to -0.03)|-4.09 (-10.31 to +2.13)|+0.40 (+0.11 to +0.68)|+0.23 (-0.07 to +0.52)|13/28|ok
+Poria|Hemoglobin in first 24h|-0.03 (-0.21 to +0.15)|-3.92 (-9.95 to +2.12)|+0.24 (-0.02 to +0.51)|+0.22 (-0.05 to +0.48)|13/28|ok
+Poria|Albumin in first 24h|+0.81 (+0.61 to +1.01)|-12.72 (-16.63 to -8.80)|-0.28 (-0.62 to +0.05)|+0.52 (+0.26 to +0.79)|13/28|ok
+Shamir|Potassium in first 24h|-0.15 (-0.40 to +0.11)|-0.63 (-2.99 to +1.73)|+0.13 (-0.12 to +0.39)|-0.01 (-0.06 to +0.04)|13/28|ok
+Shamir|Hemoglobin in first 24h|-0.10 (-0.43 to +0.24)|-0.89 (-4.19 to +2.40)|+0.05 (-0.27 to +0.38)|-0.04 (-0.11 to +0.03)|13/28|ok
+Shamir|Albumin in first 24h|-0.46 (-1.15 to +0.23)|+1.43 (-5.78 to +8.63)|+0.15 (-0.71 to +1.01)|-0.31 (-0.64 to +0.02)|13/28|ok
+
+TABLE 12. Ketoacidosis definition and troponin units (R1.18)
+Input concepts absent from the extract: []
+
+TABLE 12A. Records by concept
+
+ConceptName|records
+PH_MEASURE|115329
+BICARBONATE_MEASURE|103431
+TROPONIN_MEASURE|40568
+KETONES_URINE_MEASURE|3057
+KETONES_SERUM_MEASURE|2582
+KETOACIDOSIS|2502
+KETOACIDOSIS_OBS|1770
+
+TABLE 12B. Ketoacidosis source overlap (admissions)
+
+ETL flag (KETOACIDOSIS)|observation code (KETOACIDOSIS_OBS)|Mediator KETOACIDOSIS_EVENT|admissions
+False|False|False|47672
+True|True|True|643
+True|False|True|39
+
+TABLE 12C. Labs around the first KETOACIDOSIS_EVENT (n=682 admissions)
+
+lab within 24h of event|measured %|min p10/p50/p90|max p50/p90
+bicarbonate|77.4%|4.37/11.15/20.60|20.40/26.50
+pH|79.3%|5.00/6.88/7.31|7.38/7.45
+serum ketones|27.7%|10.00/80.00/150.00|80.00/300.00
+urine ketones|30.6%|15.00/80.00/150.00|100.00/300.00
+
+bicarbonate <=10: 234; <=15: 360; pH <7.30: 471; any ketone measured: 210
+
+TABLE 12D. Troponin values by hospital and year (the outcome threshold is 600)
+Troponin units are unavailable in the input table. Confirm units and assay with source documentation.
+
+site|year|records|admissions|units|p50/p90/p99|>600 %
+Barzilai|2022|1469|663|none (1469)|48/491/7.66e+03|8.9%
+Barzilai|2023|2612|1131|none (2612)|51/905/4.66e+03|12.3%
+Barzilai|2024|2759|1095|none (2759)|52/793/7.18e+03|11.5%
+Barzilai|2025|2034|804|none (2034)|56/929/7.92e+03|13.4%
+Barzilai|2026|4|2|none (4)|4.85e+03/5.5e+03/5.7e+03|75.0%
+Bz|2022|767|307|none (767)|30/547/4.79e+03|9.1%
+Bz|2023|1513|572|none (1513)|34/499/3.7e+03|8.9%
+Bz|2024|1355|467|none (1355)|44/624/4.51e+03|10.5%
+Bz|2025|1008|336|none (1008)|43/737/4.79e+03|12.8%
+Gmc|2022|1383|702|none (1383)|31/1.73e+03/2.01e+05|14.9%
+Gmc|2023|2305|1157|none (2305)|31/3.68e+03/1.15e+05|18.6%
+Gmc|2024|1793|774|none (1793)|51/6.38e+03/2.16e+05|23.0%
+Gmc|2025|2045|906|none (2045)|36/3.5e+03/9.49e+04|20.8%
+Gmc|2026|5|4|none (5)|252/1.2e+03/1.49e+03|40.0%
+Poria|2022|917|362|none (917)|61/1.45e+04/2.45e+05|31.5%
+Poria|2023|1681|711|none (1681)|59.3/5.57e+03/9.34e+04|28.9%
+Poria|2024|1431|609|none (1431)|54.8/4.76e+03/1.09e+05|23.3%
+Poria|2025|1158|464|none (1158)|63.5/7.68e+03/1.21e+05|26.9%
+Poria|2026|5|2|none (5)|3.25e+04/8.3e+04/1.03e+05|80.0%
+Shamir|2022|2350|848|none (2350)|63/1.81e+03/1.15e+04|15.1%
+Shamir|2023|4881|1834|none (4881)|56.1/890/6.3e+03|13.2%
+Shamir|2024|3945|1467|none (3945)|54.2/1.04e+03/9.55e+03|13.4%
+Shamir|2025|3145|1213|none (3145)|46.9/655/4.14e+03|10.5%
+Shamir|2026|3|2|none (3)|67.7/3.5e+03/4.27e+03|33.3%
+
+TABLE 13. Saved reports from the combined revision run
+Source: Saved reports from the earlier combined revision run, reprinted by the event-anchored notebook.
+Transcription coverage: all supplied report sections. The Hy intervening True count in the repeated high/low glucose report is derived from the matching cohort total. See Table 13D for the correction to the legacy insulin counts.
+
+TABLE 13A. R1.10 segmented ITS fits from the earlier combined run
+Units are percentage points. Slopes are per month.
+
+break_month|model|site|term|estimate_pp|ci_low_pp|ci_high_pp|status
+2023-09-01|monthly_HAC|Pooled|pre_slope|-0.01774|-0.1068|0.07132|ok
+2023-09-01|monthly_HAC|Pooled|level_change|-0.3067|-1.503|0.8897|ok
+2023-09-01|monthly_HAC|Pooled|slope_change|0.1165|0.01443|0.2185|ok
+2023-09-01|monthly_HAC|Pooled|post_slope|0.09873|0.04359|0.1539|ok
+2023-09-01|monthly_HAC|Barzilai|pre_slope|-0.05073|-0.08791|-0.01355|ok
+2023-09-01|monthly_HAC|Barzilai|level_change|1.199|0.5464|1.852|ok
+2023-09-01|monthly_HAC|Barzilai|slope_change|0.01905|-0.04839|0.0865|ok
+2023-09-01|monthly_HAC|Barzilai|post_slope|-0.03168|-0.08458|0.02123|ok
+2023-09-01|monthly_HAC|Bz|pre_slope|0.098|-0.07861|0.2746|ok
+2023-09-01|monthly_HAC|Bz|level_change|-0.2271|-1.57|1.116|ok
+2023-09-01|monthly_HAC|Bz|slope_change|-0.08863|-0.2698|0.09256|ok
+2023-09-01|monthly_HAC|Bz|post_slope|0.009365|-0.04104|0.05977|ok
+2023-09-01|monthly_HAC|Gmc|pre_slope|-0.01705|-0.1682|0.1342|ok
+2023-09-01|monthly_HAC|Gmc|level_change|0.6745|-2.177|3.526|ok
+2023-09-01|monthly_HAC|Gmc|slope_change|0.5583|0.3264|0.7901|ok
+2023-09-01|monthly_HAC|Gmc|post_slope|0.5412|0.3786|0.7038|ok
+2023-09-01|monthly_HAC|Hy|pre_slope|-0.02522|-0.1261|0.07569|ok
+2023-09-01|monthly_HAC|Hy|level_change|-0.1559|-1.351|1.039|ok
+2023-09-01|monthly_HAC|Hy|slope_change|-0.03587|-0.1661|0.09437|ok
+2023-09-01|monthly_HAC|Hy|post_slope|-0.0611|-0.1372|0.01499|ok
+2023-09-01|monthly_HAC|Poria|pre_slope|-0.04833|-0.1605|0.06389|ok
+2023-09-01|monthly_HAC|Poria|level_change|-2.941|-8.13|2.249|ok
+2023-09-01|monthly_HAC|Poria|slope_change|0.1526|-0.09114|0.3963|ok
+2023-09-01|monthly_HAC|Poria|post_slope|0.1042|-0.1343|0.3428|ok
+2023-09-01|monthly_HAC|Shamir|pre_slope|-0.06314|-0.2583|0.132|ok
+2023-09-01|monthly_HAC|Shamir|level_change|-0.3901|-1.816|1.036|ok
+2023-09-01|monthly_HAC|Shamir|slope_change|0.09346|-0.1171|0.3041|ok
+2023-09-01|monthly_HAC|Shamir|post_slope|0.03033|-0.02544|0.08609|ok
+2023-09-01|adjusted_admission_clustered|Pooled|pre_slope|-0.01112|-0.06547|0.04323|ok
+2023-09-01|adjusted_admission_clustered|Pooled|level_change|-0.3186|-0.8797|0.2425|ok
+2023-09-01|adjusted_admission_clustered|Pooled|slope_change|0.1477|0.08746|0.2079|ok
+2023-09-01|adjusted_admission_clustered|Pooled|post_slope|0.1366|0.1115|0.1616|ok
+2023-09-01|adjusted_admission_clustered|Barzilai|pre_slope|-0.05078|-0.1667|0.06517|ok
+2023-09-01|adjusted_admission_clustered|Barzilai|level_change|1.013|-0.1443|2.17|ok
+2023-09-01|adjusted_admission_clustered|Barzilai|slope_change|0.03292|-0.0938|0.1596|ok
+2023-09-01|adjusted_admission_clustered|Barzilai|post_slope|-0.01786|-0.06765|0.03192|ok
+2023-09-01|adjusted_admission_clustered|Bz|pre_slope|0.105|-0.06737|0.2773|ok
+2023-09-01|adjusted_admission_clustered|Bz|level_change|-0.435|-2.205|1.335|ok
+2023-09-01|adjusted_admission_clustered|Bz|slope_change|-0.09203|-0.28|0.09593|ok
+2023-09-01|adjusted_admission_clustered|Bz|post_slope|0.01295|-0.06382|0.08973|ok
+2023-09-01|adjusted_admission_clustered|Gmc|pre_slope|0.002818|-0.1158|0.1214|ok
+2023-09-01|adjusted_admission_clustered|Gmc|level_change|0.617|-0.7212|1.955|ok
+2023-09-01|adjusted_admission_clustered|Gmc|slope_change|0.5846|0.4501|0.7192|ok
+2023-09-01|adjusted_admission_clustered|Gmc|post_slope|0.5875|0.5293|0.6457|ok
+2023-09-01|adjusted_admission_clustered|Hy|pre_slope|-0.001362|-0.1311|0.1284|ok
+2023-09-01|adjusted_admission_clustered|Hy|level_change|-0.4093|-1.699|0.8801|ok
+2023-09-01|adjusted_admission_clustered|Hy|slope_change|-0.0423|-0.1824|0.09781|ok
+2023-09-01|adjusted_admission_clustered|Hy|post_slope|-0.04367|-0.09748|0.01015|ok
+2023-09-01|adjusted_admission_clustered|Poria|pre_slope|-0.05132|-0.2195|0.1169|ok
+2023-09-01|adjusted_admission_clustered|Poria|level_change|-2.904|-4.766|-1.043|ok
+2023-09-01|adjusted_admission_clustered|Poria|slope_change|0.1504|-0.04165|0.3425|ok
+2023-09-01|adjusted_admission_clustered|Poria|post_slope|0.09912|0.01013|0.1881|ok
+2023-09-01|adjusted_admission_clustered|Shamir|pre_slope|-0.05361|-0.168|0.06076|ok
+2023-09-01|adjusted_admission_clustered|Shamir|level_change|-0.5443|-1.723|0.6347|ok
+2023-09-01|adjusted_admission_clustered|Shamir|slope_change|0.08207|-0.04526|0.2094|ok
+2023-09-01|adjusted_admission_clustered|Shamir|post_slope|0.02846|-0.02423|0.08116|ok
+2023-10-01|monthly_HAC|Pooled|pre_slope|-0.0152|-0.09033|0.05992|ok
+2023-10-01|monthly_HAC|Pooled|level_change|-0.2743|-1.47|0.9212|ok
+2023-10-01|monthly_HAC|Pooled|slope_change|0.1173|0.02194|0.2127|ok
+2023-10-01|monthly_HAC|Pooled|post_slope|0.1021|0.04053|0.1637|ok
+2023-10-01|monthly_HAC|Barzilai|pre_slope|-0.05934|-0.0972|-0.02149|ok
+2023-10-01|monthly_HAC|Barzilai|level_change|1.526|0.868|2.185|ok
+2023-10-01|monthly_HAC|Barzilai|slope_change|0.01484|-0.05022|0.0799|ok
+2023-10-01|monthly_HAC|Barzilai|post_slope|-0.0445|-0.09773|0.008729|ok
+2023-10-01|monthly_HAC|Bz|pre_slope|0.09126|-0.05705|0.2396|ok
+2023-10-01|monthly_HAC|Bz|level_change|-0.2471|-1.478|0.9841|ok
+2023-10-01|monthly_HAC|Bz|slope_change|-0.08197|-0.2375|0.07358|ok
+2023-10-01|monthly_HAC|Bz|post_slope|0.009291|-0.04539|0.06398|ok
+2023-10-01|monthly_HAC|Gmc|pre_slope|-0.0599|-0.2075|0.08765|ok
+2023-10-01|monthly_HAC|Gmc|level_change|1.984|-1.325|5.292|ok
+2023-10-01|monthly_HAC|Gmc|slope_change|0.5825|0.3527|0.8124|ok
+2023-10-01|monthly_HAC|Gmc|post_slope|0.5226|0.347|0.6983|ok
+2023-10-01|monthly_HAC|Hy|pre_slope|-0.04271|-0.1348|0.04934|ok
+2023-10-01|monthly_HAC|Hy|level_change|0.05065|-1.251|1.353|ok
+2023-10-01|monthly_HAC|Hy|slope_change|-0.02228|-0.1497|0.1052|ok
+2023-10-01|monthly_HAC|Hy|post_slope|-0.06499|-0.1482|0.01824|ok
+2023-10-01|monthly_HAC|Poria|pre_slope|-0.004664|-0.1019|0.09258|ok
+2023-10-01|monthly_HAC|Poria|level_change|-3.887|-8.96|1.186|ok
+2023-10-01|monthly_HAC|Poria|slope_change|0.1471|-0.1355|0.4297|ok
+2023-10-01|monthly_HAC|Poria|post_slope|0.1424|-0.1143|0.3992|ok
+2023-10-01|monthly_HAC|Shamir|pre_slope|-0.01585|-0.2029|0.1712|ok
+2023-10-01|monthly_HAC|Shamir|level_change|-1.072|-2.428|0.2837|ok
+2023-10-01|monthly_HAC|Shamir|slope_change|0.06366|-0.1314|0.2587|ok
+2023-10-01|monthly_HAC|Shamir|post_slope|0.04781|0.002496|0.09311|ok
+2023-10-01|adjusted_admission_clustered|Pooled|pre_slope|-0.01551|-0.06646|0.03544|ok
+2023-10-01|adjusted_admission_clustered|Pooled|level_change|-0.1332|-0.6999|0.4335|ok
+2023-10-01|adjusted_admission_clustered|Pooled|slope_change|0.1525|0.09458|0.2103|ok
+2023-10-01|adjusted_admission_clustered|Pooled|post_slope|0.1369|0.1107|0.1632|ok
+2023-10-01|adjusted_admission_clustered|Barzilai|pre_slope|-0.06097|-0.1666|0.04464|ok
+2023-10-01|adjusted_admission_clustered|Barzilai|level_change|1.396|0.2471|2.544|ok
+2023-10-01|adjusted_admission_clustered|Barzilai|slope_change|0.0272|-0.09196|0.1464|ok
+2023-10-01|adjusted_admission_clustered|Barzilai|post_slope|-0.03377|-0.08647|0.01892|ok
+2023-10-01|adjusted_admission_clustered|Bz|pre_slope|0.09761|-0.06359|0.2588|ok
+2023-10-01|adjusted_admission_clustered|Bz|level_change|-0.446|-2.235|1.343|ok
+2023-10-01|adjusted_admission_clustered|Bz|slope_change|-0.08519|-0.2653|0.09486|ok
+2023-10-01|adjusted_admission_clustered|Bz|post_slope|0.01242|-0.06815|0.09298|ok
+2023-10-01|adjusted_admission_clustered|Gmc|pre_slope|-0.02181|-0.135|0.09138|ok
+2023-10-01|adjusted_admission_clustered|Gmc|level_change|1.83|0.4674|3.193|ok
+2023-10-01|adjusted_admission_clustered|Gmc|slope_change|0.5863|0.4546|0.718|ok
+2023-10-01|adjusted_admission_clustered|Gmc|post_slope|0.5645|0.5036|0.6253|ok
+2023-10-01|adjusted_admission_clustered|Hy|pre_slope|-0.01839|-0.1386|0.1018|ok
+2023-10-01|adjusted_admission_clustered|Hy|level_change|-0.2065|-1.495|1.082|ok
+2023-10-01|adjusted_admission_clustered|Hy|slope_change|-0.03039|-0.1627|0.1019|ok
+2023-10-01|adjusted_admission_clustered|Hy|post_slope|-0.04878|-0.1053|0.007781|ok
+2023-10-01|adjusted_admission_clustered|Poria|pre_slope|-0.03838|-0.1974|0.1206|ok
+2023-10-01|adjusted_admission_clustered|Poria|level_change|-3.409|-5.291|-1.527|ok
+2023-10-01|adjusted_admission_clustered|Poria|slope_change|0.1715|-0.01569|0.3586|ok
+2023-10-01|adjusted_admission_clustered|Poria|post_slope|0.1331|0.03938|0.2268|ok
+2023-10-01|adjusted_admission_clustered|Shamir|pre_slope|-0.03517|-0.1432|0.07281|ok
+2023-10-01|adjusted_admission_clustered|Shamir|level_change|-0.8862|-2.082|0.3097|ok
+2023-10-01|adjusted_admission_clustered|Shamir|slope_change|0.07907|-0.04376|0.2019|ok
+2023-10-01|adjusted_admission_clustered|Shamir|post_slope|0.0439|-0.01103|0.09884|ok
+
+TABLE 13B. R1.19 Cohort summary reports by hospital and period
+
+R1.19 | table1_has_diabetes_dx
+site|period|category|admissions
+Barzilai|after|False|2606
+Barzilai|after|True|715
+Barzilai|before|False|2092
+Barzilai|before|True|2039
+Barzilai|intervening|False|1654
+Barzilai|intervening|True|715
+Bz|after|False|1260
+Bz|after|True|472
+Bz|before|False|1079
+Bz|before|True|1055
+Bz|intervening|False|857
+Bz|intervening|True|267
+Gmc|after|False|2727
+Gmc|after|True|595
+Gmc|before|False|1368
+Gmc|before|True|2967
+Gmc|intervening|False|941
+Gmc|intervening|True|655
+Hy|after|False|2451
+Hy|after|True|392
+Hy|before|False|2176
+Hy|before|True|1677
+Hy|intervening|False|1769
+Hy|intervening|True|323
+Poria|after|False|1325
+Poria|after|True|174
+Poria|before|False|1311
+Poria|before|True|743
+Poria|intervening|False|632
+Poria|intervening|True|293
+Shamir|after|False|3139
+Shamir|after|True|326
+Shamir|before|False|1964
+Shamir|before|True|3134
+Shamir|intervening|False|1957
+Shamir|intervening|True|504
+
+R1.19 | table1_has_extreme_glucose
+site|period|category|admissions
+Barzilai|after|False|1128
+Barzilai|after|True|2193
+Barzilai|before|False|1862
+Barzilai|before|True|2269
+Barzilai|intervening|False|866
+Barzilai|intervening|True|1503
+Bz|after|False|580
+Bz|after|True|1152
+Bz|before|False|937
+Bz|before|True|1197
+Bz|intervening|False|365
+Bz|intervening|True|759
+Gmc|after|False|1124
+Gmc|after|True|2198
+Gmc|before|False|2444
+Gmc|before|True|1891
+Gmc|intervening|False|610
+Gmc|intervening|True|986
+Hy|after|False|994
+Hy|after|True|1849
+Hy|before|False|1817
+Hy|before|True|2036
+Hy|intervening|False|700
+Hy|intervening|True|1392
+Poria|after|False|439
+Poria|after|True|1060
+Poria|before|False|752
+Poria|before|True|1302
+Poria|intervening|False|295
+Poria|intervening|True|630
+Shamir|after|False|969
+Shamir|after|True|2496
+Shamir|before|False|2631
+Shamir|before|True|2467
+Shamir|intervening|False|745
+Shamir|intervening|True|1716
+
+R1.19 | table1_has_repeated_high_low
+site|period|category|admissions
+Barzilai|after|False|510
+Barzilai|after|True|2811
+Barzilai|before|False|1223
+Barzilai|before|True|2908
+Barzilai|intervening|False|452
+Barzilai|intervening|True|1917
+Bz|after|False|266
+Bz|after|True|1466
+Bz|before|False|666
+Bz|before|True|1468
+Bz|intervening|False|189
+Bz|intervening|True|935
+Gmc|after|False|343
+Gmc|after|True|2979
+Gmc|before|False|2649
+Gmc|before|True|1686
+Gmc|intervening|False|571
+Gmc|intervening|True|1025
+Hy|after|False|316
+Hy|after|True|2527
+Hy|before|False|1091
+Hy|before|True|2762
+Hy|intervening|False|238
+Hy|intervening|True|1854
+Poria|after|False|133
+Poria|after|True|1366
+Poria|before|False|419
+Poria|before|True|1635
+Poria|intervening|False|224
+Poria|intervening|True|701
+Shamir|after|False|466
+Shamir|after|True|2999
+Shamir|before|False|2047
+Shamir|before|True|3051
+Shamir|intervening|False|450
+Shamir|intervening|True|2011
+
+The Hy intervening True count (1,854) is derived from the hospital-period total of 2,092 minus the visible False count of 238. The True row is outside the supplied screenshots.
+
+R1.19 | table1_hospital_period
+The legacy insulin_admin_recorded column is IV-only. See the audit correction in Table 13D.
+site|period|n|people|age_mean|age_median|age_missing|male|sex_missing|stay_days_median|stay_missing|insulin_admin_recorded|cci_missing|scored|linked_death_flags
+Barzilai|after|3321|2195|74.13|75.9|0|1803|0|4.661|0|0|0|3321|255
+Barzilai|before|4131|3067|73.52|74.45|0|2249|0|4.836|0|0|0|4131|172
+Barzilai|intervening|2369|1613|74.28|75.21|0|1260|1|4.643|0|0|0|2369|83
+Bz|after|1732|1256|72.04|73.46|0|937|0|4.931|0|7|0|1732|134
+Bz|before|2134|1725|71.09|72.41|0|1093|0|5.054|0|3|0|2134|74
+Bz|intervening|1124|829|71|72.05|0|550|0|4.941|0|0|0|1124|44
+Gmc|after|3322|2203|71.72|73.25|1|1736|0|4.903|0|373|0|3322|295
+Gmc|before|4335|3449|70.23|71.52|0|2265|0|5.014|0|306|0|4335|233
+Gmc|intervening|1596|1180|71.14|72.59|0|820|0|4.716|0|193|0|1596|116
+Hy|after|2843|1980|70.6|71.85|0|1663|0|4.276|0|0|0|2843|237
+Hy|before|3853|3060|70.46|71.42|0|2015|0|4.607|0|0|0|3853|200
+Hy|intervening|2092|1422|71.16|72.36|0|1157|0|4.178|0|0|0|2092|107
+Poria|after|1499|1062|71.05|72.64|0|869|0|4.238|0|0|0|1499|132
+Poria|before|2054|1562|70.66|71.6|0|1139|0|4.053|0|0|0|2054|113
+Poria|intervening|925|689|71.54|72.21|0|531|0|4.098|0|0|0|925|55
+Shamir|after|3465|2556|72.55|74.47|0|1942|0|5.068|0|0|0|3465|285
+Shamir|before|5098|4209|72.45|74.23|0|2829|0|5.079|0|0|0|5098|309
+Shamir|intervening|2461|1810|72.67|74.15|0|1411|0|5.185|0|0|0|2461|156
+
+R1.19 | patients across periods
+before|intervening|after|people
+False|False|True|8145
+False|True|False|3046
+False|True|True|1384
+True|False|False|12937
+True|False|True|965
+True|True|False|2393
+True|True|True|707
+
+TABLE 13C. R1.13 Table 2 denominators
+
+R1.13 | Table 2 denominators, all sites and periods
+pattern|aspect|cohort_admissions|scored_admissions|scored_pct|scored_opportunities
+ROUTINE_GLUCOSE_MEASURE_ON_ADMISSION|CyclicConstraint|48354|48354|100|124501
+ROUTINE_GLUCOSE_MEASURE|CyclicConstraint|48354|48354|100|246060
+ROUTINE_GLUCOSE_MEASURE_ON_STEROIDS|CyclicConstraint|48354|11989|24.79|127277
+BMI_MEASURE_ON_ADMISSION|TimeConstraint|48354|48354|100|48354
+CREATININE_MEASURE_ON_ADMISSION|TimeConstraint|48354|48354|100|48354
+STOP_ANTIDIABETICS_ON_ADMISSION|TimeConstraint|48354|714|1.477|714
+STOP_SGLT2_ON_ADMISSION|TimeConstraint|48354|2265|4.684|2265
+CONTINUE_BASAL_ON_ADMISSION|TimeConstraint|48354|2283|4.721|2283
+INSULIN_ON_HYPERGLYCEMIA|TimeConstraint|48354|40357|83.46|396771
+STOP_ANTIDIABETICS_ON_HYPOGLYCEMIA|TimeConstraint|48354|44|0.091|101
+REDUCE_BASAL_ON_HYPOGLYCEMIA|ValueConstraint|48354|3401|7.034|7004
+REDUCE_BOLUS_ON_HYPOGLYCEMIA|ValueConstraint|48354|418|0.8645|566
+ROUTINE_BASAL_DOSAGE|CyclicConstraint|48354|40318|83.38|123562
+ROUTINE_BASAL_DOSAGE|ValueConstraint|48354|40318|83.38|123562
+
+R1.13 | Table 2 denominators by period
+period|pattern|aspect|cohort_admissions|scored_admissions|scored_pct
+after|ROUTINE_GLUCOSE_MEASURE_ON_ADMISSION|CyclicConstraint|16182|16182|100
+after|ROUTINE_GLUCOSE_MEASURE|CyclicConstraint|16182|16182|100
+after|ROUTINE_GLUCOSE_MEASURE_ON_STEROIDS|CyclicConstraint|16182|4309|26.63
+after|BMI_MEASURE_ON_ADMISSION|TimeConstraint|16182|16182|100
+after|CREATININE_MEASURE_ON_ADMISSION|TimeConstraint|16182|16182|100
+after|STOP_ANTIDIABETICS_ON_ADMISSION|TimeConstraint|16182|211|1.304
+after|STOP_SGLT2_ON_ADMISSION|TimeConstraint|16182|801|4.95
+after|CONTINUE_BASAL_ON_ADMISSION|TimeConstraint|16182|790|4.882
+after|INSULIN_ON_HYPERGLYCEMIA|TimeConstraint|16182|15031|92.89
+after|STOP_ANTIDIABETICS_ON_HYPOGLYCEMIA|TimeConstraint|16182|14|0.08652
+after|REDUCE_BASAL_ON_HYPOGLYCEMIA|ValueConstraint|16182|1347|8.324
+after|REDUCE_BOLUS_ON_HYPOGLYCEMIA|ValueConstraint|16182|164|1.013
+after|ROUTINE_BASAL_DOSAGE|CyclicConstraint|16182|15032|92.89
+after|ROUTINE_BASAL_DOSAGE|ValueConstraint|16182|15032|92.89
+before|ROUTINE_GLUCOSE_MEASURE_ON_ADMISSION|CyclicConstraint|21605|21605|100
+before|ROUTINE_GLUCOSE_MEASURE|CyclicConstraint|21605|21605|100
+before|ROUTINE_GLUCOSE_MEASURE_ON_STEROIDS|CyclicConstraint|21605|4819|22.31
+before|BMI_MEASURE_ON_ADMISSION|TimeConstraint|21605|21605|100
+before|CREATININE_MEASURE_ON_ADMISSION|TimeConstraint|21605|21605|100
+before|STOP_ANTIDIABETICS_ON_ADMISSION|TimeConstraint|21605|382|1.768
+before|STOP_SGLT2_ON_ADMISSION|TimeConstraint|21605|990|4.582
+before|CONTINUE_BASAL_ON_ADMISSION|TimeConstraint|21605|942|4.36
+before|INSULIN_ON_HYPERGLYCEMIA|TimeConstraint|21605|15956|73.85
+before|STOP_ANTIDIABETICS_ON_HYPOGLYCEMIA|TimeConstraint|21605|22|0.1018
+before|REDUCE_BASAL_ON_HYPOGLYCEMIA|ValueConstraint|21605|1229|5.688
+before|REDUCE_BOLUS_ON_HYPOGLYCEMIA|ValueConstraint|21605|167|0.773
+before|ROUTINE_BASAL_DOSAGE|CyclicConstraint|21605|15908|73.63
+before|ROUTINE_BASAL_DOSAGE|ValueConstraint|21605|15908|73.63
+intervening|ROUTINE_GLUCOSE_MEASURE_ON_ADMISSION|CyclicConstraint|10567|10567|100
+intervening|ROUTINE_GLUCOSE_MEASURE|CyclicConstraint|10567|10567|100
+intervening|ROUTINE_GLUCOSE_MEASURE_ON_STEROIDS|CyclicConstraint|10567|2861|27.07
+intervening|BMI_MEASURE_ON_ADMISSION|TimeConstraint|10567|10567|100
+intervening|CREATININE_MEASURE_ON_ADMISSION|TimeConstraint|10567|10567|100
+intervening|STOP_ANTIDIABETICS_ON_ADMISSION|TimeConstraint|10567|121|1.145
+intervening|STOP_SGLT2_ON_ADMISSION|TimeConstraint|10567|474|4.486
+intervening|CONTINUE_BASAL_ON_ADMISSION|TimeConstraint|10567|551|5.214
+intervening|INSULIN_ON_HYPERGLYCEMIA|TimeConstraint|10567|9370|88.67
+intervening|STOP_ANTIDIABETICS_ON_HYPOGLYCEMIA|TimeConstraint|10567|8|0.07571
+intervening|REDUCE_BASAL_ON_HYPOGLYCEMIA|ValueConstraint|10567|825|7.807
+intervening|REDUCE_BOLUS_ON_HYPOGLYCEMIA|ValueConstraint|10567|87|0.8233
+intervening|ROUTINE_BASAL_DOSAGE|CyclicConstraint|10567|9378|88.75
+intervening|ROUTINE_BASAL_DOSAGE|ValueConstraint|10567|9378|88.75
+
+TABLE 13D. R1.19 Source field availability
+
+R1.19 | source field availability
+{
+  "visit_master_profile_fields_present": [
+    "has_diabetes_dx",
+    "has_repeated_high_low",
+    "has_extreme_glucose"
+  ],
+  "visit_master_profile_fields_missing": [
+    "admitting_department",
+    "department",
+    "diabetes_type"
+  ],
+  "input_unit_column": true,
+  "concepts_with_records": [
+    "INSULIN_IV_DOSAGE",
+    "KETOACIDOSIS",
+    "KETOACIDOSIS_OBS",
+    "KETONES_SERUM_MEASURE",
+    "KETONES_URINE_MEASURE",
+    "TROPONIN_MEASURE"
+  ],
+  "concepts_without_records": [
+    "BASAL_BITZUA",
+    "BOLUS_BITZUA",
+    "ENTERAL_NUTRITION",
+    "NPO",
+    "PARENTERAL_NUTRITION"
+  ]
+}
+
+Audit correction: The older report queried BASAL_BITZUA and BOLUS_BITZUA as literal InputPatientData names.
+Mediator resolves those rules to BASAL_DOSAGE and BOLUS_DOSAGE. The old insulin_admin_recorded counts describe the IV input only.
+The corrected R1.19 count is pending on the VM. Other listed input names describe exact-name matches in this audit.
+The presence of the Unit column is compatible with the absence of troponin units in Table 12D.
+
+TABLE 13E. R1.16 Figure 2 bins and adjusted mortality curve from the earlier combined run
+
+R1.16 | Figure 2 bins
+outcome_definition|score_bin|n|events|rate_pct|ci_low_pct|ci_high_pct
+death_linked|(0.0536, 0.15]|4|0|0|0|0
+death_linked|(0.15, 0.244]|50|9|18|7.243|28.76
+death_linked|(0.244, 0.339]|361|34|9.418|6.397|12.44
+death_linked|(0.339, 0.433]|1676|137|8.174|6.836|9.513
+death_linked|(0.433, 0.528]|5148|430|8.353|7.587|9.118
+death_linked|(0.528, 0.622]|6489|552|8.507|7.819|9.194
+death_linked|(0.622, 0.717]|16456|985|5.986|5.616|6.355
+death_linked|(0.717, 0.811]|7468|458|6.133|5.582|6.684
+death_linked|(0.811, 0.906]|6169|272|4.409|3.878|4.94
+death_linked|(0.906, 1.0]|4495|115|2.558|2.089|3.028
+death_unique|(0.0536, 0.15]|4|0|0|0|0
+death_unique|(0.15, 0.244]|50|9|18|7.243|28.76
+death_unique|(0.244, 0.339]|361|33|9.141|6.161|12.12
+death_unique|(0.339, 0.433]|1676|132|7.876|6.576|9.176
+death_unique|(0.433, 0.528]|5148|408|7.925|7.186|8.665
+death_unique|(0.528, 0.622]|6489|526|8.106|7.44|8.772
+death_unique|(0.622, 0.717]|16456|943|5.73|5.375|6.086
+death_unique|(0.717, 0.811]|7468|429|5.745|5.216|6.273
+death_unique|(0.811, 0.906]|6169|246|3.988|3.499|4.476
+death_unique|(0.906, 1.0]|4495|108|2.403|1.955|2.85
+
+R1.16 | Figure 2 adjusted curve
+outcome_definition|score|rate_pct|ci_low_pct|ci_high_pct
+death_linked|0.4444|8.36|7.703|9.018
+death_linked|0.4658|8.336|7.756|8.916
+death_linked|0.4871|8.312|7.791|8.832
+death_linked|0.5084|8.287|7.802|8.773
+death_linked|0.5297|8.263|7.783|8.743
+death_linked|0.551|8.239|7.735|8.742
+death_linked|0.5723|8.215|7.662|8.767
+death_linked|0.5936|8.191|7.57|8.812
+death_linked|0.6149|7.861|7.278|8.444
+death_linked|0.6362|6.818|6.461|7.176
+death_linked|0.6575|5.902|5.529|6.274
+death_linked|0.6788|5.642|5.26|6.024
+death_linked|0.7001|5.819|5.486|6.152
+death_linked|0.7214|6|5.673|6.328
+death_linked|0.7427|6.187|5.813|6.562
+death_linked|0.764|6.379|5.913|6.846
+death_linked|0.7854|6.577|5.99|7.164
+death_linked|0.8067|6.146|5.614|6.678
+death_linked|0.828|5.436|5.016|5.856
+death_linked|0.8493|4.802|4.438|5.167
+death_linked|0.8706|4.238|3.884|4.592
+death_linked|0.8919|3.736|3.368|4.103
+death_linked|0.9132|3.29|2.902|3.678
+death_linked|0.9345|2.895|2.489|3.302
+death_linked|0.9558|2.546|2.126|2.966
+death_unique|0.4444|7.99|7.354|8.626
+death_unique|0.4658|7.961|7.402|8.519
+death_unique|0.4871|7.932|7.433|8.431
+death_unique|0.5084|7.903|7.44|8.366
+death_unique|0.5297|7.874|7.417|8.331
+death_unique|0.551|7.846|7.365|8.326
+death_unique|0.5723|7.817|7.288|8.346
+death_unique|0.5936|7.789|7.192|8.385
+death_unique|0.6149|7.477|6.916|8.038
+death_unique|0.6362|6.503|6.16|6.846
+death_unique|0.6575|5.646|5.289|6.002
+death_unique|0.6788|5.391|5.025|5.757
+death_unique|0.7001|5.535|5.219|5.852
+death_unique|0.7214|5.683|5.374|5.993
+death_unique|0.7427|5.835|5.48|6.19
+death_unique|0.764|5.991|5.548|6.433
+death_unique|0.7854|6.15|5.592|6.707
+death_unique|0.8067|5.724|5.225|6.222
+death_unique|0.828|5.043|4.656|5.43
+death_unique|0.8493|4.438|4.104|4.772
+death_unique|0.8706|3.902|3.575|4.228
+death_unique|0.8919|3.427|3.084|3.769
+death_unique|0.9132|3.007|2.643|3.371
+death_unique|0.9345|2.636|2.254|3.019
+death_unique|0.9558|2.31|1.915|2.705
+
+TABLE 13F. R1.21 Figure 1 axis start and saved figure files
+
+R1.21 | Figure 1 first months per site (axis start check)
+site|month|admissions|people|mean_score
+Barzilai|2022-08-01|331|320|0.7364
+Poria|2022-08-01|145|140|0.7821
+Hy|2022-08-01|294|278|0.6714
+Gmc|2022-08-01|357|341|0.5601
+Bz|2022-08-01|166|159|0.7238
+Shamir|2022-08-01|438|422|0.7381
+Poria|2022-09-01|173|167|0.7575
+Hy|2022-09-01|261|253|0.659
+Bz|2022-09-01|146|131|0.7566
+Barzilai|2022-09-01|321|308|0.7401
+Shamir|2022-09-01|393|380|0.7264
+Gmc|2022-09-01|340|324|0.5504
+
+R1.21 | figure files present (export later in one batch): ['figure2_adjusted_mortality_curve.png', 'figure1_hospital_monthly_adherence.png']
