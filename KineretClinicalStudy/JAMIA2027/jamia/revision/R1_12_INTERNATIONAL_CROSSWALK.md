@@ -3,6 +3,7 @@
 For the clinical authors to check. This becomes a supplementary table and the answer to R1.12 items 1–2.
 
 Sources:
+
 - **ADA:** Standards of Care in Diabetes—2026, Section 16, "Diabetes Care in the Hospital" (Diabetes Care 2026;49(Suppl 1):S339–S355). Recommendation numbers are from the 2026 edition.
 - **ES 2022:** Korytkowski et al., Management of Hyperglycemia in Hospitalized Adult Patients in Non-Critical Care Settings (J Clin Endocrinol Metab 2022;107:2101–2128).
 - **ES 2012:** Umpierrez et al., Management of Hyperglycemia in Hospitalized Patients in Non-Critical Care Setting (J Clin Endocrinol Metab 2012;97:16–38). ES 2022 updated only selected questions, so ES 2012 is cited where 2022 is silent.
@@ -10,7 +11,7 @@ Sources:
 Items marked **[verify]** I couldn't confirm from the source text.
 
 | # | Recommendation (Kineret) | ADA 2026 | Endocrine Society | Threshold or parameter difference |
-|---|---|---|---|---|
+|-|----|------|------|------|
 | 1 | Admission glucose monitoring | Point-of-care glucose before meals if eating, every 4–6 h if not (text, "Glucose monitoring"). | ES 2012 1.3: patients without known diabetes and glucose >140 mg/dL monitored for at least 24–48 h. | No conflict. Our 3 or more tests a day matches before-meal testing. Our duration (3 days with diabetes, 2 without) has no explicit counterpart; ES 2012 gives 24–48 h for patients without diabetes. |
 | 2 | Routine glucose monitoring | Same text as row 1. | ES 2012 1.3: ongoing testing while glucose >140 mg/dL. | No conflict. |
 | 3 | Glucose monitoring during corticosteroids | Glucocorticoid section: daily insulin adjustment with point-of-care monitoring. | ES 2012 5.4.1: start bedside testing in patients receiving glucocorticoids. ES 2012 1.4: monitor at least 24–48 h after starting. | No conflict. Our 2-day window matches ES 2012's 24–48 h. |
@@ -29,7 +30,7 @@ Items marked **[verify]** I couldn't confirm from the source text.
 **Glycemic thresholds used in scoring and outcomes**
 
 | Threshold | Kineret | ADA 2026 | Same? |
-|---|---|---|---|
+|------|----|------|---|
 | Hypoglycemia | <70 mg/dL | Level 1 <70 mg/dL (16.13) | Yes |
 | Severe (clinically significant) hypoglycemia | <54 mg/dL | Level 2 <54 mg/dL **[verify section]** | Yes |
 | Hyperglycemia | ≥180 mg/dL | ≥180 mg/dL for starting or intensifying insulin (16.4b) | Yes |

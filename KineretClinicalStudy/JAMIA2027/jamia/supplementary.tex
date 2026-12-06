@@ -191,7 +191,7 @@ was deliberately excluded from the endpoint.
 Evidence of an ischemic cardiac event---ischemic heart disease, myocardial
 infarction, coronary intervention, cardiac catheterization, or
 revascularization---together with a troponin measurement of at least 600
-\rnote{R1.18}{[UNIT] (cardiac troponin T or I; values normalized to a
+\rnote{R1.18}{ng/L (cardiac troponin T or I; values normalized to a
 common unit during preprocessing)}. The
 troponin requirement excludes coded cardiac history unaccompanied by
 biochemical evidence of acute injury.
@@ -906,8 +906,61 @@ Shamir & 5,098 / 3,465 & 72.5 / 72.5 & 55.5 / 56.0 & 5.1 / 5.1 & 61.5 / 9.4 & 6.
 Missing age, sex, length of stay and comorbidity score each affected fewer
 than 0.01\% of admissions. Documented diabetes fell from 53.8\% of
 admissions before publication to 16.5\% after at every hospital.
-[Author check: explain this shift, e.g., a change in the diagnosis source of
-the extract, before submission.]
+\rnote{R1.19}{Diagnosis records available to the abstraction fell in parallel
+(84.2\% to 51.2\%), and a screen for diagnosis codes appearing after
+publication that were absent from the concept mappings found none. The shift
+reflects the composition of the patient sample (Methods): admissions entering
+on glucose criteria alone rose from 46.2\% to 83.5\%, and early
+hyperglycemia, which makes the insulin recommendations applicable, from
+68.9\% to 90.1\% (Table~\ref{tab:s11-composition}). Because these
+recommendations are harder to meet, we repeated the period and time-series
+comparisons with the case mix held at its prepublication distribution
+(Table~\ref{tab:s11-mix}).}
+
+\rnote{R1.19}{\begin{center}
+\captionof{table}{Cohort composition by period (percent of admissions).}
+\label{tab:s11-composition}
+\small
+\begin{tabularx}{\textwidth}{Xrrr}
+\toprule
+ & Before & Intervening & After \\
+\midrule
+Admissions & 21,605 & 10,567 & 16,182 \\
+Documented diabetes (visit flag) & 53.8 & 26.1 & 16.5 \\
+Diabetes diagnosis record & 84.2 & 71.4 & 51.2 \\
+Glucose-only entry & 46.2 & 73.9 & 83.5 \\
+Early hyperglycemia ($<$48 h) & 68.9 & 85.5 & 90.1 \\
+Death within 30 days & 5.1 & 5.3 & 8.3 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\captionof{table}{Whole-admission adherence with the case mix held at the
+prepublication distribution (percentage points). Reference strata: hospital
+$\times$ documented diabetes $\times$ glucose entry, plus early hyperglycemia
+where stated. The September 2023 models use the strata scored in every month
+(72.7--74.8\% of prepublication admissions); the observed series on the same
+strata isolates reweighting from restriction.}
+\label{tab:s11-mix}
+\small
+\begin{tabularx}{\textwidth}{Xrr}
+\toprule
+Comparison & Change, before to after & Level change, Sept 2023 \\
+\midrule
+Observed, all admissions & $+$2.05 & 0.84 ($-0.02$ to 1.71) \\
+Observed, retained strata & $+$2.05 & 1.84 (1.14 to 2.53) \\
+Fixed mix & $+$6.02 & 1.55 (0.58 to 2.53) \\
+Fixed mix with early hyperglycemia & $+$6.04 & 1.62 (0.68 to 2.55) \\
+Glucose-defined entry only & & 1.82 (1.10 to 2.55) \\
+Hospital fixed effects & & 0.15 ($-0.84$ to 1.13) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Standardized to the prepublication mix, the three control processes rose at
+publication by 3.12, 2.12 and 2.95 points against 2.37 for the overall
+score; the score-minus-control level changes were $-0.75$ ($-2.41$ to 0.90),
+0.25 ($-1.14$ to 1.63) and $-0.58$ ($-3.82$ to 2.66).}
 
 Across all periods, 19,822 of 48,354 admissions (41.0\%) received any
 insulin. Diabetes type and department were not available in the extract.

@@ -1,6 +1,15 @@
 # JAMIA revision: where we stand (for discussion)
 
-Due 17 Dec 2026. Attached: the response letter (draft), the original submission, the revised manuscript with changes marked in red and tagged by reviewer comment, and two short drafts for you to check (the R1.17 guideline column and the R1.12 ADA and Endocrine Society crosswalk). Every reviewer comment has a drafted answer in the letter. The points below are the ones that need your input or that change what the paper claims.
+Due 17 Dec 2026. Every reviewer comment has a drafted answer in the response letter. The points below are the ones that need your input or that change what the paper claims.
+
+**In the attached zip:**
+
+- `1_Response_to_reviewers.pdf`: our draft answers, comment by comment (page and line references get filled in last).
+- `2_Revised_manuscript_marked.pdf` and `2_Revised_supplement_marked.pdf`: the revision with every change in red, tagged by the reviewer comment it answers.
+- `3_Revised_manuscript_clean.pdf` and `3_Revised_supplement_clean.pdf`: the same revision without markup.
+- `4_Original_manuscript.pdf` and `4_Original_supplement.pdf`: the submission the reviewers read.
+- `5_R1.17_guideline_column_draft.pdf`: draft for decision 3 below.
+- `6_R1.12_ADA_Endocrine_Society_crosswalk_draft.pdf`: draft for decision 4 below.
 
 ## The bottom line
 
@@ -26,11 +35,10 @@ The revision holds up, but the paper's claim gets smaller. We can no longer say 
 
 1. **Chart validation (R1.1).** The editor named it one of the two must-fix items. Today we only say the protocol was reviewed. A small audit, even 100 to 200 admissions spread across hospitals and score ranges, would greatly improve our chances. Can we do one before 17 Dec?
 2. **New vs restated recommendations (R2.1).** Which of the 14 recommendations were new or changed in 2023? Any local rollout (order sets, training, dates by hospital)? If glucose monitoring was among the changed ones, it links directly to the one result that rose beyond the controls.
-3. **Guideline interpretation column (R1.17).** The reviewer notes that several of us wrote the guideline. Rather than map rules to Hebrew passages, Table S1 gets a column saying what the guideline asks and what we chose where it leaves room (windows, frequencies, thresholds). Please correct the attached draft row by row.
-4. **ADA and Endocrine Society crosswalk (R1.12).** All 14 recommendations have a counterpart, and our glycemic thresholds match ADA. Please check the two rows marked [verify], and tell us: **does the Israeli 0.2–0.6 units/kg range refer to the basal dose or the total daily insulin dose?** The Endocrine Society's 0.2–0.5 is a total daily dose. If ours is too, our basal dose scoring needs fixing.
+3. **Guideline interpretation column (R1.17).** The reviewer notes that several of us wrote the guideline. Rather than map rules to Hebrew passages, Table S1 gets a column saying what the guideline asks and what we chose where it leaves room (windows, frequencies, thresholds). Please correct the draft (file 5) row by row.
+4. **ADA and Endocrine Society crosswalk (R1.12, file 6).** All 14 recommendations have a counterpart, and our glycemic thresholds match ADA. Please check the two rows marked [verify], and tell us: **does the Israeli 0.2–0.6 units/kg range refer to the basal dose or the total daily insulin dose?** The Endocrine Society's 0.2–0.5 is a total daily dose. If ours is too, our basal dose scoring needs fixing.
 5. **Which before/after number leads.** We propose reporting both: the observed change (+2.1 points) and the change with the mix held fixed (+6.0), with the monthly analysis against unrelated lab tests answering whether anything changed at publication. Any objection?
 
 ## Still open on our side
 
-- **Insulin types look uneven across hospitals** (one hospital shows no basal insulin, two almost no bolus). Shahar is checking the insulin code lists before we say anything about it.
 - **Over the word limit:** the main text is over 4,000 words. Moving the submitted regression sections to the supplement would cover it.
