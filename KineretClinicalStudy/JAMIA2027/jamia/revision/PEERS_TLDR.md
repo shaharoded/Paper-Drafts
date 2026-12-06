@@ -20,13 +20,12 @@ The revision holds up, but the paper's claim gets smaller. We can no longer say 
 1. **Chart validation (R1.1).** The editor named it one of the two must-fix items. Today we only say the protocol was reviewed. A small audit, even 100 to 200 admissions spread across hospitals and score ranges, would greatly improve our chances. Can we do one before 17 Dec?
 2. **New vs restated recommendations (R2.1).** Which of the 14 recommendations were new or changed in 2023? Any local rollout (order sets, training, dates by hospital)?
 3. **Guideline interpretation column (R1.17).** The reviewer notes that several of us wrote the guideline. Rather than map rules to Hebrew passages, Table S1 gets a column saying what the guideline asks and what we chose where it leaves room (windows, frequencies, thresholds). Please check the draft in `revision/R1_17_GUIDELINE_COLUMN.md`.
-4. **ADA and Endocrine Society crosswalk (R1.12).** We need clinicians to check the 14-row mapping and the threshold differences.
+4. **ADA and Endocrine Society crosswalk (R1.12).** Draft in `revision/R1_12_INTERNATIONAL_CROSSWALK.md`. The glycemic thresholds match ADA. Please check the rows marked [verify], and tell us whether the Israeli 0.2–0.6 units/kg range refers to the basal or the total daily insulin dose.
 
 ## Data issues to explain before resubmitting
 
 - **Documented diabetes drops sharply:** from 54% of admissions before publication to 17% after, at every hospital. It changes the patient mix between the two periods. **Shahar is checking** whether diagnosis codes used after publication are missing from our code lists.
 - **Insulin types look uneven across hospitals** (one hospital shows no basal insulin, two almost no bolus). **Shahar is checking** the insulin code lists the same way before we say anything about it.
-- **Fewer admissions around publication:** monthly admissions fell from about 1,800 to about 700 to 850 between Aug 2023 and mid-2024, right around publication.
 - **Over the word limit:** the main text is over 4,000 words. Moving the submitted regression sections to the supplement would cover it.
 
 ## Files
