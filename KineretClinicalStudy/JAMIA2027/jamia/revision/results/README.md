@@ -10,7 +10,7 @@ These files contain aggregate revision results. Transcriptions preserve the prec
 | [48-hour outcomes report](revision_e1va3c4s_outcomes.txt) | `REPORT = 'outcomes'` screens from the completed run. Includes absolute risks, paired monitoring results, eligibility, balance, and continuous-score and onset sensitivities. |
 | [Earlier supporting runs](reviewer1_supporting_runs.txt) | Supplied outputs from meal and weight sensitivity, applicability, archived monitoring, and mortality reconciliation. Additional audited counts appear in [Appendix S9](../../supplementary.tex) and the [cohort flow source](../../figures/cohort-flow.tex). |
 | [MIMIC-IV portability audit](r1_12_3_mimic_iv_portability.txt) | Read-only queries of the local MIMIC-IV Mediator database, with component scoring coverage and source mapping details. |
-| [Cohort composition VM results](r1_04_cohort_composition_vm.txt) | Tables 14 and 15 from the initial composition run. Includes diagnosis records, cohort entry routes, and adherence sensitivity estimates. |
+| [Cohort composition VM results](r1_04_cohort_composition_vm.txt) | Tables 14 and 15 from the initial composition run and the whole-admission fixed-mix follow-up with recorded early HYPER. |
 
 ## Event-anchored notebook table index
 
@@ -31,8 +31,8 @@ These are the numbers printed by the notebook. Each link points to the matching 
 | 11 | Interrupted time series by recommendation, with non-guideline process controls (R1.10, R2.1) | [Refit](r1_04_event_anchored_vm_refit.txt#L415). [40 pooled fits](r1_04_event_anchored_vm_refit.txt#L419), [41 months](r1_04_event_anchored_vm_refit.txt#L463), [18 hospital-control fits](r1_04_event_anchored_vm_refit.txt#L509) |
 | 12 | Ketoacidosis definition and troponin units (R1.18) | [Refit](r1_04_event_anchored_vm_refit.txt#L531). Concepts, source overlap, event-window labs and [24 troponin site-year rows](r1_04_event_anchored_vm_refit.txt#L562) |
 | 13 | Saved reports from the combined revision run | [Saved reports](r1_04_event_anchored_vm_refit.txt#L591). [112 R1.10 ITS rows](r1_04_event_anchored_vm_refit.txt#L595), [five R1.19 summaries](r1_04_event_anchored_vm_refit.txt#L712), [56 R1.13 denominator rows](r1_04_event_anchored_vm_refit.txt#L865), [source inventory](r1_04_event_anchored_vm_refit.txt#L929), [figure reports](r1_04_event_anchored_vm_refit.txt#L966), and [corrected insulin counts](r1_04_event_anchored_vm_refit.txt#L1063). |
-| 14 | Cohort composition over time | [VM results](r1_04_cohort_composition_vm.txt). Sections A–F include three periods, 41 months, and 18 hospital-period rows. The updated cell’s recorded HYPER counts are pending. |
-| 15 | Composition-robust interrupted time series (R1.10, R2.1) | [VM results](r1_04_cohort_composition_vm.txt#L99). All 44 initial fits and 14 period-mean rows. The early-HYPER standardization and coverage diagnostics are pending. |
+| 14 | Cohort composition over time | [VM results](r1_04_cohort_composition_vm.txt). Sections A–F include three periods, 41 months, and 18 hospital-period rows. [Recorded HYPER counts](r1_04_cohort_composition_vm.txt#L170) were supplied in the follow-up. |
+| 15 | Composition-robust interrupted time series (R1.10, R2.1) | [Initial fits](r1_04_cohort_composition_vm.txt#L99), 44 fits and 14 period-mean rows. [Fixed-mix follow-up](r1_04_cohort_composition_vm.txt#L166) covers whole-admission scores before and after, September 2023 ITS, and reference-cohort coverage with and without early HYPER. |
 
 ## Retrieve additional results
 

@@ -12,11 +12,13 @@ Use this file to find the evidence behind each reviewer response. The [original 
 
 ## VM follow-up for the cohort composition checks
 
-In the [Mediator revision notebook](../../../../../Mediator/analysis/revision/Reviewer_1_Comment_04_stratified_qatp_families.ipynb), run the first code cell, `# Resolve the VM inputs before replaying scores.`, after a kernel restart. Use the path overrides from the successful run. Run the current Table 14 cell. Copy the Table 11 code cell, omit its final `section(..., table9)` line, and run the definitions. Then run Table 15. It reads existing QA scores and compares the pooled adherence trend with trends standardized to the before-period cohort mix, including early HYPER. Paste Table 14 section G and the Table 15 output.
+The author completed the whole-admission fixed-mix follow-up in the Table 15 VM kernel using the existing QA scores. The archive includes recorded HYPER counts and observed and standardized comparisons using shared strata. [Fixed-mix follow-up](results/r1_04_cohort_composition_vm.txt#L166)
 
 Table 14 sections A–F are archived from the earlier cell. The visit-master diabetes flag and Mediator diagnosis records fell at all six hospitals. Glucose-only entry rose from 9,990/21,605 (46.2%) before to 13,508/16,182 (83.5%) after. The July-to-August 2023 drop in admissions coincided with a change in the entry mix. [Table 14 VM results](results/r1_04_cohort_composition_vm.txt)
 
-The first Table 15 run estimated a September 2023 whole-admission level change of +0.84 percentage points pooled and +2.37 points after standardization by hospital, diagnosis flag and glucose entry. The three standardized score-minus-control level-change intervals included zero. The comparison shows sensitivity to cohort composition. The direct HYPER counts in Table 14G and the early-HYPER sensitivity and coverage in the updated Table 15 are pending. [Table 15 VM results](results/r1_04_cohort_composition_vm.txt#L99)
+The first Table 15 run estimated a September 2023 whole-admission level change of +0.84 percentage points pooled and +2.37 points after standardization by hospital, diagnosis flag and glucose entry. The three standardized score-minus-control level-change intervals included zero. [Initial Table 15](results/r1_04_cohort_composition_vm.txt#L99)
+
+In the fixed-mix follow-up, recorded early HYPER rose from 14,876/21,605 (68.9%) before to 14,573/16,182 (90.1%) after. Whole-admission adherence rose 2.05 percentage points as observed, 6.02 points standardized by hospital, diagnosis and glucose entry, and 6.04 points adding early HYPER. All before-period admissions were retained for these period comparisons. On monthly strata that covered 72.7% of before-period admissions, the September 2023 step was +1.84 points observed and +1.62 points standardized with early HYPER. Use the larger standardized gain to describe the before/after period comparison. The matched monthly estimates address the September step separately. [Fixed-mix follow-up](results/r1_04_cohort_composition_vm.txt#L166)
 
 ## Analyses to use
 

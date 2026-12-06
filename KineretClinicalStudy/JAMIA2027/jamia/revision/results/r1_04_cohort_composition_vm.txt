@@ -162,3 +162,29 @@ p:ROUTINE_GLUCOSE_MEASURE_ON_STEROIDS|0.580|4171|0.533|3860|0.047
 p:STOP_ANTIDIABETICS_ON_ADMISSION|0.748|200|0.602|275|0.145
 p:STOP_ANTIDIABETICS_ON_HYPOGLYCEMIA|0.888|14|0.892|14|-0.004
 p:STOP_SGLT2_ON_ADMISSION|1.000|731|1.000|692|0.000
+
+FIXED-MIX FOLLOW-UP. Before/after adherence and September 2023 ITS with early HYPER
+
+Source: Kineret VM screenshot supplied by the author after running the one-cell follow-up in the existing Table 15 kernel. This is the whole-admission score analysis. The recorded HYPER counts use event onsets from admission up to the recorded end time, with early HYPER requiring onset less than 48 hours after admission. The fixed reference mix is the before-period distribution by hospital, visit-master diabetes flag and glucose entry. The expanded mix adds recorded early HYPER. The period and monthly comparisons each retain only reference strata with a score in every time point used for that comparison and use the same weights across those time points. The observed rows on those strata isolate the effect of reweighting from the effect of restricting the cohort.
+
+Recorded HYPER by period (admissions)
+period|admissions|hyper_during_stay|hyper_first_48h
+before|21605|16034|14876
+intervening|10567|9405|9033
+after|16182|15087|14573
+
+Before/after adherence (percent and percentage-point change)
+comparison|before|after|change_pp|baseline_admissions_retained_pct
+Observed, all admissions|68.23|70.28|2.05|100.0
+Observed on strata used for Baseline mix|68.23|70.28|2.05|100.0
+Baseline mix|68.23|74.25|6.02|100.0
+Observed on strata used for Baseline mix + early HYPER|68.23|70.28|2.05|100.0
+Baseline mix + early HYPER|68.23|74.27|6.04|100.0
+
+September 2023 ITS (level changes in percentage points and slopes in percentage points per month)
+comparison|baseline_admissions_retained_pct|pre slope|level change|slope change|post slope|months pre/post|status
+Observed, all admissions|100.0|-0.03 (-0.12 to +0.07)|+0.84 (-0.02 to +1.71)|+0.10 (-0.01 to +0.20)|+0.07 (+0.02 to +0.12)|13/28|ok
+Observed on strata used for Baseline mix|74.8|-0.03 (-0.10 to +0.03)|+1.73 (+1.03 to +2.42)|+0.13 (+0.05 to +0.20)|+0.09 (+0.05 to +0.14)|13/28|ok
+Baseline mix|74.8|+0.06 (-0.02 to +0.15)|+1.55 (+0.58 to +2.53)|+0.09 (-0.02 to +0.21)|+0.15 (+0.08 to +0.22)|13/28|ok
+Observed on strata used for Baseline mix + early HYPER|72.7|-0.03 (-0.09 to +0.04)|+1.84 (+1.14 to +2.53)|+0.11 (+0.04 to +0.19)|+0.08 (+0.04 to +0.12)|13/28|ok
+Baseline mix + early HYPER|72.7|+0.05 (-0.03 to +0.13)|+1.62 (+0.68 to +2.55)|+0.10 (-0.00 to +0.21)|+0.16 (+0.09 to +0.22)|13/28|ok
