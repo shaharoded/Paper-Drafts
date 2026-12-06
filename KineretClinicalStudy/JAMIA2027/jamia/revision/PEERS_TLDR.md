@@ -15,6 +15,16 @@ The revision holds up, but the paper's claim gets smaller. We can no longer say 
 - **Mortality:** OR 0.84 among patients with early hyperglycemia, but a negative-control outcome (cardiovascular events) moves the same way, so this may be residual confounding.
 - **Around publication:** the overall score rose no more than unrelated lab tests did (potassium, hemoglobin, albumin). Only glucose monitoring rose beyond them (+6.6 points on admission).
 
+## Cohort definition and the before/after comparison (R1.4)
+
+**The mix of admissions shifted in opposite directions.** From the before to the after period, the visit-master diabetes flag fell from **53.8% to 16.5%** and the share with a Mediator diabetes diagnosis record fell from **84.2% to 51.2%**. Both measures fell at all six hospitals. Glucose-only entry rose from **46.2% to 83.5%**, and the share scored for insulin after hyperglycemia rose from **73.9% to 92.9%**. The ETL audit found no additional diabetes diagnosis codes in its screen. These figures describe the sampled admissions. [Table 14 cohort composition](results/r1_04_cohort_composition_vm.txt) · [Recommendation denominators](results/r1_04_event_anchored_vm_refit.txt#L884)
+
+**This could change how we interpret the overall adherence trend.** R1.4 points out that hyperglycemia triggers recommendations that are harder to meet. If those recommendations apply to more admissions in the after period, the overall score could understate improvement within comparable groups. If we redefine cohort eligibility or report only separate analyses, we could lose sight of how the change in who was scored affects the full-cohort findings. Admissions can meet both the diagnosis and glucose entry criteria. [Reviewer 1, comment 4](JAMIA_DECISION_LETTER.txt#L60)
+
+**The initial sensitivity shows a larger September 2023 level change.** The whole-admission estimate was **+0.84 percentage points** pooled and **+2.37 points** after standardizing to the before-period mix of hospital, diabetes flag and glucose entry. All three standardized comparisons with unrelated lab processes had confidence intervals that included zero. The results support discussing the change in cohort mix. The specific contribution of early hyperglycemia is still open. [Table 15 adherence trends](results/r1_04_cohort_composition_vm.txt#L99)
+
+**Should we keep the original cohort as the shared reference?** We can report estimates by early hyperglycemia and estimates standardized to the before-period mix alongside the pooled result. Direct counts of recorded hyperglycemia and standardization that adds early hyperglycemia are pending.
+
 ## Decisions needed from you
 
 1. **Chart validation (R1.1).** The editor named it one of the two must-fix items. Today we only say the protocol was reviewed. A small audit, even 100 to 200 admissions spread across hospitals and score ranges, would greatly improve our chances. Can we do one before 17 Dec?
@@ -24,7 +34,6 @@ The revision holds up, but the paper's claim gets smaller. We can no longer say 
 
 ## Data issues to explain before resubmitting
 
-- **Documented diabetes drops sharply:** from 54% of admissions before publication to 17% after, at every hospital. It changes the patient mix between the two periods. **Shahar is checking** whether diagnosis codes used after publication are missing from our code lists.
 - **Insulin types look uneven across hospitals** (one hospital shows no basal insulin, two almost no bolus). **Shahar is checking** the insulin code lists the same way before we say anything about it.
 - **Over the word limit:** the main text is over 4,000 words. Moving the submitted regression sections to the supplement would cover it.
 
