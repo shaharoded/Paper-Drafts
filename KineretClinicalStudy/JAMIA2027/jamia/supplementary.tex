@@ -190,7 +190,9 @@ was deliberately excluded from the endpoint.
 \paragraph{Inpatient myocardial infarction.}
 Evidence of an ischemic cardiac event---ischemic heart disease, myocardial
 infarction, coronary intervention, cardiac catheterization, or
-revascularization---together with a troponin measurement of at least 600. The
+revascularization---together with a troponin measurement of at least 600
+\rnote{R1.18}{[UNIT] (cardiac troponin T or I; values normalized to a
+common unit during preprocessing)}. The
 troponin requirement excludes coded cardiac history unaccompanied by
 biochemical evidence of acute injury.
 
@@ -206,12 +208,11 @@ states from diabetic ketoacidosis. The observation path additionally emits an
 event wherever hyperosmolality is directly coded.
 
 \paragraph{Ketoacidosis.}
-Emitted by either of two paths. The observation path emits an event wherever
-ketoacidosis is directly coded. The derived path requires the conjunction of
-a pH measurement $\leq$7.3, a bicarbonate measurement $\leq$10 mEq/L within
-24 hours of it, and intravenous insulin administration within 6 hours of
-it---that is, biochemical acidosis together with the treatment response it
-implies.
+\rnote{R1.18}{Emitted wherever ketoacidosis is directly coded, as a
+diagnosis or an observation. An earlier laboratory path (pH $\leq$7.3,
+bicarbonate $\leq$10 mEq/L and intravenous insulin) identified no
+admission that was not already coded, so it was removed; all 682 events
+are coded.}
 
 \paragraph{Infection.}
 Requires a physiological trigger, corroborating diagnostic evidence, and
@@ -682,10 +683,11 @@ populations for Figure~2 and Table~S2.}
 \label{app:mimic-portability}
 \rnote{R1.12.3}{We used an existing MIMIC-IV v3.1 extract prepared for a
 separate study.\citep{johnson2024mimiciv,johnson2023mimiciv,pollard2026physionet}
-It comprised 57,078 ICU-linked adult admissions lasting 48 hours to 14 days,
-with a coded diabetes diagnosis or at least two laboratory glucose
-measurements in the first 48 hours. The extract excluded gestational
-diabetes.}
+It was drawn from ICU-linked admissions and used the same entry criteria
+as the Kineret cohort: 57,078 adult admissions lasting 48 hours to 14 days
+with a documented diabetes diagnosis, two glucose measurements
+$\geq$180 mg/dL separated by 2 to 24 hours, or any glucose measurement
+$\geq$250 mg/dL, excluding pregnancy-related admissions.}
 
 \rnote{R1.12.3}{The mapping linked ICD-9/10 diagnoses, laboratory and chart
 item identifiers, and medication administrations to the knowledge-base
@@ -705,6 +707,211 @@ continue. Mediator can encode rules based on inpatient records alone.
 For these components, substituting inpatient criteria would change which
 admissions are scored. We retained the original definitions for this
 assessment.}
+
+\section{Revised outcome and temporal analyses}
+\label{app:revised-analyses}
+\ifdefined\JAMIAmarked\begingroup\color{red}\textbf{[R1.4--R1.11, R1.19, R2.1, R2.3]} \fi
+Estimates use entropy balancing with extended covariates unless stated
+(Methods). Exposures compare any credit with none, or full with less than
+full adherence where most admissions scored 1. Intervals are clustered by
+patient. RD, weighted risk difference per 1,000 admissions; glucometric
+differences are per 100 monitored days, or mg/dL for day-mean glucose.
+This appendix supersedes the early-hyperglycemia stratum reported as
+unavailable in Appendix~S8.
+
+\begin{center}
+\captionof{table}{Event-anchored analysis of insulin after hyperglycemia
+(33,126 admissions entered at the first hyperglycemic event).}
+\label{tab:s11-anchored}
+\small
+\begin{tabularx}{\textwidth}{Xrr}
+\toprule
+Outcome & OR (95\% CI) & Difference (95\% CI) \\
+\midrule
+Hyperglycemia & 2.044 (1.914--2.182) & RD 139.5 (127.9--151.1) \\
+Severe hyperglycemia & 1.845 (1.745--1.951) & RD 148.5 (135.4--161.7) \\
+Hypoglycemia & 1.298 (1.158--1.454) & RD 13.2 (7.3--19.2) \\
+Severe hypoglycemia & 1.321 (1.153--1.514) & RD 9.6 (4.8--14.4) \\
+Days $\geq$250 mg/dL & & 12.3 (11.3--13.4) \\
+Days $\geq$180 mg/dL & & 13.2 (12.2--14.1) \\
+Days $<$70 mg/dL & & 1.0 (0.7--1.4) \\
+Days $<$54 mg/dL & & 0.2 (0.1--0.4) \\
+Day-mean glucose & & 16.0 (14.4--17.6) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Tests per monitored day were 3.59 with credit and 3.19 without. Maximum
+SMD after weighting was $<$0.001 (IPTW 0.029); effective sample sizes were
+8,544 and 18,697. E-values for hyperglycemia and hypoglycemia were 1.72 and
+1.88. Estimates for routine basal dosing were not estimable because of
+insufficient overlap between adherence groups.
+
+\begin{center}
+\captionof{table}{Sensitivity of the event-anchored estimates for later
+hyperglycemia and hypoglycemia. CONT, OR per 0.1-point increase.}
+\label{tab:s11-sensitivity}
+\small
+\begin{tabularx}{\textwidth}{Xlrr}
+\toprule
+Exposure & Adjustment, method & Hyperglycemia & Hypoglycemia \\
+\midrule
+Insulin after hyperglycemia & core, EB & 2.571 (2.416--2.735) & 1.496 (1.345--1.664) \\
+ & extended, IPTW & 2.122 (1.989--2.264) & 1.321 (1.181--1.477) \\
+ & extended, CONT & 1.101 (1.086--1.117) & 1.034 (1.013--1.056) \\
+ & documented diabetes, EB & 1.742 (1.608--1.887) & 1.289 (1.128--1.473) \\
+Composite without routine monitoring & extended, EB & 0.739 (0.699--0.780) & 1.463 (1.311--1.633) \\
+Composite without all monitoring & core, EB & 1.486 (1.413--1.563) & 1.538 (1.385--1.708) \\
+ & extended, CONT & 1.045 (1.034--1.056) & 1.049 (1.030--1.069) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\captionof{table}{48-hour landmark stratified by early hyperglycemia:
+composite score without routine monitoring.}
+\label{tab:s11-strata}
+\small
+\begin{tabularx}{\textwidth}{Xrr}
+\toprule
+Outcome & \makecell[r]{Early hyperglycemia\\(35,057)} & \makecell[r]{No early hyperglycemia\\(7,526; core)} \\
+\midrule
+Hyperglycemia & 0.983 (0.923--1.047) & 1.869 (1.649--2.118) \\
+Severe hyperglycemia & 0.986 (0.932--1.043) & 1.523 (1.305--1.777) \\
+Hypoglycemia & 0.948 (0.843--1.066) & 2.470 (1.748--3.490) \\
+Severe hypoglycemia & 0.900 (0.780--1.039) & 2.510 (1.641--3.839) \\
+Linked mortality & 0.843 (0.764--0.931) & 1.038 (0.941--1.145)$^{*}$ \\
+Infection & 0.908 (0.699--1.180) & 1.073 (0.910--1.266)$^{*}$ \\
+Kidney complication & 0.950 (0.779--1.157) & 0.934 (0.790--1.103)$^{*}$ \\
+Cardiovascular event & 0.575 (0.336--0.987) & 1.014 (0.800--1.284)$^{*}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+$^{*}$Continuous OR per 0.1 point; extended weighting achieved no overlap in
+this stratum. Non-glycemic outcomes use the full score with
+detection-linked components removed. Median scored patterns at 48 hours
+were 4 (IQR 3--4) and 2 (2--2).
+
+\begin{center}
+\captionof{table}{Hypoglycemia-response recommendations, anchored at the
+first hypoglycemic event (2,234 admissions; full versus less than full
+adherence, 1,781 versus 453).}
+\label{tab:s11-hypo}
+\small
+\begin{tabularx}{\textwidth}{Xrr}
+\toprule
+Outcome & OR (95\% CI) & Difference (95\% CI) \\
+\midrule
+Recurrent hypoglycemia & 0.820 (0.590--1.140) & RD $-31.3$ ($-85.5$ to 22.9) \\
+Severe recurrent hypoglycemia & 0.704 (0.494--1.002) & RD $-44.3$ ($-92.9$ to 4.3) \\
+Days $<$70 mg/dL & & $-4.4$ ($-8.2$ to $-0.6$) \\
+Days $<$54 mg/dL & & $-2.6$ ($-5.1$ to $-0.1$) \\
+Hyperglycemia & 1.075 (0.777--1.486) & RD 16.6 ($-58.9$ to 92.2) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\captionof{table}{Covariate balance for the primary fit (standardized mean
+differences, largest before weighting).}
+\label{tab:s11-balance}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Covariate & Before & EB & IPTW \\
+\midrule
+Peak glucose before anchor & 0.540 & 0.000 & 0.029 \\
+Mean glucose before anchor & 0.504 & 0.000 & 0.023 \\
+Hospital Poria & 0.409 & 0.000 & 0.022 \\
+Readings $\geq$250 mg/dL & 0.353 & 0.000 & 0.008 \\
+Hospital Gmc & $-0.292$ & 0.000 & $-0.026$ \\
+Readings $\geq$180 mg/dL & $-0.272$ & 0.000 & $-0.005$ \\
+Number of glucose tests & $-0.240$ & 0.000 & $-0.003$ \\
+Home basal insulin & 0.221 & 0.000 & 0.014 \\
+Hours to anchor & $-0.194$ & 0.000 & $-0.010$ \\
+Documented diabetes & 0.187 & 0.000 & 0.001 \\
+Age & $-0.157$ & 0.000 & $-0.002$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining 16 covariates had absolute SMD below 0.16 before and below
+0.03 after weighting.
+
+\begin{center}
+\captionof{table}{Segmented regression at September 2023 (percentage points;
+slopes per month), from pooled monthly means without hospital fixed
+effects.}
+\label{tab:s11-its}
+\small
+\begin{tabularx}{\textwidth}{Xrr}
+\toprule
+Series & Level change & Slope change \\
+\midrule
+Overall score & 0.84 ($-0.02$ to 1.71) & 0.10 ($-0.01$ to 0.20) \\
+Potassium in first 24 h (control) & 2.35 (1.07 to 3.63) & 0.04 ($-0.11$ to 0.20) \\
+Hemoglobin in first 24 h (control) & 1.50 (0.31 to 2.70) & 0.04 ($-0.07$ to 0.15) \\
+Albumin in first 24 h (control) & 3.74 (1.29 to 6.18) & 0.05 ($-0.19$ to 0.29) \\
+Score minus potassium & $-1.51$ ($-2.70$ to $-0.31$) & 0.05 ($-0.09$ to 0.20) \\
+Score minus hemoglobin & $-0.66$ ($-1.69$ to 0.37) & 0.06 ($-0.06$ to 0.17) \\
+Score minus albumin & $-2.89$ ($-5.10$ to $-0.68$) & 0.04 ($-0.17$ to 0.26) \\
+Admission glucose monitoring & 6.57 (4.29 to 8.85) & 0.37 (0.20 to 0.54) \\
+Routine glucose monitoring & 5.03 (3.33 to 6.73) & 0.27 (0.18 to 0.35) \\
+Monitoring during corticosteroids & 2.11 (0.15 to 4.08) & 0.00 ($-0.21$ to 0.22) \\
+Insulin after hyperglycemia & 2.39 (1.53 to 3.24) & 0.05 ($-0.05$ to 0.14) \\
+Routine basal dosage & 4.12 (2.37 to 5.88) & $-0.03$ ($-0.25$ to 0.19) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+With hospital fixed effects (the primary specification), the pooled level change was
+$-0.31$ ($-1.50$ to 0.89) and the slope change 0.12 (0.01 to 0.22); the
+patient-clustered admission model gave $-0.32$ ($-0.88$ to 0.24) and 0.15
+(0.09 to 0.21). Hospital slope changes ranged from $-0.09$ to $+0.56$.
+With an October 2023 breakpoint the level changes were similar, and the monitoring slope changes were smaller (0.21 and 0.16 points per month, intervals including 0).
+
+\begin{center}
+\captionof{table}{Inpatient insulin exposure by hospital and period
+(admissions with an administration record).}
+\label{tab:s11-insulin}
+\small
+\begin{tabularx}{\textwidth}{Xlrrrrr}
+\toprule
+Hospital & Period & Admissions & Basal & Bolus & IV & Any \\
+\midrule
+Barzilai & before / after & 4,131 / 3,321 & 1,302 / 1,660 & 14 / 6 & 0 / 0 & 1,308 / 1,661 \\
+Bz & before / after & 2,134 / 1,732 & 802 / 900 & 299 / 298 & 3 / 7 & 899 / 993 \\
+Gmc & before / after & 4,335 / 3,322 & 0 / 0 & 424 / 437 & 306 / 373 & 684 / 743 \\
+Hy & before / after & 3,853 / 2,843 & 579 / 492 & 1,098 / 1,117 & 0 / 0 & 1,446 / 1,402 \\
+Poria & before / after & 2,054 / 1,499 & 965 / 711 & 1,273 / 969 & 0 / 0 & 1,374 / 1,082 \\
+Shamir & before / after & 5,098 / 3,465 & 1,536 / 1,807 & 0 / 0 & 0 / 0 & 1,536 / 1,807 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\begin{center}
+\captionof{table}{Cohort profile by hospital, before / after publication.}
+\label{tab:s11-profile}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{Xrrrrrr}
+\toprule
+Hospital & Admissions & Age, mean & Male, \% & LOS, median d & \makecell[r]{Documented\\diabetes, \%} & \makecell[r]{Linked\\deaths, \%} \\
+\midrule
+Barzilai & 4,131 / 3,321 & 73.5 / 74.1 & 54.4 / 54.3 & 4.8 / 4.7 & 49.4 / 21.5 & 4.2 / 7.7 \\
+Bz & 2,134 / 1,732 & 71.1 / 72.0 & 51.2 / 54.1 & 5.1 / 4.9 & 49.4 / 27.3 & 3.5 / 7.7 \\
+Gmc & 4,335 / 3,322 & 70.2 / 71.7 & 52.2 / 52.3 & 5.0 / 4.9 & 68.4 / 17.9 & 5.4 / 8.9 \\
+Hy & 3,853 / 2,843 & 70.5 / 70.6 & 52.3 / 58.5 & 4.6 / 4.3 & 43.5 / 13.8 & 5.2 / 8.3 \\
+Poria & 2,054 / 1,499 & 70.7 / 71.0 & 55.5 / 58.0 & 4.1 / 4.2 & 36.2 / 11.6 & 5.5 / 8.8 \\
+Shamir & 5,098 / 3,465 & 72.5 / 72.5 & 55.5 / 56.0 & 5.1 / 5.1 & 61.5 / 9.4 & 6.1 / 8.2 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Missing age, sex, length of stay and comorbidity score each affected fewer
+than 0.01\% of admissions. Documented diabetes fell from 53.8\% of
+admissions before publication to 16.5\% after at every hospital.
+[Author check: explain this shift, e.g., a change in the diagnosis source of
+the extract, before submission.]
+
+Across all periods, 19,822 of 48,354 admissions (41.0\%) received any
+insulin. Diabetes type and department were not available in the extract.
+\ifdefined\JAMIAmarked\endgroup\fi
 
 \clearpage
 \bibliographystyle{jamia}

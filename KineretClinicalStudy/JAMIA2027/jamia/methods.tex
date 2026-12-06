@@ -128,10 +128,11 @@ frequently-evaluated days dominate the resulting per-admission score
 (Supplementary Appendix~S1).
 
 Adherence was compared between periods by Welch's unequal-variance $t$-test,
-each admission attributed by its admission date. Confidence intervals are
-unadjusted Welch $t$-intervals, and $P$ values were adjusted across
-component-level comparisons by the Benjamini--Hochberg false discovery rate
-(FDR) procedure.\citep{benjamini1995controlling} Monthly means carry 95\% CIs
+each admission attributed by its admission date, \rnote{R1.10}{with
+patient-clustered admission-level models as the inferential comparison
+because patients could contribute admissions to both periods.} $P$ values were
+adjusted across component-level comparisons by the Benjamini--Hochberg false
+discovery rate (FDR) procedure.\citep{benjamini1995controlling} Monthly means carry 95\% CIs
 from the within-month standard error, and the temporal trend is an ordinary
 least-squares fit to those means in the descriptive plot.
 
@@ -142,7 +143,11 @@ in slope at September 2023. The pooled model includes hospital fixed
 effects, and monthly uncertainty estimates account for serial correlation.
 Sensitivity analyses use October 2023 as the first full month after
 publication and admission-level models with uncertainty clustered by
-patient.}
+patient.} \rnote{R2.1}{As concurrent controls we used care processes the
+guideline does not address, recorded in the same hospitals and months:
+potassium, hemoglobin and albumin measured within 24 hours of admission. The
+controlled series is the monthly score minus the control, and the same
+segmented model was fitted to each recommendation.}
 
 \rnine{Whole-admission mortality models used the same complete-case sample
 for the unadjusted estimates and the estimates adjusted for age, sex,
@@ -175,8 +180,7 @@ analysis; it is not required by the design, since propensity methods extend to
 continuous exposures.\citep{hirano2004propensity, fong2018covariate} We
 therefore also modeled adherence as a continuous exposure by logistic outcome
 regression with the same covariates, reporting the OR per 0.1-point increase
-and standardized risks at the 25th and 75th score percentiles, and a
-piecewise-linear dose--response curve with knots at the score quartiles.}
+and standardized risks at the 25th and 75th score percentiles.}
 Propensity scores \citep{rosenbaum1983central} were estimated by bias-reduced logistic
 regression, converted to stabilized weights and trimmed at the 1st and 99th
 percentiles. Balance was assessed by the maximum post-weighting standardized
@@ -186,20 +190,32 @@ reported as non-estimable. Confidence intervals are unadjusted throughout, so an
 interval excluding the null may accompany a nonsignificant adjusted $P$ value.
 Analyses used Python 3.13 (Supplementary Appendix~S1).
 
-\rfour{The revised outcome analyses used 48 hours as the primary landmark
-and 24 and 72 hours as sensitivities. Eligibility required continued
-observation and a diabetes diagnosis or qualifying glucose measurements
-recorded by the landmark. Adherence used only opportunities completed by
-that time. Glycemic models required a later glucose measurement and counted
-recorded events after the landmark. Other inpatient models used first
-recorded onsets after the landmark. Mortality used linked death dates and
-was also assessed with one admission per death.}
+\rnote{R1.4}{The revised outcome analyses used two designs. In the
+landmark design, adherence was fixed at hour 48 from opportunities completed
+by then, and results were stratified by recorded hyperglycemia before the
+landmark. Because the insulin recommendations apply whenever hyperglycemia
+occurs, the primary analysis for them was event-anchored: each admission
+entered at its first hyperglycemic event up to day 12, adherence was scored
+through 48 hours after that event, and outcomes were counted from the end of
+that window to day 14 or discharge. Hypoglycemia-response recommendations
+were anchored in the same way at the first hypoglycemic event. Eligibility
+used only diagnoses and glucose values recorded before the cutoff. Besides
+recorded events, glycemic outcomes included glucometrics per monitored
+day: days with glucose $\geq$180 and $\geq$250 mg/dL, days with glucose
+$<$70 and $<$54 mg/dL, and day-mean glucose. Glucose-monitoring components
+were removed from exposures used for glycemic, hyperosmolality and
+ketoacidosis outcomes.}
 
-\rfour{Pooled propensity models included age, sex, hospital, comorbidity
-score, and a recorded hyperglycemia event before the landmark. The
-24-hour models omitted the comorbidity summary because the input could
-include information through hour 48. We also fit models within each early
-hyperglycemia stratum using the pooled adherence threshold. Glycemic models
-excluded routine glucose monitoring from the score, with a sensitivity
-excluding all glucose-monitoring components. Revised confidence intervals
-accounted for repeated admissions within patients (Appendix~S8).}
+\rnote{R1.5}{All covariates were measured before the cutoff. The core set
+comprised age, sex, hospital, admission year and comorbidity score. The
+extended set, used for primary estimates, added mean and peak glucose,
+number of glucose tests, readings $\geq$180 and $\geq$250 mg/dL, any
+hypoglycemia, hours from admission to the anchor, documented diabetes, home
+basal insulin, home antidiabetic and SGLT2-group drugs, corticosteroids,
+serum creatinine, and inpatient and emergency visits in the previous six
+months. Entropy balancing on means and squares was the primary weighting
+method and logistic IPTW a sensitivity analysis. Exposures compared any
+credit with none, or full with less than full adherence when most admissions
+scored 1. We report weighted risks per 1,000, E-values,\citep{vanderweele2017evalue}
+and infection, kidney and cardiovascular complications as negative-control
+outcomes. Confidence intervals were clustered by patient (Appendix~S11).}

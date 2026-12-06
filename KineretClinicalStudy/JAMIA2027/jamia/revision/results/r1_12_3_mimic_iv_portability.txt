@@ -54,8 +54,8 @@ medication name, route and administration mapping from eMAR/pharmacy and ICU inp
 classification of oral intake records by time of day.
 For glucose, the current ETL lists four laboratory and four bedside-chart item identifiers.
 For creatinine, it lists three laboratory item identifiers.
-The processed cohort uses a diabetes billing code or two laboratory glucose measurements in the first 48 h.
-It also requires an ICU-linked adult admission of 48 h to 14 d and excludes gestational diabetes.
+Correction (author, 2026-12-06): the MIMIC-IV cohort uses the same entry criteria as Kineret: documented diabetes,
+two glucose >=180 mg/dL 2-24 h apart, or any glucose >=250 mg/dL; ICU-linked adult admissions of 48 h to 14 d; pregnancy-related admissions excluded.
 The ETL used only the MIMIC-IV hospital and ICU modules. MIMIC-IV-ED supplies the separate ED medrecon table.
 Documentation: https://physionet.org/content/mimiciv/3.1/#data-description
 Medication reconciliation: https://physionet.org/content/mimic-iv-ed/2.2/#medrecon

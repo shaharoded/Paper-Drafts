@@ -36,11 +36,14 @@ Recurrent hyperglycemia & 74.7\% \\
 Extreme glucose ($\geq$250 mg/dL) & 60.2\% \\
 Hyperglycemia among admissions with diabetes & 50.3\% \\
 Diabetes diagnosis among admissions with hyperglycemia & 21.5\% \\
+\rnote{R1.19}{Any inpatient insulin administered} & \rnote{R1.19}{19,822 (41.0\%)} \\
 \midrule
 \rtemporal{Prepublication cohort} &
 \makecell[r]{21,605 admissions\\17,002 patients} \\
 \rtemporal{Later comparison cohort} &
 \makecell[r]{16,182 admissions\\11,201 patients} \\
+\rnote{R1.19}{Patients in both periods; intervening months only} &
+\rnote{R1.19}{1,672; 3,046} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -80,45 +83,46 @@ recommendation over the whole study period and in the two
 adherence). $\Delta$ is the absolute difference in mean adherence between the
 later and prepublication periods, with unadjusted 95\% CIs; $P$ values were
 adjusted across component-level comparisons using the Benjamini--Hochberg
-false discovery rate procedure.}
+false discovery rate procedure. \rnote{R1.13}{$n$ is the number of
+admissions in which the recommendation applied and was scored.}}
 \label{tab:adherence}
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{
 >{\raggedright\arraybackslash}X
-rrrrlr
+rrrrrlr
 }
 \toprule
-Recommendation & Mean & Median & Before & After & $\Delta$ (95\% CI) & $P$ \\
+Recommendation & \rnote{R1.13}{$n$} & Mean & Median & Before & After & $\Delta$ (95\% CI) & $P$ \\
 \midrule
 Admission glucose monitoring
-  & 0.85 & 1.00 & 0.78 & 0.93 & $+$0.15 (0.145 to 0.154) & $<.001$ \\
+  & 48,354 & 0.85 & 1.00 & 0.78 & 0.93 & $+$0.15 (0.145 to 0.154) & $<.001$ \\
 Routine glucose monitoring
-  & 0.88 & 0.98 & 0.83 & 0.94 & $+$0.11 (0.105 to 0.113) & $<.001$ \\
+  & 48,354 & 0.88 & 0.98 & 0.83 & 0.94 & $+$0.11 (0.105 to 0.113) & $<.001$ \\
 Glucose monitoring during corticosteroid therapy
-  & 0.54 & 0.50 & 0.51 & 0.58 & $+$0.07 (0.062 to 0.087) & $<.001$ \\
+  & 11,989 & 0.54 & 0.50 & 0.51 & 0.58 & $+$0.07 (0.062 to 0.087) & $<.001$ \\
 BMI measurement on admission
-  & 0.87 & 1.00 & 0.86 & 0.89 & $+$0.03 (0.015 to 0.029) & $<.001$ \\
+  & 48,354 & 0.87 & 1.00 & 0.86 & 0.89 & $+$0.03 (0.015 to 0.029) & $<.001$ \\
 Creatinine measurement on admission
-  & 0.98 & 1.00 & 0.98 & 0.99 & $+$0.01 (0.008 to 0.014) & $<.001$ \\
+  & 48,354 & 0.98 & 1.00 & 0.98 & 0.99 & $+$0.01 (0.008 to 0.014) & $<.001$ \\
 Antidiabetic discontinuation on admission
-  & 0.66 & 0.86 & 0.62 & 0.75 & $+$0.13 (0.075 to 0.192) & $<.001$ \\
+  & 714 & 0.66 & 0.86 & 0.62 & 0.75 & $+$0.13 (0.075 to 0.192) & $<.001$ \\
 \rthree{Withholding selected home drugs throughout stay}
-  & 1.00 & 1.00 & 1.00 & 1.00 & 0.00 (--) & -- \\
+  & 2,265 & 1.00 & 1.00 & 1.00 & 1.00 & 0.00 (--) & -- \\
 Basal insulin continuation on admission
-  & 0.66 & 1.00 & 0.63 & 0.67 & $+$0.04 (0.002 to 0.089) & .054 \\
+  & 2,283 & 0.66 & 1.00 & 0.63 & 0.67 & $+$0.04 (0.002 to 0.089) & .054 \\
 Insulin administration after hyperglycemia
-  & 0.15 & 0.00 & 0.14 & 0.15 & $+$0.01 (0.009 to 0.020) & $<.001$ \\
+  & 40,357 & 0.15 & 0.00 & 0.14 & 0.15 & $+$0.01 (0.009 to 0.020) & $<.001$ \\
 Antidiabetic discontinuation after hypoglycemia
-  & 0.89 & 1.00 & 0.91 & 0.89 & $-$0.02 ($-$0.197 to 0.158) & .818 \\
+  & 44 & 0.89 & 1.00 & 0.91 & 0.89 & $-$0.02 ($-$0.197 to 0.158) & .818 \\
 Basal dose reduction after hypoglycemia
-  & 0.87 & 1.00 & 0.87 & 0.88 & $+$0.01 ($-$0.015 to 0.034) & .497 \\
+  & 3,401 & 0.87 & 1.00 & 0.87 & 0.88 & $+$0.01 ($-$0.015 to 0.034) & .497 \\
 Bolus dose reduction after hypoglycemia
-  & 0.28 & 0.00 & 0.33 & 0.26 & $-$0.07 ($-$0.158 to 0.029) & .210 \\
+  & 418 & 0.28 & 0.00 & 0.33 & 0.26 & $-$0.07 ($-$0.158 to 0.029) & .210 \\
 Routine basal dosage (frequency)
-  & 0.23 & 0.00 & 0.21 & 0.24 & $+$0.03 (0.027 to 0.043) & $<.001$ \\
+  & 40,318 & 0.23 & 0.00 & 0.21 & 0.24 & $+$0.03 (0.027 to 0.043) & $<.001$ \\
 Routine basal dosage (dose)
-  & 0.21 & 0.00 & 0.19 & 0.22 & $+$0.03 (0.021 to 0.036) & $<.001$ \\
+  & 40,318 & 0.21 & 0.00 & 0.19 & 0.22 & $+$0.03 (0.021 to 0.036) & $<.001$ \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -139,9 +143,15 @@ increase conceals substantial inter-hospital heterogeneity.
 
 \rtemporal{The pooled segmented analysis estimated an immediate change of
 $-0.31$ percentage points at formal publication in September 2023
-(95\% CI $-1.50$ to 0.89). Hospital estimates ranged from $-2.94$ to
-$+1.20$ percentage points. Barzilai Medical Center had the largest
-estimated increase ($+1.20$, 95\% CI 0.55 to 1.85).}
+(95\% CI $-1.50$ to 0.89) and a slope change of $+0.12$ points per month
+(0.01 to 0.22). Hospital level changes ranged from $-2.94$ to $+1.20$
+percentage points.} \rnote{R2.1}{The three control processes rose at
+publication by 1.50 to 3.74 points, more than the overall score did, and
+the controlled series showed no guideline-specific change ($-2.89$ to
+$-0.66$ points). Glucose monitoring was the exception: on admission it
+rose by 6.57 points (4.29 to 8.85) with a slope change of $+0.37$ points per
+month (0.20 to 0.54), whereas the controls showed no slope change
+(Supplementary Appendix~S11).}
 
 \subsection{Adherence and clinical outcomes}
 
@@ -152,7 +162,11 @@ With one admission per linked death, the corresponding ORs were 0.824
 (0.804--0.844) and 0.821 (0.800--0.844).} Adherence to the insulin-management
 recommendations showed negligible correlation with subsequent hypoglycemic
 burden, for both hypoglycemia ($r=0.052$) and severe hypoglycemia ($r=0.056$;
-$n=40{,}719$).
+$n=40{,}719$). \rnote{R1.11}{The correlation measures linear association
+with the number of event days. With an event rate near 5\%, it is compatible
+with a clear difference in the probability of any event between weighted
+adherence groups (OR 1.609, 1.451--1.785, in the aligned 48-hour sample of
+34,365 admissions).}
 
 \subsection{Outcome-associated recommendations}
 
@@ -170,23 +184,46 @@ basal-dose components appeared in fewer, more outcome-specific models.
 Direction was not uniform---the same component could carry opposite signs for
 different endpoints.
 
-\subsection{Association with outcomes after accounting for early hyperglycemia}
+\subsection{Association with outcomes}
 
-\rfour{At the 48-hour landmark, 47,357 admissions met the entry criteria.
-Each pooled glycemic model included 42,583 admissions with later glucose
-testing, a defined score, and complete covariates. Above-median adherence
-was associated with higher odds of recorded hyperglycemia (OR 1.239,
-95\% CI 1.177--1.304), severe hyperglycemia (1.227, 1.169--1.287),
-hypoglycemia (1.705, 1.533--1.896), and severe hypoglycemia (1.663,
-1.463--1.890). The pooled glycemic models had a maximum post-weighting SMD
-of 0.083. The shared propensity fit for these outcomes in the early
-hyperglycemia stratum at 48 hours did not converge.}
+\rnote{R1.4}{At the 48-hour landmark, admissions with early hyperglycemia
+had a median of four scored patterns (IQR 3--4) and those without had two
+(2--2); insulin after hyperglycemia was scored in 97.9\% and 0\%,
+respectively. Among 35,057 admissions with early hyperglycemia, the
+composite score excluding routine monitoring was not associated with later
+hyperglycemia (OR 0.983, 95\% CI 0.923--1.047) or hypoglycemia (0.948,
+0.843--1.066). Among 7,526 admissions without it, higher scores went with
+more glucose testing (2.98 versus 2.04 tests per monitored day), and the
+basic-adjusted OR for hyperglycemia was 1.869 (1.649--2.118).}
 
-\rnine{The pooled 48-hour OR for linked mortality was 0.996 (95\% CI
-0.918--1.081), and the OR assigning each death to one admission was 0.977
-(0.899--1.063). Both 24-hour intervals included 1. Both 72-hour estimates
-were below 1 in the smaller population still observed at that landmark
-(Appendix~S8).}
+\rnote{R1.4}{In the primary event-anchored analysis of 33,126 admissions
+entered at their first hyperglycemic event, any credit for insulin after
+hyperglycemia was associated with more subsequent hyperglycemia (OR 2.044,
+1.914--2.182; 796.6 versus 657.1 per 1,000), hypoglycemia (1.298,
+1.158--1.454), and a day-mean glucose 16.0 mg/dL higher (14.4--17.6), with
+all pre-event covariates balanced (maximum SMD $<$0.001; E-value 1.72).
+Admissions with credit were tested more often (3.59 versus 3.19 tests per
+monitored day). The direction held with core covariates, IPTW, continuous
+adherence (OR 1.101 per 0.1 point, 1.086--1.117), and in documented diabetes
+(1.742, 1.608--1.887). The composite excluding routine monitoring was
+associated with less subsequent hyperglycemia (0.739, 0.699--0.780), but
+removing all monitoring components reversed this (1.486, 1.413--1.563).}
+
+\rnote{R1.4}{Among 2,234 admissions anchored at the first hypoglycemic
+event, full adherence to the hypoglycemia-response recommendations was
+associated with 4.4 fewer subsequent days below 70 mg/dL per 100 monitored
+days (0.6--8.2) and 2.6 fewer below 54 mg/dL (0.1--5.1). The ORs for any
+recurrent and severe recurrent hypoglycemia were 0.820 (0.590--1.140) and
+0.704 (0.494--1.002).}
+
+\rnote{R1.5}{Among admissions with early hyperglycemia, the composite score
+was associated with lower linked mortality (OR 0.843, 0.764--0.931;
+E-value 1.62). It was not associated with the negative-control outcomes
+infection (0.908, 0.699--1.180) and kidney complication (0.950,
+0.779--1.157), but was associated with fewer cardiovascular events (0.575,
+0.336--0.987). With core covariates the pooled mortality OR was 0.996
+(0.918--1.081). Most other recommendations lacked overlap between adherence
+groups or had too few events to estimate (Supplementary Appendix~S11).}
 
 \subsection{Submitted propensity-weighted comparisons}
 

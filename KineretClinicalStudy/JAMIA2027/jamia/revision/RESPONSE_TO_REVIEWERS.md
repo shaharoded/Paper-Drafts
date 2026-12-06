@@ -1,6 +1,6 @@
 # Response to the editor and reviewers
 
-> Working draft, November 24, 2026. Bracketed fields are prompts for verified results and final page/line references. The section and table names below are intended destinations. Adapt the format to the supervisor’s example when available and remove this note before submission.
+> Working draft, December 6, 2026. Bracketed fields are prompts for verified results and final page/line references. The section and table names below are intended destinations. Adapt the format to the supervisor’s example when available and remove this note before submission.
 
 **Manuscript ID** amiajnl-2026-021137
 
@@ -10,22 +10,15 @@ Dear Dr. Bakken, Associate Editor, and Reviewers,
 
 Thank you for reviewing our manuscript. Your comments identified two questions central to its interpretation. How closely do the automated scores agree with the care documented in source charts? And how much can the temporal comparison tell us about changes around guideline publication?
 
-[Summarize the completed validation and temporal analyses in two sentences, including the principal result and its implication. Add one sentence on any correction that materially changed the outcome estimates.]
+The revision changes the paper's outcome findings. Reviewer 1's reading of the submitted hyperglycemia OR was correct: it reflected which recommendations each admission was scored on. Stratified by early hyperglycemia, the composite score showed no association with later hyperglycemia, and an event-anchored analysis showed that reactive insulin associations follow the indication for treatment. Adherence to the hypoglycemia-response recommendations was associated with fewer subsequent days below 70 and 54 mg/dL. For the temporal comparison, a controlled interrupted time series showed that the overall score did not change at publication more than unrelated laboratory processes did, while glucose monitoring rose beyond them. We revised the abstract, results, discussion and conclusion accordingly.
 
 ## Associate Editor
 
 ### Editorial priorities — Validation and the pre–post comparator
 
-**Response (draft)** For the temporal comparison, we use the prepublication
-trends of the same hospitals as the historical reference. Several recommended
-practices were already recorded before the guideline was formalized in
-September 2023. We revised the objective to describe changes around
-publication and use segmented regression to estimate departures from the
-earlier trend. See Answers 1.10 and 2.1.
+**Response** For the temporal comparison we added two concurrent references: each hospital's own prepublication trend, and a controlled interrupted time series against care processes the guideline does not address (potassium, hemoglobin and albumin measured in the first 24 hours), recorded in the same hospitals and EHR. The overall score did not change at publication beyond these controls, while the glucose-monitoring recommendations rose in level and slope beyond them. We revised the objective to describe changes around publication rather than effects of publication. See Answers 1.10 and 2.1. Validation is addressed in Answer 1.1.
 
-The pooled estimate for the immediate change at publication was −0.31 percentage points (95% CI −1.50 to 0.89). [Add the chart validation update and slope estimates.]
-
-**Location in the revision** Abstract, Methods, and Discussion [final page, lines, and table/figure identifiers].
+**Location in the revision** Abstract, Methods (“Temporal analysis”), Results, Figure 1, Discussion, and Supplementary Appendix S11 [final page and line references].
 
 ## Reviewer 1
 
@@ -59,41 +52,47 @@ Insulin data are administration records, not orders. Inpatient drug records in K
 
 ### R1.4 — Applicability, early glycemia, and missing features
 
-**Answer 1.4 (draft)** All admissions met the study criteria through documented diabetes or qualifying hyperglycemia. Every admission with an evaluable score could attain 1. However, the clinical situations observed during an admission determine which recommendations contribute to its average. To examine this concern we distinguish the number and identity of scored recommendations from adherence to each recommendation among admissions in which it was scored.
+**Answer 1.4** Thank you. The revised analyses confirm this reading.
 
-Among 48,352 admissions still hospitalized after 48 hours, 39,666 had early qualifying hyperglycemia, 8,606 had measured glucose without qualifying hyperglycemia, and 80 had no valid early measurement. The first two groups had medians of six and four scored patterns over the stay (IQRs 6 to 7 and 4 to 5), and mean adherence of 0.674 and 0.770. Insulin after hyperglycemia contributed to 38,537/39,666 versus 1,802/8,606 scores. Substituting pooled pattern means while retaining each admission's pattern mix gave group means of 0.664 and 0.839. Appendix S8 also reports opportunities closed by hour 48.
+(1) Patterns per admission. At the 48-hour landmark, admissions with early hyperglycemia had a median of four scored patterns (IQR 3–4), and admissions without it had two (2–2). Over the whole stay the medians were six and four. Insulin after hyperglycemia was scored by hour 48 in 97.9% of the first group and in none of the second. Appendix S8 reports the share scored and the mean for every pattern in each group.
 
-In the submitted Firth pipeline, QA aspects with more than 95% missing values were excluded. Retained aspects were median-imputed, and missingness indicators were generated for model fitting. An indicator could therefore capture the absence of a scored opportunity.
+(2–3) Adjustment and stratification. All revised models adjust for early glycemic status (mean and peak glucose, number of tests, number of readings of at least 180 and 250 mg/dL, and any hypoglycemia before the cutoff), together with the covariates in Answer 1.5. Among 35,057 admissions with early hyperglycemia, the composite score excluding routine monitoring was not associated with later hyperglycemia (OR 0.983, 95% CI 0.923–1.047), severe hyperglycemia (0.986, 0.932–1.043), hypoglycemia (0.948, 0.843–1.066) or severe hypoglycemia (0.900, 0.780–1.039). Among 7,526 admissions without early hyperglycemia, the scored patterns were mostly glucose monitoring, and higher scores went with more testing (2.98 versus 2.04 tests per monitored day). There the OR was 1.869 (1.649–2.118) with basic adjustment, and no weighting with extended adjustment achieved overlap. The submitted OR of 0.175 therefore reflected the pattern mix, as the reviewer suggested.
 
-We added a primary fixed 48-hour analysis, supported by 24- and 72-hour analyses, in which scores came from opportunities completed by the landmark. We included recorded early hyperglycemia in the pooled propensity model and estimated associations by early hyperglycemia stratum using the same pooled score threshold. The primary pooled OR was 1.239 (95% CI 1.177–1.304) for later recorded hyperglycemia and 1.227 (1.169–1.287) for severe hyperglycemia. The maximum post-weighting standardized mean difference was 0.083 for the four pooled glycemic models. The shared propensity model used for those four outcomes in the early hyperglycemia stratum did not converge at 48 hours. Appendix S8 reports this limitation and gives the estimates at all three landmarks.
+Because the insulin recommendations apply whenever hyperglycemia occurs, not only early, we added an event-anchored analysis as the primary analysis for them. Each admission enters at its first hyperglycemic event up to day 12. Adherence is scored through 48 hours after that event, covariates come from before it, and outcomes are counted from the end of that window to day 14 or discharge. We added glucometrics per monitored day (days at or above 180 and 250 mg/dL, days below 70 and 54 mg/dL, and day-mean glucose), which do not depend on length of stay. Among 33,126 admissions, any credit for insulin after hyperglycemia was associated with more subsequent hyperglycemia (OR 2.044, 1.914–2.182; 139.5 more per 1,000), hypoglycemia (1.298, 1.158–1.454) and a day-mean glucose 16.0 mg/dL higher (14.4–17.6), with all pre-event covariates balanced (maximum SMD below 0.001). Correction insulin is given when hyperglycemia persists, and persistent hyperglycemia predicts later hyperglycemia, so we interpret these estimates as confounding by indication within the exposure window. Admissions with credit were also tested more often (3.59 versus 3.19 tests per monitored day). The composite without routine monitoring had the opposite association with hyperglycemia (OR 0.739, 0.699–0.780; day-mean glucose 10.5 mg/dL lower). This reversed when admission and steroid glucose monitoring were also removed (1.486, 1.413–1.563). The direction of a composite therefore depends on which recommendations it contains, which is why the revision reports each recommendation separately.
 
-The primary mortality OR was 0.996 (95% CI 0.918–1.081) using linked death dates and 0.977 (0.899–1.063) with one admission per linked death. We revised the abstract, discussion, and conclusion to reflect the higher odds of recorded glycemic events and the near-null 48-hour mortality association. We now state that the effect of implementation on clinical outcomes remains uncertain.
+For the hypoglycemia-response recommendations, anchored at the first hypoglycemic event (2,234 admissions), full adherence was associated with fewer subsequent days below 70 mg/dL (4.4 fewer per 100 monitored days, 0.6–8.2) and below 54 mg/dL (2.6 fewer, 0.1–5.1). The ORs for any recurrent event were 0.820 (0.590–1.140) and, for severe events, 0.704 (0.494–1.002).
 
-**Location in the revision** Statistical analysis, Results (“Association with outcomes after accounting for early hyperglycemia”), Discussion, Conclusion, and Appendix S8. [Add final page and line references.]
+(4) Patterns that do not apply. In the submitted Firth models, aspects missing in more than 95% of admissions were dropped. The remaining aspects were median-imputed with missingness indicators, so an indicator could mark only that a recommendation never applied. This explains the “_missing” features in Figure 3. The revised analyses do not impute: each recommendation is analyzed only in admissions where it applied.
+
+We removed the claim that higher adherence was associated with less hyperglycemia from the Abstract, Results, Discussion and Conclusion.
+
+**Location in the revision** Statistical analysis, Results (“Association with outcomes”), Discussion, Conclusion, and Supplementary Appendices S8 and S11 [final page and line references].
 
 ### R1.5 — Propensity covariates, balance, and residual severity differences
 
-**Response (draft)** The primary pooled propensity models included age, sex, hospital, comorbidity score, and a recorded hyperglycemia event before the landmark. The 24-hour models exclude the comorbidity summary because it may contain information through hour 48. Maximum post-weighting standardized mean differences at 48 hours were 0.083 in each pooled glycemic model and 0.073 for linked mortality. [Add the detailed balance, overlap, and early severity sensitivity results from the aggregate tables.]
+**Response** The covariates are now listed in Methods. The core set comprised age, sex, hospital, admission year and the comorbidity score. The extended set, used for all primary estimates, added early glycemic status (mean and peak glucose, number of tests, readings of at least 180 and 250 mg/dL, any hypoglycemia), hours from admission to the anchor event, documented diabetes, documented home basal insulin, home antidiabetic and SGLT2-group drugs, steroids, serum creatinine with a missingness indicator, and inpatient and emergency visits in the previous six months. All were measured before the anchor. We used entropy balancing on means and squares as the primary weighting method and logistic IPTW as a sensitivity analysis. In the primary fit, the largest standardized difference before weighting was 0.540 (peak glucose). After entropy balancing all differences were below 0.001, and after IPTW the largest was 0.029. Effective sample sizes were 8,544 (high adherence) and 18,697 (low). Supplementary Appendix S11 gives the balance table.
 
-**Location in the revision** Statistical analysis, balance table, and Discussion [final page, lines, and table/figure identifiers].
+Illness severity at presentation is only partly captured. Vital signs, acuity scores and goals of care were not available. We report E-values for every estimate; for insulin after hyperglycemia and later hyperglycemia it was 1.72 (1.67 for the confidence limit). As negative-control outcomes we used infection, kidney and cardiovascular complications, which the glycemic recommendations should not affect within the follow-up window. Among admissions with early hyperglycemia, the composite score was not associated with infection (OR 0.908, 0.699–1.180) or kidney complication (0.950, 0.779–1.157). The cardiovascular estimate was 0.575 (0.336–0.987), based on 1.7 versus 2.9 events per 1,000, which indicates residual confounding of the size that could also affect the mortality estimate. We state this in the Discussion.
+
+**Location in the revision** Methods (“Statistical analysis”), Supplementary Appendix S11 (balance table), and Discussion (“Limitations”) [final page and line references].
 
 ### R1.6 — Monitoring in glycemic outcome models
 
-**Response (draft)** In the primary 48-hour analysis, removing all glucose-monitoring components left 34,530 scored admissions, compared with 42,583 in the model excluding routine glucose monitoring only. The association with each of the four recorded glycemic outcomes was positive under both score definitions. Appendix S8 gives the estimates and intervals. [Add the paired comparison on admissions with both scores available.]
+**Response** We reran the models with monitoring removed. Glucose-monitoring components are now removed from every exposure used for glycemic, hyperosmolality and ketoacidosis outcomes. The primary insulin exposures contain no monitoring component. For the composite, removal changed the result. In the event-anchored cohort, the composite without routine monitoring was associated with less subsequent hyperglycemia (OR 0.739, 0.699–0.780), and removing all monitoring reversed this (1.486, 1.413–1.563, core covariates; no extended weighting achieved overlap). The paired 48-hour analysis on the same 34,530 admissions showed the same reversal (0.752 and 2.337). Composite associations with glycemic outcomes therefore depend on the monitoring components. We no longer interpret them as evidence about care and instead report the recommendation-level estimates.
 
-**Location in the revision** Methods, Table 3, and sensitivity analyses [final page, lines, and table/figure identifiers].
+**Location in the revision** Methods (“Statistical analysis”), Results, and Supplementary Appendix S11 [final page and line references].
 
 ### R1.7 — Continuous exposure and dose–response
 
-**Response** We agree, and we have removed the statement. Propensity methods extend to continuous exposures (Hirano and Imbens 2004; Fong, Hazlett and Imai 2018). We retain the median split only for comparison with the submitted analysis. We added a continuous analysis: logistic outcome regression with the same covariates, reporting the OR per 0.1-point increase in adherence, standardized risks at the 25th and 75th score percentiles, and a piecewise-linear dose–response curve with knots at the score quartiles. [Add the continuous estimates after the R1.4 stratified rerun.]
+**Response** We agree, and we have removed the statement. Propensity methods extend to continuous exposures (Hirano and Imbens 2004; Fong, Hazlett and Imai 2018). We retain the binary contrast only for comparison with the submitted analysis. We added a continuous analysis: logistic outcome regression on the same covariates, reported as the OR per 0.1-point increase in adherence. In the event-anchored cohort, the OR for later hyperglycemia per 0.1 point of insulin-after-hyperglycemia adherence was 1.101 (1.086–1.117), and for hypoglycemia 1.034 (1.013–1.056). The direction matched the binary contrasts. In the 48-hour analysis, the composite's standardized risk of hyperglycemia was 607 per 1,000 at the 25th score percentile and 647 at the 75th.
 
-**Location in the revision** Statistical analysis and outcome results [final page, lines, and table/figure identifiers].
+**Location in the revision** Methods (“Statistical analysis”), Results, and Supplementary Appendix S11 [final page and line references].
 
 ### R1.8 — Eligibility based on post-cutoff information
 
-**Response (draft)** We re-established eligibility using diabetes diagnoses or qualifying glucose measurements recorded by the landmark. The numbers eligible were 44,141 at 24 hours, 47,357 at 48 hours, and 38,913 at 72 hours. [Add documented-diabetes subgroup estimates and the breakdown by entry route.]
+**Response** Eligibility now uses only diagnoses and glucose values recorded before the cutoff (the landmark, or the anchor event in the event-anchored analysis). At 48 hours, 33,251 admissions qualified by documented diabetes and 14,106 by glucose alone; 995 met the original criteria only after the landmark and were excluded. In the diagnosed-diabetes subgroup the event-anchored estimates kept the same direction: OR 1.742 (1.608–1.887) for later hyperglycemia and 1.289 (1.128–1.473) for hypoglycemia with insulin after hyperglycemia.
 
-**Location in the revision** Cohort methods, flow diagram, and subgroup results [final page, lines, and table/figure identifiers].
+**Location in the revision** Methods (“Cohort definition”), Supplementary Figure S1, and Supplementary Appendix S11 [final page and line references].
 
 ### R1.9 — Mortality counts, repeat attribution, and cohort flow
 
@@ -112,34 +111,25 @@ We refit mortality using the linked death timestamp and estimated the one-admiss
 
 ### R1.10 — Pre-existing trend, hospital heterogeneity, and repeat admissions
 
-**Answer 1.10 (draft)** We included the monthly series from August 2022
-through December 2025, including the months between the original two
-comparison periods. We modeled changes in level and slope at formal
-publication in September 2023, using the earlier trend as the reference.
-We fit pooled and hospital-specific models with uncertainty estimates
-accounting for monthly serial correlation. We also used October 2023 as the
-first full postpublication month and assessed sensitivity to repeat
-admissions in admission-level models clustered by patient.
+**Answer 1.10** We included the full monthly series from August 2022 through December 2025, including the months between the original comparison periods. Segmented regression estimated changes in level and slope at publication in September 2023, with Newey–West standard errors for serial correlation; October 2023, the first full month after publication, was a sensitivity breakpoint. Patient-clustered admission-level models replaced the Welch tests.
 
-The pooled immediate level change at September 2023 was −0.31 percentage
-points (95% CI −1.50 to 0.89). Hospital-specific point estimates ranged
-from −2.94 to +1.20 percentage points. Barzilai Medical Center had the
-largest estimated increase (+1.20, 95% CI 0.55 to 1.85). [Add the full
-hospital-level estimates, prepublication trends, slope changes, and sensitivity results.]
+The pooled level change was −0.31 percentage points (95% CI −1.50 to 0.89) and the slope change +0.12 points per month (0.01 to 0.22). The admission-level model clustered by patient gave −0.32 (−0.88 to 0.24) and +0.15 (0.09 to 0.21). Hospital level changes ranged from −2.94 (Poria, −8.13 to 2.25) to +1.20 (Barzilai, 0.55 to 1.85). Slope changes ranged from −0.09 to +0.56 points per month, and only Gmc's was clearly positive (+0.56, 0.33 to 0.79). Supplementary Appendix S11 gives the segmented estimates, and the controlled comparison is in Answer 2.1.
 
-**Location in the revision** Temporal analysis methods, Figure 1, and hospital-level results [final page, lines, and table/figure identifiers].
+**Location in the revision** Methods (“Temporal analysis”), Results, Figure 1, and Supplementary Appendix S11 [final page and line references].
 
 ### R1.11 — Absolute risks and hypoglycemia results
 
-**Response** [Give absolute risks and differences per 1,000 with intervals. Explain the differing exposures, windows, and outcomes behind the correlation and ORs and report aligned estimates.]
+**Response** We removed the comparison of log-odds ratios across outcomes and now report weighted absolute risks and differences per 1,000 admissions, with confidence intervals, for every estimate (Supplementary Appendix S11). For example, in the primary event-anchored analysis, hyperglycemia occurred in 796.6 versus 657.1 per 1,000 with and without credit for insulin after hyperglycemia, and hypoglycemia in 60.6 versus 47.3.
 
-**Location in the revision** Results, Tables 3–4, and Discussion [final page, lines, and table/figure identifiers].
+The hypoglycemia findings measure different things. The correlation in the submitted text was between the continuous score and the number of hypoglycemic event days, about 0.05 in the aligned 48-hour sample of 34,365 admissions. The ORs compare any recorded event between weighted high and low adherence groups (1.609, 1.451–1.785). With an event rate near 5%, a weak linear correlation is compatible with a clear difference in the probability of any event. We now report both in the same sample and explain the difference in Results.
+
+**Location in the revision** Results, Discussion, and Supplementary Appendix S11 [final page and line references].
 
 ### R1.12 — International recommendations and portability
 
 **Response** (1–2) [Crosswalk of the 14 recommendations to ADA Standards of Care and Endocrine Society guidance, with threshold differences, in a new supplementary table.]
 
-(3) We tested whether the same knowledge base could generate scores on the MIMIC-IV v3.1 extract prepared for our separate INTERVenE study (Oded et al., under review). The extract contained 57,078 ICU-linked adult admissions lasting 48 hours to 14 days. It required a coded diabetes diagnosis or at least two laboratory glucose measurements in the first 48 hours and excluded gestational diabetes. The MIMIC-IV eligibility criteria therefore differ from those used for the Kineret outcome analyses.
+(3) We tested whether the same knowledge base could generate scores on the MIMIC-IV v3.1 extract prepared for our separate INTERVenE study (Oded et al., under review). The extract was drawn from ICU-linked admissions and used the same entry criteria as the Kineret cohort: 57,078 adult admissions lasting 48 hours to 14 days with a documented diabetes diagnosis, two glucose measurements of at least 180 mg/dL separated by 2 to 24 hours, or any glucose measurement of at least 250 mg/dL, excluding pregnancy-related admissions.
 
 We retrospectively estimated **1–2 hours of AI-assisted mapping work**. We used AI to identify candidate mappings from the source dictionaries and their coding vocabularies. The adapter linked ICD-9/10 diagnoses, MIMIC-specific laboratory and chart item codes, and recorded medication administrations to Mediator concepts. It also harmonized units and distinguished actual event times from administrative timestamps assigned to billing diagnoses.
 
@@ -151,9 +141,9 @@ We included the home-use condition to limit scoring to patients who had a releva
 
 ### R1.13 — Eligible denominators
 
-**Response** [Give eligible admissions per recommendation and the count underlying the wide interval after hypoglycemia.]
+**Response** Table 2 now gives scored admissions and opportunities for every recommendation. Withholding antidiabetic drugs after hypoglycemia applied in 44 of 48,354 admissions (101 opportunities), which explains its wide interval. The other low-frequency rules were reducing bolus insulin after hypoglycemia (418 admissions), withholding high-risk antidiabetic drugs on admission (714), the SGLT2-group rule (2,265), and continuing home basal insulin (2,283).
 
-**Location in the revision** Table 2 and supplementary opportunity counts [final page, lines, and table/figure identifiers].
+**Location in the revision** Table 2 [final page and line references].
 
 ### R1.14 — Trapezoid example and binary insulin rule
 
@@ -169,9 +159,9 @@ We included the home-use condition to limit scoring to patients who had a releva
 
 ### R1.16 — Sparse mortality bin and nonmonotonic gradient
 
-**Response** [Give the revised description of the mortality gradient with bin denominators and uncertainty.]
+**Response** We removed the statement. The 11% figure came from a bin of about 200 admissions. In the revised data, the two lowest bins hold 4 and 50 admissions. Mortality was 8.2–8.5% across the bins from 0.34 to 0.62, 6.0–6.1% from 0.62 to 0.81, 4.4% from 0.81 to 0.91, and 2.6% (95% CI 2.1–3.0) above 0.91, among 4,495 admissions. We now describe the gradient as nonmonotonic and give the bin denominators and intervals in the figure legend.
 
-**Location in the revision** Mortality results and Figure 2 [final page, lines, and table/figure identifiers].
+**Location in the revision** Results and Figure 2 [final page and line references].
 
 ### R1.17 — Guideline authorship and traceability
 
@@ -181,21 +171,27 @@ We included the home-use condition to limit scoring to patients who had a releva
 
 ### R1.18 — Ketoacidosis, troponin, and hyperosmolality definitions
 
-**Response** (3) We now use “hyperosmolality” throughout the manuscript and supplement. “Hyperosmolar hyperglycemic state” is retained only as the name of the clinical syndrome. [Items 1 and 2: add the ketoacidosis justification, ketone availability and the troponin assay and units after the cohort printout and source documentation.]
+**Response** (1) The ketoacidosis outcome is defined by coding: a ketoacidosis diagnosis or observation code. The submitted definition also had a laboratory path (pH ≤7.3, bicarbonate ≤10 mEq/L and intravenous insulin), but it identified no admission that was not already coded: all 682 events were coded (643 by both diagnosis and observation code, 39 by diagnosis alone). We have therefore removed the laboratory path from the definition. This changes no event and no estimate, and the ketone question no longer applies.
 
-**Location in the revision** Outcome definitions and supplementary phenotype specifications [final page, lines, and table/figure identifiers].
+(2) Troponin measurements were normalized to a common unit during preprocessing, and the threshold is 600 [UNIT, from the normalization rules]. The measurements come from cardiac troponin T (OMOP concept 3019800) and cardiac troponin I (OMOP concepts 3033745 and 3021337) assays. We now state the unit and the assays in the definition.
+
+(3) We now use “hyperosmolality” throughout the manuscript and supplement. “Hyperosmolar hyperglycemic state” is retained only as the name of the clinical syndrome.
+
+**Location in the revision** Supplementary Appendix B (“Operational definitions”), Discussion (“Limitations”) [final page and line references].
 
 ### R1.19 — Cohort composition and overlap
 
-**Response** [Report period- and site-specific characteristics, insulin exposure, diabetes type, departments, and missingness. Give exact counts of people appearing in both comparison periods and only in the intervening period.]
+**Response** Supplementary Appendix S11 now stratifies the cohort by period and hospital, with age, sex, length of stay, documented diabetes, insulin exposure, linked deaths and missingness. Documented diabetes fell from 53.8% of admissions before publication to 16.5% after, at every hospital. [Author check: explain this shift before submission.] Any inpatient insulin was administered in 19,822 of 48,354 admissions (41.0%): basal in 14,367, bolus in 7,739 and intravenous in 882. Insulin type by hospital and period is shown in Appendix S11. Diabetes type and department are not available in the extract.
 
-**Location in the revision** Table 1, cohort flow diagram, and stratified supplement [final page, lines, and table/figure identifiers].
+Of 29,577 people, 17,002 had admissions before publication, 11,201 after, and 1,672 in both periods; 3,046 were admitted only in the intervening months. The two period totals therefore exceed the cohort by the people counted in both, and the intervening-only group accounts for the rest.
+
+**Location in the revision** Table 1, Supplementary Appendix S11, Supplementary Figure S1, and Discussion (“Limitations”) [final page and line references].
 
 ### R1.21 — Figure P values and start date
 
-**Response** [Identify regenerated figures and verify the P-value format and August 2022 axis start.]
+**Response** Figures 1 and 2 were regenerated. P values are reported as P<.001 where applicable, and the Figure 1 axis starts in August 2022, the first month with data at all six hospitals.
 
-**Location in the revision** Figure 1 and affected figures or legends [final page, lines, and table/figure identifiers].
+**Location in the revision** Figures 1 and 2 [final page and line references].
 
 ### R1.22 — Glucometrics, CMS measures, and basal–bolus evidence
 
@@ -207,39 +203,37 @@ We included the home-use condition to limit scoring to patients who had a releva
 
 ### R2.1 — Concurrent control for the publication comparison
 
-**Answer 2.1 (draft)** We agree that the two-period comparison could reflect
-changes in care already underway. Our historical comparison uses each
-hospital's prepublication trend to estimate the trajectory against which
-later adherence is compared. The guideline formalized practices that were
-already observed to varying degrees before September 2023. We therefore
-revised the objective to “characterize changes in adherence around formal
-guideline publication.” Other changes coinciding with publication could
-also affect adherence, so we interpret the segmented estimates as changes
-around publication.
+**Answer 2.1** We agree that the two-period comparison could reflect changes in care already underway. We made three changes.
 
-The pooled level change at formal publication was −0.31 percentage points (95% CI −1.50 to 0.89). [Add the slope estimates and sensitivity results.]
+First, each hospital's prepublication trend is now the reference (Answer 1.10). The pooled level change at publication was −0.31 percentage points (95% CI −1.50 to 0.89), with a slope change of +0.12 points per month (0.01 to 0.22).
 
-We added two concurrent comparisons. First, a controlled interrupted time series against care processes the guideline does not address, recorded in the same hospitals and EHR over the same months (potassium, hemoglobin and albumin measured in the first 24 hours). Changes shared with these processes reflect secular or documentation trends rather than the guideline. Second, within the guideline, we compare recommendations that the 2023 position paper introduced or changed with recommendations that restated existing practice; the latter act as a within-hospital comparison series. [Add both results from Table 11 of the R1.4 notebook run.]
+Second, we added a controlled interrupted time series against care processes the guideline does not address, recorded in the same hospitals and EHR over the same months: potassium, hemoglobin and albumin measured in the first 24 hours. All three controls rose at publication (level changes +2.35, +1.50 and +3.74 points), more than the overall score did (+0.84, −0.02 to 1.71, in pooled monthly means without hospital fixed effects). The difference between score and control showed no guideline-specific increase (−1.51, −0.66 and −2.89 points). The rise in the overall score coincided with changes shared by unrelated processes and cannot be attributed to the guideline.
 
-> Author follow-up: ask the clinical co-authors which of the 14 recommendations were new or changed in the 2023 position paper and which restated earlier practice, and whether anything about local rollout (order sets, training, dates by hospital) should be pointed out here.
+Third, we compared individual recommendations against the same controls. Glucose monitoring on admission rose by 6.57 points (4.29 to 8.85) with a slope change of +0.37 per month (0.20 to 0.54), and routine glucose monitoring by 5.03 points (3.33 to 6.73) with +0.27 per month (0.18 to 0.35). The controls showed smaller level changes and no change in slope (+0.04 to +0.05, all intervals including 0). With October 2023 as the breakpoint, the level changes were similar and the monitoring slope changes smaller (0.21 and 0.16 per month, intervals including 0). Monitoring is the one area where the data show a change at publication beyond the concurrent trend.
 
-**Location in the revision** Objective, temporal analysis, Figure 1, and Discussion [final page, lines, and table/figure identifiers].
+We revised the objective to “characterize changes in adherence around formal guideline publication” and interpret all estimates as changes around publication, not its effect.
+
+> Author follow-up: ask the clinical co-authors which of the 14 recommendations were new or changed in the 2023 position paper and which restated earlier practice, and whether anything about local rollout (order sets, training, dates by hospital) should be pointed out here. If monitoring was among the changed recommendations, add one sentence linking it to the result above.
+
+**Location in the revision** Objective, Methods (“Temporal analysis”), Results, Figure 1, Discussion, and Supplementary Appendix S11 [final page and line references].
 
 ### R2.2 — Clinical relevance and novelty
 
-**Response** We agree that the recommendations are established, and we have revised the Background to state the contribution more precisely. What is unknown is how consistently each recommendation is carried out in routine care and which care processes account for the gap. Chart review cannot answer this across a national network, and outcome-based measures such as the CMS glycemic harm measures do not identify which process was missed. Measuring each recommendation separately and at scale also makes a second question answerable: which established recommendations matter most for complications in routine care. Trials such as RABBIT 2 evaluated treatment strategies, not individual recommendations. [Add a concrete example from the component-level results after the R1.4 rerun.]
+**Response** We agree that the recommendations are established, and we have revised the Background to state the contribution more precisely. What is unknown is how consistently each recommendation is carried out in routine care and which care processes account for the gap. Chart review cannot answer this across a national network, and outcome-based measures such as the CMS glycemic harm measures do not identify which process was missed. Measuring each recommendation separately and at scale also makes it possible to ask which recommendations relate to complications in routine care. Trials such as RABBIT 2 evaluated treatment strategies, not individual recommendations.
 
-**Location in the revision** Abstract, Background, and Discussion [final page, lines, and table/figure identifiers].
+The revised analyses show why this granularity matters. The same composite score was associated with less or more later hyperglycemia depending on whether glucose-monitoring components were included (Answer 1.6). At the recommendation level, the associations were interpretable: insulin after hyperglycemia followed its indication, while adherence to the hypoglycemia-response recommendations was associated with fewer subsequent days below 70 mg/dL (4.4 fewer per 100 monitored days). A composite would have hidden both.
+
+**Location in the revision** Abstract, Background, Results, and Discussion [final page and line references].
 
 ### R2.3 — Confounding by severity, indications, and contraindications
 
-**Response** [Describe added pre-exposure covariates, balance and overlap, remaining unmeasured factors, and changes to the interpretation of weighted associations.]
+**Response** We agree. The revision adds pre-exposure measures of glycemic severity, home medications, steroids, renal function and prior utilization to the weighting model (Answer 1.5), with balance below 0.001 SMD after entropy balancing. It also adds an event-anchored design in which covariates are measured before the hyperglycemic event that makes the insulin recommendations applicable, E-values for every estimate, and negative-control outcomes. Treatment indication is precisely what the event-anchored results expose: insulin after hyperglycemia was associated with more later hyperglycemia because insulin follows persistent hyperglycemia. Contraindications, goals of care and acute severity beyond laboratory values remain unmeasured, and the cardiovascular negative control suggests residual confounding. We therefore present all outcome estimates as associations and no longer interpret them as effects of adherence.
 
-**Location in the revision** Statistical analysis, balance supplement, and Discussion [final page, lines, and table/figure identifiers].
+**Location in the revision** Methods (“Statistical analysis”), Supplementary Appendix S11, and Discussion (“Limitations”) [final page and line references].
 
 ## Additional changes identified during revision
 
-[Report verified differences between the submitted description and executed analysis, including landmark windows and the use of missingness indicators when constructing scores. Give the original and revised estimates, affected tables, and exact manuscript locations. Cross-reference related reviewer responses.]
+(1) The submitted outcome models used outcome-specific admission windows and excluded admissions with an event before the cutoff; this is now stated, and the submitted tables are retained in the supplement for reference. (2) The submitted Firth models median-imputed missing QA aspects with indicators (Answer 1.4). (3) The submitted mortality count mixed admission- and person-level denominators (Answer 1.9). (4) An earlier audit counted only intravenous insulin; the corrected exposure is in Answer 1.19.
 
 Sincerely,
 
