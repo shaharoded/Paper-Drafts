@@ -17,12 +17,12 @@ The revision holds up, but the paper's claim gets smaller. We can no longer say 
 
 ## What changed in the results
 
-- **The headline hyperglycemia OR (0.175) was an artifact.** Reviewer 1 was right: patients with early hyperglycemia are scored on harder recommendations. Among those patients, the overall score shows no link to later hyperglycemia (OR 0.98).
-- **Insulin after hyperglycemia goes with *more* later hyperglycemia** (OR 2.04). Insulin is given when glucose stays high, so this reflects why insulin was given, not harm.
-- **The composite score flips sign:** less hyperglycemia with admission and steroid monitoring included (OR 0.74), more without them (OR 1.49).
+- **The original hyperglycemia OR (0.175, with Firth and IPTW agreeing) doesn't hold within entry subgroups.** Both models were fit to the same composite score. Patients with early hyperglycemia are scored on harder recommendations, as Reviewer 1 suggested. Split by early hyperglycemia, the overall score shows no link to later hyperglycemia among patients with it (OR 0.98, 35,057 admissions). In patients without it, the score is mostly glucose monitoring, and more testing finds more hyperglycemia (OR 1.87). The null result doesn't rule out a benefit: sicker patients are both more likely to fall short of the protocol and more likely to stay hyperglycemic, which works against seeing one.
+- **Insulin after hyperglycemia goes with *more* later hyperglycemia** (OR 2.04). Insulin is given when glucose stays high, so this most likely reflects why insulin was given rather than harm.
+- **The composite's direction depends on what it includes:** less hyperglycemia with admission and steroid monitoring included (OR 0.74), more without them (OR 1.49).
 - **One favorable, logical link:** after a first hypoglycemia, full adherence to the hypoglycemia-response steps goes with 4.4 fewer low-glucose days per 100 monitored days. It's a small group (2,234 admissions).
-- **Mortality:** OR 0.84 among patients with early hyperglycemia, but a negative-control outcome (cardiovascular events) moves the same way, so this may be residual confounding.
-- **Around publication:** the overall score rose no more than unrelated lab tests did (potassium, hemoglobin, albumin), also after accounting for the change in patient mix below. Only glucose monitoring rose beyond them.
+- **Mortality:** OR 0.84 among patients with early hyperglycemia, but cardiovascular events, which we use as a negative control, move the same way, so part of this may be residual confounding.
+- **Around publication:** the overall score rose no more than unrelated lab tests did (potassium, hemoglobin, albumin), even after accounting for the change in patient mix below. Only glucose monitoring rose beyond them.
 
 ## The patient mix changed between the two periods
 
@@ -36,9 +36,5 @@ The revision holds up, but the paper's claim gets smaller. We can no longer say 
 1. **Chart validation (R1.1).** The editor named it one of the two must-fix items. Today we only say the protocol was reviewed. A small audit, even 100 to 200 admissions spread across hospitals and score ranges, would greatly improve our chances. Can we do one before 17 Dec?
 2. **New vs restated recommendations (R2.1).** Which of the 14 recommendations were new or changed in 2023? Any local rollout (order sets, training, dates by hospital)? If glucose monitoring was among the changed ones, it links directly to the one result that rose beyond the controls.
 3. **Guideline interpretation column (R1.17).** The reviewer notes that several of us wrote the guideline. Rather than map rules to Hebrew passages, Table S1 gets a column saying what the guideline asks and what we chose where it leaves room (windows, frequencies, thresholds). Please correct the draft (file 5) row by row.
-4. **ADA and Endocrine Society crosswalk (R1.12, file 6).** All 14 recommendations have a counterpart, and our glycemic thresholds match ADA. Please check the two rows marked [verify], and tell us: **does the Israeli 0.2–0.6 units/kg range refer to the basal dose or the total daily insulin dose?** The Endocrine Society's 0.2–0.5 is a total daily dose. If ours is too, our basal dose scoring needs fixing.
+4. **ADA and Endocrine Society crosswalk (R1.12, file 6).** All 14 recommendations have a counterpart, and our glycemic thresholds match ADA. Please check the two rows marked [verify], and tell us: **does the Israeli 0.2–0.6 units/kg range refer to the basal dose or the total daily insulin dose?** The Endocrine Society's 0.2–0.5 is a total daily dose. If ours is too, our basal dose scoring needs fixing, as we set it in the pattern for a single action.
 5. **Which before/after number leads.** We propose reporting both: the observed change (+2.1 points) and the change with the mix held fixed (+6.0), with the monthly analysis against unrelated lab tests answering whether anything changed at publication. Any objection?
-
-## Still open on our side
-
-- **Over the word limit:** the main text is over 4,000 words. Moving the submitted regression sections to the supplement would cover it.
