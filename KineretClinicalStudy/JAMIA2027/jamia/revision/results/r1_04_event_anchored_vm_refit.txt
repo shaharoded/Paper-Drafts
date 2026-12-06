@@ -18,7 +18,7 @@ TABLE INDEX
   10 Component screen (R2.2, R1.11). 62 rows by outcome and recommendation, with fit statuses and BH-FDR-adjusted P values.
   11 Interrupted time series (R1.10, R2.1). 40 pooled fits across two breakpoints, 41 pooled monthly rows, and 18 fits by hospital and control.
   12 Ketoacidosis phenotype and troponin audit (R1.18). Concept counts, source overlap, event-window labs and 24 troponin site-year rows.
-  13 Earlier combined-run reports. R1.10 models, R1.19 cohort summaries and inventory, R1.13 denominators, and R1.16 and R1.21 figure data.
+  13 Earlier combined-run reports and corrected insulin exposure. R1.10 models, R1.19 cohort and exposure reports, R1.13 denominators, and R1.16 and R1.21 figure data.
 
 TABLE 3. Insulin recommendations vs glycemic outcomes, HYPER-anchored (primary)
 PRIMARY: HYPER-anchored cohort, extended covariates, entropy balancing.
@@ -590,7 +590,7 @@ Shamir|2026|3|2|none (3)|67.7/3.5e+03/4.27e+03|33.3%
 
 TABLE 13. Saved reports from the combined revision run
 Source: Saved reports from the earlier combined revision run, reprinted by the event-anchored notebook.
-Transcription coverage: all supplied report sections. The Hy intervening True count in the repeated high/low glucose report is derived from the matching cohort total. See Table 13D for the correction to the legacy insulin counts.
+Transcription coverage: all supplied report sections. The Hy intervening True count in the repeated high/low glucose report is derived from the matching cohort total. Table 13D explains the legacy insulin lookup and Table 13G records the corrected VM counts.
 
 TABLE 13A. R1.10 segmented ITS fits from the earlier combined run
 Units are percentage points. Slopes are per month.
@@ -831,7 +831,7 @@ Shamir|intervening|True|2011
 The Hy intervening True count (1,854) is derived from the hospital-period total of 2,092 minus the visible False count of 238. The True row is outside the supplied screenshots.
 
 R1.19 | table1_hospital_period
-The legacy insulin_admin_recorded column is IV-only. See the audit correction in Table 13D.
+The legacy insulin_admin_recorded column is IV-only. Use the any_insulin counts in Table 13G for recorded exposure to any inpatient insulin.
 site|period|n|people|age_mean|age_median|age_missing|male|sex_missing|stay_days_median|stay_missing|insulin_admin_recorded|cci_missing|scored|linked_death_flags
 Barzilai|after|3321|2195|74.13|75.9|0|1803|0|4.661|0|0|0|3321|255
 Barzilai|before|4131|3067|73.52|74.45|0|2249|0|4.836|0|0|0|4131|172
@@ -960,7 +960,7 @@ R1.19 | source field availability
 
 Audit correction: The older report queried BASAL_BITZUA and BOLUS_BITZUA as literal InputPatientData names.
 Mediator resolves those rules to BASAL_DOSAGE and BOLUS_DOSAGE. The old insulin_admin_recorded counts describe the IV input only.
-The corrected R1.19 count is pending on the VM. Other listed input names describe exact-name matches in this audit.
+The corrected R1.19 counts are in Table 13G. Other listed input names describe exact-name matches in this audit.
 The presence of the Unit column is compatible with the absence of troponin units in Table 12D.
 
 TABLE 13E. R1.16 Figure 2 bins and adjusted mortality curve from the earlier combined run
@@ -1059,3 +1059,33 @@ Shamir|2022-09-01|393|380|0.7264
 Gmc|2022-09-01|340|324|0.5504
 
 R1.21 | figure files present (export later in one batch): ['figure2_adjusted_mortality_curve.png', 'figure1_hospital_monthly_adherence.png']
+
+TABLE 13G. R1.19 Corrected inpatient insulin exposure
+Source: author-supplied output from the corrected R1.19 cell in the event-anchored notebook. Exposure counts are admissions with a matching administration record within the stay. Admissions may appear in more than one insulin category, and any_insulin counts each admission once.
+
+R1.19 | Insulin inputs, during admission
+type|input concepts|records|admissions
+basal|BASAL_DOSAGE|61000|14367
+bolus|BOLUS_DOSAGE|59966|7739
+iv|INSULIN_IV_DOSAGE|2076|882
+
+R1.19 | Corrected insulin exposure by site and period
+site|period|n|basal|bolus|iv|any_insulin
+Barzilai|after|3321|1660|6|0|1661
+Barzilai|before|4131|1302|14|0|1308
+Barzilai|intervening|2369|1081|12|0|1082
+Bz|after|1732|900|298|7|993
+Bz|before|2134|802|299|3|899
+Bz|intervening|1124|535|219|0|592
+Gmc|after|3322|0|437|373|743
+Gmc|before|4335|0|424|306|684
+Gmc|intervening|1596|0|231|193|378
+Hy|after|2843|492|1117|0|1402
+Hy|before|3853|579|1098|0|1446
+Hy|intervening|2092|390|780|0|1022
+Poria|after|1499|711|969|0|1082
+Poria|before|2054|965|1273|0|1374
+Poria|intervening|925|440|562|0|646
+Shamir|after|3465|1807|0|0|1807
+Shamir|before|5098|1536|0|0|1536
+Shamir|intervening|2461|1167|0|0|1167

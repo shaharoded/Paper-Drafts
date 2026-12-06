@@ -4,7 +4,7 @@ These files contain aggregate revision results. Transcriptions preserve the prec
 
 | File | Source and coverage |
 |---|---|
-| [Event-anchored VM refit](r1_04_event_anchored_vm_refit.txt) | Kineret VM screenshots after the estimator update. Contains current Tables 3–12 and the earlier combined-run reports reprinted as Table 13. |
+| [Event-anchored VM refit](r1_04_event_anchored_vm_refit.txt) | Kineret VM screenshots after the estimator update. Contains current Tables 3–12, the earlier combined-run reports, and the corrected R1.19 insulin counts. |
 | [Event-anchored VM results](r1_04_event_anchored_vm_results.txt) | Kineret VM screenshots. Includes input coverage, cohort counts, complete Tables 1–5, and Table 6 with two cropped rows marked. |
 | [Combined run summary](revision_e1va3c4s_summary.txt) | `revision_e1va3c4s` notebook prints. Includes the cohort check, publication-level changes, same-scale mortality, and corrected pooled estimates at 24, 48, and 72 hours. |
 | [48-hour outcomes report](revision_e1va3c4s_outcomes.txt) | `REPORT = 'outcomes'` screens from the completed run. Includes absolute risks, paired monitoring results, eligibility, balance, and continuous-score and onset sensitivities. |
@@ -29,7 +29,7 @@ These are the numbers printed by the notebook. Each link points to the matching 
 | 10 | Component screen: each recommendation vs each outcome (R2.2, R1.11) | [Refit](r1_04_event_anchored_vm_refit.txt#L346), 62 rows |
 | 11 | Interrupted time series by recommendation, with non-guideline process controls (R1.10, R2.1) | [Refit](r1_04_event_anchored_vm_refit.txt#L415). [40 pooled fits](r1_04_event_anchored_vm_refit.txt#L419), [41 months](r1_04_event_anchored_vm_refit.txt#L463), [18 hospital-control fits](r1_04_event_anchored_vm_refit.txt#L509) |
 | 12 | Ketoacidosis definition and troponin units (R1.18) | [Refit](r1_04_event_anchored_vm_refit.txt#L531). Concepts, source overlap, event-window labs and [24 troponin site-year rows](r1_04_event_anchored_vm_refit.txt#L562) |
-| 13 | Saved reports from the combined revision run | [Saved reports](r1_04_event_anchored_vm_refit.txt#L591). [112 R1.10 ITS rows](r1_04_event_anchored_vm_refit.txt#L595), [five R1.19 summaries](r1_04_event_anchored_vm_refit.txt#L712), [56 R1.13 denominator rows](r1_04_event_anchored_vm_refit.txt#L865), [source inventory and insulin-count correction](r1_04_event_anchored_vm_refit.txt#L929), and [figure reports](r1_04_event_anchored_vm_refit.txt#L966). |
+| 13 | Saved reports from the combined revision run | [Saved reports](r1_04_event_anchored_vm_refit.txt#L591). [112 R1.10 ITS rows](r1_04_event_anchored_vm_refit.txt#L595), [five R1.19 summaries](r1_04_event_anchored_vm_refit.txt#L712), [56 R1.13 denominator rows](r1_04_event_anchored_vm_refit.txt#L865), [source inventory](r1_04_event_anchored_vm_refit.txt#L929), [figure reports](r1_04_event_anchored_vm_refit.txt#L966), and [corrected insulin counts](r1_04_event_anchored_vm_refit.txt#L1063). |
 
 ## Retrieve additional results
 
