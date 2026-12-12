@@ -262,7 +262,10 @@ partial credit applies only where departing from the recommendation in that
 direction is meaningful. A recommendation
 carrying more than one aspect is reported under each aspect separately, which
 is why routine basal dosage appears twice below---once for the frequency of
-administration and once for the dose administered. The knowledge base
+administration and once for the dose administered. \rnote{R1.17}{The third column
+states in plain language what the guideline asks. The operational
+definitions fix the time windows, frequencies and credit thresholds that the
+guideline leaves to clinical judgment; these are our encoding choices.} The knowledge base
 additionally contains a metformin continuation pattern; it is defined for
 detection only and carries no compliance function, so it yields no score and
 is not among the fourteen assessed components.
@@ -271,60 +274,68 @@ is not among the fourteen assessed components.
 \setlength{\LTright}{0pt plus 1fill}
 \small
 \begin{longtable}{
->{\raggedright\arraybackslash}p{0.23\textwidth}
->{\centering\arraybackslash}p{0.08\textwidth}
->{\raggedright\arraybackslash}p{0.59\textwidth}
+>{\raggedright\arraybackslash}p{0.17\textwidth}
+>{\centering\arraybackslash}p{0.07\textwidth}
+>{\raggedright\arraybackslash}p{0.22\textwidth}
+>{\raggedright\arraybackslash}p{0.43\textwidth}
 }
 \caption{Assessed guideline recommendations and their operational definitions
 in the knowledge base.}\label{tab:pattern-definitions}\\
 \toprule
-Recommendation & Aspect & Operational definition \\
+Recommendation & Aspect & \rnote{R1.17}{What the guideline asks} & Operational definition \\
 \midrule
 \endfirsthead
 \caption[]{Assessed guideline recommendations and their operational definitions
 in the knowledge base (continued).}\\
 \toprule
-Recommendation & Aspect & Operational definition \\
+Recommendation & Aspect & \rnote{R1.17}{What the guideline asks} & Operational definition \\
 \midrule
 \endhead
 \midrule
-\multicolumn{3}{r}{\footnotesize Continued on next page}\\
+\multicolumn{4}{r}{\footnotesize Continued on next page}\\
 \endfoot
 \bottomrule
 \endlastfoot
 
 Admission glucose monitoring & Cyclic &
+\rnote{R1.17}{Measure glucose regularly in the first days of admission.} &
 Glucose measured in each 24-hour window over the first days of admission:
 three days where diabetes is documented, two otherwise. Full credit at three
 or more measurements per window, decaying linearly to zero at none. \\
 
 Routine glucose monitoring & Cyclic &
+\rnote{R1.17}{Keep monitoring glucose throughout the stay, more often while glucose is out of range.} &
 Glucose measured in each 24-hour window throughout the admission (evaluated
 to 14 days). While glucose is in a hyperglycemic or hypoglycemic state, full
 credit is given at three or more measurements per window. Under routine
 conditions the trapezoid peaks at at least one measurement per window. \\
 
 Glucose monitoring during corticosteroid therapy & Cyclic &
+\rnote{R1.17}{Monitor glucose when corticosteroids are started.} &
 Glucose measured in each 24-hour window over the first two days of
 corticosteroid treatment, with full credit at at least three measurements per
 window. \\
 
 BMI measurement on admission & Time &
+\rnote{R1.17}{Record weight or BMI at admission.} &
 Body mass index or weight recorded within 48 hours of admission, decaying
 linearly to zero at 72 hours; a measurement recorded up to six months before
 admission is carried forward as relevant. \\
 
 Creatinine measurement on admission & Time &
+\rnote{R1.17}{Measure kidney function at admission.} &
 Serum creatinine measured within 48 hours of admission, decaying linearly to
 zero at 72 hours. Unlike BMI, no pre-admission measurement is carried
 forward, so the measurement must fall within the admission itself. \\
 
 Antidiabetic discontinuation on admission & Time &
+\rnote{R1.17}{Stop home antidiabetic drugs with high hypoglycemia risk on admission.} &
 Prescribed antidiabetic agents carrying high hypoglycemia risk discontinued
 during the first 72 hours of admission, with credit decreasing linearly to zero
 if an agent was administered during that time. \\
 
 Withholding selected home drugs throughout stay & Time &
+\rnote{R1.17}{Do not give SGLT2 inhibitors, repaglinide or sulfonylureas in hospital.} &
 \rthree{The protocol groups SGLT2 inhibitors, repaglinide, and the
 sulfonylureas glimepiride, glyburide, and glipizide for this rule.
 Eligibility requires documented home use of a drug in the group.
@@ -334,19 +345,23 @@ The score can reflect local formulary practice. The dataset does not record
 the clinician's decision or reason for withholding treatment.} \\
 
 Basal insulin continuation on admission & Time &
+\rnote{R1.17}{Continue basal insulin for patients who take it at home.} &
 Basal insulin administered within 36 hours of admission for patients
 established on basal insulin at home, decaying linearly to zero at 48
 hours. \\
 
 Insulin administration after hyperglycemia & Time &
+\rnote{R1.17}{Give correction insulin when glucose is high.} &
 Any dose of reactive bolus or intravenous insulin administered overlapping a
 meal (2-hour window before or after the meal) while glucose is elevated. \\
 
 Antidiabetic discontinuation after hypoglycemia & Time &
+\rnote{R1.17}{Stop antidiabetic drugs after a hypoglycemic event.} &
 Prescribed antidiabetic agents withheld following a hypoglycemic event, with
 credit increasing over 72 hours and full credit sustained thereafter. \\
 
 Basal dose reduction after hypoglycemia & Value &
+\rnote{R1.17}{Lower the basal dose after hypoglycemia.} &
 Basal insulin dose reduced relative to the preceding dose following a
 hypoglycemic event, scored on the ratio of the new dose to the preceding one:
 any reduction receives full credit, declining to zero at an unchanged dose.
@@ -356,6 +371,7 @@ following the convention that a withheld action satisfies the
 recommendation. \\
 
 Bolus dose reduction after hypoglycemia & Value &
+\rnote{R1.17}{Lower the bolus dose after hypoglycemia.} &
 Bolus insulin dose reduced following a hypoglycemic event, on the same dose
 ratio and membership function as the basal pattern above, but evaluated only
 where bolus insulin was actually administered within 24 hours of the event;
@@ -364,19 +380,22 @@ counted as compliant (assuming basal is routine and bolus is a reaction to
 an event). \\
 
 Routine basal dosage (frequency) & Cyclic &
+\rnote{R1.17}{Give basal insulin daily to patients with hyperglycemia.} &
 Basal insulin administered in each 24-hour window through the first 14 days
-of admission, evaluated in windows where hyperglycemia is present, with full
-credit between one and four administrations per window and declining credit
-beyond that range. \\
+of admission, evaluated in windows where hyperglycemia is present.
+\rnote{R1.17}{Full credit at one or more administrations a day, with credit
+declining only at implausibly many doses.} \\
 
 Routine basal dosage (dose) & Value &
-Judged against body weight for patients not established on basal insulin at
-home: full credit between 0.2 and 0.6 units per kilogram, rising from zero
+\rnote{R1.17}{Give a weight-based daily basal dose. Patients already on basal insulin at home are exempt.} &
+The daily basal dose, judged against body weight for patients not established
+on basal insulin at home: full credit between 0.2 and 0.6 units per kilogram, rising from zero
 below 0.2 and declining to zero at 1.0 units per kilogram, using a default
-weight of 81~kg where no weight measurement is available. For patients
-already receiving basal insulin at home, the established dose is accepted as
-given and is not weight-normalized, assuming medical staff reacted to this
-dose and might have increased the hospital dose due to tolerance. \\
+weight of 81~kg where no weight measurement is available. \rnote{R1.17}{Patients
+already receiving basal insulin at home are exempt from the weight criterion:
+any basal dose they receive gets full credit, since continuing the home dose
+satisfies the recommendation and the hospital dose may exceed the
+weight-based range because of established tolerance.} \\
 
 \bottomrule
 \end{longtable}
@@ -964,6 +983,78 @@ score; the score-minus-control level changes were $-0.75$ ($-2.41$ to 0.90),
 
 Across all periods, 19,822 of 48,354 admissions (41.0\%) received any
 insulin. Diabetes type and department were not available in the extract.
+\ifdefined\JAMIAmarked\endgroup\fi
+
+\section{Crosswalk to international inpatient guidelines}
+\label{app:crosswalk}
+\ifdefined\JAMIAmarked\begingroup\color{red}\textbf{[R1.12]} \fi
+Table~\ref{tab:crosswalk} maps each assessed recommendation to the ADA
+Standards of Care 2026, Section~16 \citep{ada2026hospital}, and to the
+Endocrine Society inpatient guidelines of 2022 \citep{korytkowski2022management},
+citing the 2012 guideline \citep{umpierrez2012management} where the 2022
+update is silent. Numbers in the table are each guideline's recommendation
+numbers. All fourteen recommendations have a counterpart in at least one
+guideline. The glycemic thresholds coincide with ADA: hypoglycemia below 70
+and below 54~mg/dL, and insulin initiation at 180~mg/dL or above confirmed
+twice within 24 hours. The severe-hyperglycemia outcome threshold
+(250~mg/dL) has no ADA counterpart; the CMS hospital-harm measure uses
+300~mg/dL \citep{cms871-severe-hyperglycemia}.
+
+\setlength{\LTleft}{0pt plus 1fill}
+\setlength{\LTright}{0pt plus 1fill}
+\small
+\begin{longtable}{
+>{\raggedright\arraybackslash}p{0.17\textwidth}
+>{\raggedright\arraybackslash}p{0.26\textwidth}
+>{\raggedright\arraybackslash}p{0.24\textwidth}
+>{\raggedright\arraybackslash}p{0.22\textwidth}
+}
+\caption{Assessed recommendations mapped to ADA and Endocrine Society
+inpatient guidance.}\label{tab:crosswalk}\\
+\toprule
+Recommendation & ADA 2026 & Endocrine Society & Difference \\
+\midrule
+\endfirsthead
+\caption[]{Assessed recommendations mapped to ADA and Endocrine Society
+inpatient guidance (continued).}\\
+\toprule
+Recommendation & ADA 2026 & Endocrine Society & Difference \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\footnotesize Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Admission glucose monitoring & Point-of-care glucose before meals if eating, every 4--6~h if not. & 2012 1.3: monitor patients without known diabetes and glucose $>$140~mg/dL for at least 24--48~h. & No conflict. Our duration (3 days with diabetes, 2 without) has no explicit counterpart. \\
+
+Routine glucose monitoring & As above. & 2012 1.3: continue testing while glucose $>$140~mg/dL. & No conflict. \\
+
+Glucose monitoring during corticosteroids & Point-of-care monitoring with daily insulin adjustment. & 2012 5.4.1 and 1.4: start bedside testing; monitor at least 24--48~h. & No conflict; our 2-day window matches. \\
+
+BMI measurement on admission & No stand-alone recommendation; the starting insulin dose is weight-based (0.3--0.6 units/kg/day). & 2012 Table~1: starting total daily dose by weight, 0.2--0.5 units/kg. & Counterpart as a dosing input. \\
+
+Creatinine measurement on admission & No stand-alone recommendation; the 2025 edition \citep{ada2025hospital} advises lower insulin doses with renal insufficiency. & 2012 Table~1: lower starting dose (0.2--0.3 units/kg) when GFR $<$60~mL/min. & Counterpart as a dosing input. \\
+
+Antidiabetic discontinuation on admission & Insulin preferred (16.8b, 16.9); SGLT2 inhibitors not recommended for inpatient glycemic management. & 2022 7.1: scheduled insulin rather than non-insulin therapy for most patients. & No conflict in direction; neither names a 72-hour window. \\
+
+Withholding selected home drugs throughout stay & SGLT2 inhibitors avoided in severe illness, ketosis and fasting; may continue for heart failure (16.11). & 2022 7.1, as above. & Partial difference: our rule credits withholding in all patients. \\
+
+Basal insulin continuation on admission & Starting dose may be 80\% of the home dose; basal insulin required for all inpatients with type~1 diabetes, even when not eating. & 2022 10.3: continue the home scheduled insulin regimen, modified for nutrition and illness. & No conflict; our rule checks timing, not dose. \\
+
+Insulin administration after hyperglycemia & Start or intensify insulin at $\geq$180~mg/dL confirmed twice within 24~h (16.4b); correction insulin alone discouraged (16.10). & 2022 10.1--10.2: add scheduled insulin if $\geq$2 readings $\geq$180~mg/dL in 24~h. & Same threshold. Our rule does not penalize correction-only regimens. \\
+
+Antidiabetic discontinuation after hypoglycemia & Review the treatment plan when glucose $<$70~mg/dL (16.13). & 2012 3.3: modify glucose-lowering treatment below 70~mg/dL. & Same threshold; ours specifies withholding. \\
+
+Basal dose reduction after hypoglycemia & 16.13, as above. & 2012 3.3, as above. & Same threshold; neither gives a reduction size, we credit any reduction. \\
+
+Bolus dose reduction after hypoglycemia & 16.13, as above. & 2012 3.3, as above. & As above. \\
+
+Routine basal dosage (frequency) & Basal or basal-plus-correction plan preferred (16.8b, 16.9). & 2022 10.2--10.3. & No conflict. \\
+
+Routine basal dosage (dose) & Total daily dose 0.3--0.6 units/kg, half as basal (about 0.15--0.3 units/kg basal). & 2012 Table~1: total daily dose 0.2--0.5 units/kg, about half as basal (about 0.1--0.25 units/kg). & Difference: our full-credit daily basal dose, 0.2--0.6 units/kg, reaches about twice the ADA basal share. Home basal doses are exempt in all three. \\
+\end{longtable}
+\normalsize
 \ifdefined\JAMIAmarked\endgroup\fi
 
 \clearpage

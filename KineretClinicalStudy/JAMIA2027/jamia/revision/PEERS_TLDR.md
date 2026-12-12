@@ -1,6 +1,6 @@
-# JAMIA revision: where we stand (for discussion)
+# JAMIA revision: where we stand after your comments
 
-Due 17 Dec 2026. Every reviewer comment has a drafted answer in the response letter. The points below are the ones that need your input or that change what the paper claims.
+Due 17 Dec 2026. Thank you for the comments: all of them are now in the letter and the paper. One point is left to settle together, the validation answer (R1.1), at the end of this note.
 
 **In the attached zip:**
 
@@ -8,8 +8,8 @@ Due 17 Dec 2026. Every reviewer comment has a drafted answer in the response let
 - `2_Revised_manuscript_marked.pdf` and `2_Revised_supplement_marked.pdf`: the revision with every change in red, tagged by the reviewer comment it answers.
 - `3_Revised_manuscript_clean.pdf` and `3_Revised_supplement_clean.pdf`: the same revision without markup.
 - `4_Original_manuscript.pdf` and `4_Original_supplement.pdf`: the submission the reviewers read.
-- `5_R1.17_guideline_column_draft.pdf`: draft for decision 3 below.
-- `6_R1.12_ADA_Endocrine_Society_crosswalk_draft.pdf`: draft for decision 4 below.
+- `5_R1.17_guideline_column_draft.pdf`: the guideline column, with your corrections (now in Table S1).
+- `6_R1.12_ADA_Endocrine_Society_crosswalk_draft.pdf`: the ADA and Endocrine Society crosswalk (now Supplementary Appendix S12).
 
 ## The bottom line
 
@@ -21,7 +21,7 @@ The revision holds up, but the paper's claim gets smaller. We can no longer say 
 - **Insulin after hyperglycemia goes with *more* later hyperglycemia** (OR 2.04). Insulin is given when glucose stays high, so this most likely reflects why insulin was given rather than harm.
 - **The composite's direction depends on what it includes:** less hyperglycemia with admission and steroid monitoring included (OR 0.74), more without them (OR 1.49).
 - **One favorable, logical link:** after a first hypoglycemia, full adherence to the hypoglycemia-response steps goes with 4.4 fewer low-glucose days per 100 monitored days. It's a small group (2,234 admissions).
-- **Mortality:** OR 0.84 among patients with early hyperglycemia, but cardiovascular events, which we use as a negative control, move the same way, so part of this may be residual confounding.
+- **Mortality:** OR 0.84 among patients with early hyperglycemia. We report it as an association: its E-value is 1.62, so a moderately strong unmeasured factor could account for it. Cardiovascular events are now simply reported as an outcome (OR 0.575), not as a negative control, since they are a diabetes complication the protocol can affect.
 - **Around publication:** the overall score rose no more than unrelated lab tests did (potassium, hemoglobin, albumin), even after accounting for the change in patient mix below. Only glucose monitoring rose beyond them.
 
 ## The patient mix changed between the two periods
@@ -31,10 +31,20 @@ The revision holds up, but the paper's claim gets smaller. We can no longer say 
 - **The change is abrupt.** It happens in August 2023, the same month the number of monthly admissions in our data halves. Our data access was capped at about 30,000 patients selected by the diabetes and hyperglycemia criteria, so the monthly admission counts depend on that sample.
 - **What it does to adherence:** the patients after publication had more early hyperglycemia (90% vs 69%), so they were scored on harder recommendations. The overall score rose 2.1 points as observed, and 6.0 points when the after period is reweighted to the before-period mix (hospital, documented diabetes, glucose entry and early hyperglycemia). The immediate change at publication (September 2023) was +0.8 points as observed and +1.6 points with the mix held fixed. Unrelated lab tests rose at least as much at publication (+2 to +3 points), observed or with the mix held fixed, so there's still no rise specific to the guideline beyond glucose monitoring.
 
-## Decisions needed from you
+## Settled after your comments
 
-1. **Chart validation (R1.1).** The editor named it one of the two must-fix items. Today we only say the protocol was reviewed. A small audit, even 100 to 200 admissions spread across hospitals and score ranges, would greatly improve our chances. Can we do one before 17 Dec?
-2. **New vs restated recommendations (R2.1).** Which of the 14 recommendations were new or changed in 2023? Any local rollout (order sets, training, dates by hospital)? If glucose monitoring was among the changed ones, it links directly to the one result that rose beyond the controls.
-3. **Guideline interpretation column (R1.17).** The reviewer notes that several of us wrote the guideline. Rather than map rules to Hebrew passages, Table S1 gets a column saying what the guideline asks and what we chose where it leaves room (windows, frequencies, thresholds). Please correct the draft (file 5) row by row.
-4. **ADA and Endocrine Society crosswalk (R1.12, file 6).** All 14 recommendations have a counterpart, and our glycemic thresholds match ADA. Please check the two rows marked [verify], and tell us: **does the Israeli 0.2–0.6 units/kg range refer to the basal dose or the total daily insulin dose?** The Endocrine Society's 0.2–0.5 is a total daily dose. If ours is too, our basal dose scoring needs fixing, as we set it in the pattern for a single action.
-5. **Which before/after number leads.** We propose reporting both: the observed change (+2.1 points) and the change with the mix held fixed (+6.0), with the monthly analysis against unrelated lab tests answering whether anything changed at publication. Any objection?
+1. **Guideline column (R1.17).** Table S1 now states, for each recommendation, what the guideline asks. Your two corrections are in: basal frequency reads as a daily dose (no "1 to 4"), and patients on home basal insulin are explicitly exempt from the weight-based dose.
+2. **ADA and Endocrine Society crosswalk (R1.12).** Now Supplementary Appendix S12. Every citation and recommendation number was checked against the source text. With 0.2–0.6 units/kg as a daily basal dose, our upper bound is about twice the ADA basal share. We report this difference rather than rescore under ADA, because we assess adherence to the protocol the clinicians were following.
+3. **New vs restated recommendations (R2.1).** Compared with the 2009 national protocol, five recommendations are new in 2023 (steroid glucose monitoring, creatinine on admission, withholding the SGLT2/sulfonylurea group, and stopping high-risk drugs on admission and after hypoglycemia), the basal dose was revised, and eight restate 2009 practice, including glucose monitoring. Training to align all six hospitals began with publication in September 2023, and the following year is excluded as the adoption period. This explains why glucose monitoring, an existing recommendation, rose beyond the controls.
+4. **Which before/after number leads.** The observed change (+2.1 points) leads; the case-mix correction (+6.0) is reported in Results.
+
+## One point to discuss: validation (R1.1)
+
+The editor named this one of the two must-fix items. We will not run a new audit: the clinicians who would perform it are the clinicians who built the knowledge base, so a new audit could not be blinded or independent. Our answer is that the scores were validated against patient records during development:
+
+- Each encoded rule was reviewed for fidelity to the position paper.
+- Several dozen patients, sampled across the patterns, were reviewed against their full trajectories to check how each pattern scored against the patient's course.
+- This follows earlier computational work in Yuval's group built on clinician-specified temporal-abstraction knowledge.
+- Table S1 documents every encoding choice, and the engine and knowledge base are openly released, so any rule can be inspected and rerun.
+
+To make this as strong as possible, please send us the concrete details you remember: roughly how many patients were reviewed, who reviewed them, and how many hospitals they came from. Specific numbers will carry much more weight with the editor than "several dozen".

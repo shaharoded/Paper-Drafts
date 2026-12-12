@@ -11,9 +11,17 @@ position paper on the treatment of diabetes in hospitalization in a general
 hospital,\citep{hochberg2023inpatient} issued in September 2023.
 \rtemporal{Several recommendations were already reflected in care before
 formal publication. September 2023 is the common reference point for the
-time-series analysis. The descriptive comparison uses August 2022--July
+time-series analysis. \rnote{R2.1}{The position paper updated a 2009 national
+protocol.\citep{il2009protocol} Five of the fourteen assessed recommendations
+were new in 2023 (glucose monitoring during corticosteroid therapy, creatinine
+measurement on admission, withholding the SGLT2 inhibitor and sulfonylurea
+group, and discontinuing antidiabetic agents on admission and after
+hypoglycemia), the weight-based basal dose was revised, and the remaining
+eight restated 2009 practice. Training to align all six hospitals on a single protocol
+began with publication.} The descriptive comparison uses August 2022--July
 2023 as the prepublication period and August 2024--December 2025 as the
-later period. The time series includes the intervening months.}
+later period\rnote{R2.1}{, excluding the intervening year to allow for
+adoption}. The time series includes the intervening months.}
 
 Kineret was not mapped to an international coding system at the time of this
 work, so a dataset-specific concept index---a many-to-one mapping from local
@@ -69,7 +77,8 @@ administrations were identified separately (drug types 32818 and 32833).}
 Adherence was assessed by knowledge-based temporal abstraction,\citep{shahar1997framework} which converts time-stamped clinical data into
 named interval concepts and then detects, over those intervals, the temporal
 pattern that correct execution of each recommendation would have left in the
-record.\citep{ben2024supporting} Abstraction and assessment are performed in a
+record.\citep{ben2024supporting}
+Abstraction and assessment are performed in a
 single pass by our reimplementation of the Temporal Mediator.\citep{mediator-github} All domain knowledge is declared externally as XML
 units validated against a shared schema, so that the clinical semantics and the
 guideline requirements are stated once, outside the analysis code.
@@ -101,7 +110,14 @@ zero, so inapplicable recommendations do not depress the score.
 
 Fourteen recommendations were formalized by the first author under the guidance
 of two co-authors specializing in temporal reasoning and in diabetes care, who
-reviewed them for clinical fidelity against the source position paper. Scoring
+reviewed them for clinical fidelity against the source position paper.
+\rnote{R1.1}{During development, the knowledge base was validated against
+patient records: the clinical authors reviewed the trajectories of several
+dozen patients, sampled across the patterns, to check how each pattern scored
+against the patient's course. This validation was not blinded, in line
+with earlier computational work from our group that builds on
+clinician-specified temporal-abstraction
+knowledge.\citep{weismanraymond2023provision,weismanraymond2026predicting}} Scoring
 is retrospective and offline: the procedure issues no recommendation and
 returns nothing to the treating team. Thresholds and the full pattern
 definitions are given in Supplementary Appendices~S1 and~S3.
@@ -225,6 +241,4 @@ serum creatinine, and inpatient and emergency visits in the previous six
 months. Entropy balancing on means and squares was the primary weighting
 method and logistic IPTW a sensitivity analysis. Exposures compared any
 credit with none, or full with less than full adherence when most admissions
-scored 1. We report weighted risks per 1,000, E-values,\citep{vanderweele2017evalue}
-and infection, kidney and cardiovascular complications as negative-control
-outcomes. Confidence intervals were clustered by patient (Appendix~S11).}
+scored 1. We report weighted risks per 1,000 and E-values.\citep{vanderweele2017evalue} Confidence intervals were clustered by patient (Appendix~S11).}

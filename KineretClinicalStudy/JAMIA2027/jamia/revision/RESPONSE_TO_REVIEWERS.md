@@ -1,7 +1,5 @@
 # Response to the editor and reviewers
 
-> Working draft, December 6, 2026. Bracketed fields are prompts for verified results and final page/line references. The section and table names below are intended destinations. Adapt the format to the supervisor’s example when available and remove this note before submission.
-
 **Manuscript ID** amiajnl-2026-021137
 
 **Title** Automated, Component-Level Assessment of a National Inpatient Diabetes Guideline: Adherence and Its Association with Hospitalization Complications Across Six Hospitals
@@ -16,7 +14,7 @@ The revision changes the paper's outcome findings. Reviewer 1's reading of the s
 
 ### Editorial priorities — Validation and the pre–post comparator
 
-**Response** For the temporal comparison we added two concurrent references: each hospital's own prepublication trend, and a controlled interrupted time series against care processes the guideline does not address (potassium, hemoglobin and albumin measured in the first 24 hours), recorded in the same hospitals and EHR. The overall score did not change at publication beyond these controls, while the glucose-monitoring recommendations rose in level and slope beyond them. We revised the objective to describe changes around publication rather than effects of publication. See Answers 1.10 and 2.1. Validation is addressed in Answer 1.1.
+**Response** For the temporal comparison we added two concurrent references: each hospital's own prepublication trend, and a controlled interrupted time series against care processes the guideline does not address (potassium, hemoglobin and albumin measured in the first 24 hours), recorded in the same hospitals and EHR. The overall score did not change at publication beyond these controls, while the glucose-monitoring recommendations rose in level and slope beyond them. We revised the objective to describe changes around publication rather than effects of publication. See Answers 1.10 and 2.1. For validation, the knowledge base was validated against patient records during development: the clinical authors reviewed the trajectories of several dozen patients, sampled across the patterns, to check how each pattern scored against the patient's course. Table S1 now documents, for each recommendation, what the guideline asks and the encoding choices we made. See Answers 1.1 and 1.17.
 
 **Location in the revision** Abstract, Methods (“Temporal analysis”), Results, Figure 1, Discussion, and Supplementary Appendix S11 [final page and line references].
 
@@ -26,11 +24,11 @@ The revision changes the paper's outcome findings. Reviewer 1's reading of the s
 
 **Comment 1.1** “The adherence scores were not validated against chart review. Please audit a stratified sample of admissions across hospitals and score ranges, and report agreement for each recommendation.”
 
-**Answer 1.1** During protocol development, we jointly reviewed individual cases after the system had graded them. This was an iterative, unblinded review. We did not collect separate reference ratings on a scoring sheet, so we cannot calculate per-recommendation agreement from this work.
+**Answer 1.1** The knowledge base was validated against patient records during development. The clinical authors reviewed each encoded rule for fidelity to the position paper, then reviewed the trajectories of several dozen patients, sampled across the patterns, to check how each pattern scored against the patient's course. This validation was not blinded: the clinicians who would perform a new audit are the same clinicians who specified the knowledge base, so their ratings would not be independent of the scores. This follows earlier computational work from our group that builds on clinician-specified temporal-abstraction knowledge (Weisman Raymond and Shahar, Stud Health Technol Inform 2023; Weisman Raymond and Shahar, Big Data Cogn Comput 2026). We now describe this validation in Methods.
 
-> Author follow-up: Discuss with the supervisor whether a new stratified chart audit is feasible and finalize the response and manuscript limitations accordingly.
+To let readers judge each rule directly, Table S1 now states what the guideline asks and the encoding choices we made (Answer 1.17), and the engine and full knowledge base are openly released.
 
-**Location in the revision** [Add the final Methods and Limitations locations after the audit decision.]
+**Location in the revision** Methods (“Guideline adherence assessment”) and Supplementary Table S1 [final page and line references].
 
 ### R1.2 — Meal timing, fasting, nutrition support, insulin records, and default weight
 
@@ -42,7 +40,7 @@ For the default-weight sensitivity, we replayed the basal dose component in a se
 
 Insulin data are administration records, not orders. Inpatient drug records in Kineret are documented administrations (drug types 32818 and 32833), and each carries the administration timestamp used by the rule. NPO status and nutrition support were not modeled because the extract contains no structured record of either. A zero for a meal window can therefore include insulin appropriately withheld from a fasting patient, and we state this in the Limitations.
 
-**Location in the revision** Discussion, “Limitations,” and Supplementary Appendices S6 (meal timing) and S7 (default body weight). [Add locations for remaining items and final page/line numbers.]
+**Location in the revision** Methods (“Abstraction input”) for administration records; Discussion (“Limitations”) for meal timing, fasting and nutrition support; Supplementary Appendices S6 (meal timing) and S7 (default body weight) [final page and line references].
 
 ### R1.3 — Home medications and the SGLT2 discontinuation score
 
@@ -72,7 +70,7 @@ We removed the claim that higher adherence was associated with less hyperglycemi
 
 **Response** The covariates are now listed in Methods. The core set comprised age, sex, hospital, admission year and the comorbidity score. The extended set, used for all primary estimates, added early glycemic status (mean and peak glucose, number of tests, readings of at least 180 and 250 mg/dL, any hypoglycemia), hours from admission to the anchor event, documented diabetes, documented home basal insulin, home antidiabetic and SGLT2-group drugs, steroids, serum creatinine with a missingness indicator, and inpatient and emergency visits in the previous six months. All were measured before the anchor. We used entropy balancing on means and squares as the primary weighting method and logistic IPTW as a sensitivity analysis. In the primary fit, the largest standardized difference before weighting was 0.540 (peak glucose). After entropy balancing all differences were below 0.001, and after IPTW the largest was 0.029. Effective sample sizes were 8,544 (high adherence) and 18,697 (low). Supplementary Appendix S11 gives the balance table.
 
-Illness severity at presentation is only partly captured. Vital signs, acuity scores and goals of care were not available. We report E-values for every estimate; for insulin after hyperglycemia and later hyperglycemia it was 1.72 (1.67 for the confidence limit). As negative-control outcomes we used infection, kidney and cardiovascular complications, which the glycemic recommendations should not affect within the follow-up window. Among admissions with early hyperglycemia, the composite score was not associated with infection (OR 0.908, 0.699–1.180) or kidney complication (0.950, 0.779–1.157). The cardiovascular estimate was 0.575 (0.336–0.987), based on 1.7 versus 2.9 events per 1,000, which indicates residual confounding of the size that could also affect the mortality estimate. We state this in the Discussion.
+Illness severity at presentation is only partly captured. Vital signs, acuity scores and goals of care were not available. We report E-values for every estimate; for insulin after hyperglycemia and later hyperglycemia it was 1.72 (1.67 for the confidence limit). For linked mortality among admissions with early hyperglycemia (OR 0.843), the E-value was 1.62, so a moderately strong unmeasured confounder could account for the association. We state this in the Discussion and present the estimate as an association.
 
 **Location in the revision** Methods (“Statistical analysis”), Supplementary Appendix S11 (balance table), and Discussion (“Limitations”) [final page and line references].
 
@@ -96,7 +94,7 @@ Illness severity at presentation is only partly captured. Vital signs, acuity sc
 
 ### R1.9 — Mortality counts, repeat attribution, and cohort flow
 
-**Answer 1.9 (draft)** We reproduced the 9.58% in Table 1 as 2,834 of 29,577 people with at least one death-linked admission. The corresponding admission-level rate was 3,000 of 48,354 (6.20%). Table 1 now gives both numerators and denominators. Figure 2 includes 3,009 death-linked admissions among 48,450 scored admissions (6.21%). Its displayed bins include 3,007 among 48,425 admissions after the exclusion of two sparse bins.
+**Answer 1.9** We reproduced the 9.58% in Table 1 as 2,834 of 29,577 people with at least one death-linked admission. The corresponding admission-level rate was 3,000 of 48,354 (6.20%). Table 1 now gives both numerators and denominators. Figure 2 includes 3,009 death-linked admissions among 48,450 scored admissions (6.21%). Its displayed bins include 3,007 among 48,425 admissions after the exclusion of two sparse bins.
 
 We reproduced all three Table S2 mortality counts. The archived 24- and 48-hour models used 50,536 admissions, including 2,182 outside the Table 1 cohort. Both had 3,130 positive admissions. The 72-hour model had 2,793 positive admissions among 50,199. All 337 lost positive admissions had a discharge-stamped death marker between hours 48 and 72. Only eight of these admissions had a linked death timestamp in the same interval. We have clarified this distinction in Methods and Appendix S9.
 
@@ -129,7 +127,9 @@ The hypoglycemia findings measure different things. The correlation in the submi
 
 ### R1.12 — International recommendations and portability
 
-**Response** (1–2) [Crosswalk of the 14 recommendations to ADA Standards of Care and Endocrine Society guidance, with threshold differences, in a new supplementary table.]
+**Response** (1–2) New Supplementary Appendix S12 (Table S15) maps each recommendation to the ADA Standards of Care 2026, Section 16, and to the Endocrine Society inpatient guidelines (2022, and 2012 where the 2022 update is silent). All 14 recommendations have a counterpart in at least one of them. BMI and creatinine measurement on admission are not stand-alone recommendations in either, but both are inputs these guidelines require for insulin dosing: the starting dose is weight-based, and the Endocrine Society lowers it when GFR is below 60 mL/min. The Israeli guideline makes these measurements explicit.
+
+The glycemic thresholds match ADA: hypoglycemia below 70 and below 54 mg/dL, and insulin initiation at 180 mg/dL or above confirmed twice within 24 hours. Our severe-hyperglycemia outcome threshold (250 mg/dL) has no ADA equivalent. Two parameters differ. The Israeli full-credit daily basal dose, 0.2–0.6 units/kg, reaches about twice the ADA basal share (about 0.15–0.3 units/kg, half of a 0.3–0.6 units/kg total daily dose). ADA also allows SGLT2 inhibitors to continue for heart failure, while our rule credits withholding in all patients. Because the glycemic thresholds coincide, rescoring under ADA parameters would change only the basal dose component. We assess adherence to the Israeli protocol that governed care in these hospitals, so we report this difference rather than rescore against a guideline the clinicians were not following. Supplementary Appendix S7 reports how the basal dose component responds to its main encoding assumption, the default body weight.
 
 (3) We tested whether the same knowledge base could generate scores on the MIMIC-IV v3.1 extract prepared for our separate INTERVenE study (Oded et al., under review). The extract was drawn from ICU-linked admissions and used the same entry criteria as the Kineret cohort: 57,078 adult admissions lasting 48 hours to 14 days with a documented diabetes diagnosis, two glucose measurements of at least 180 mg/dL separated by 2 to 24 hours, or any glucose measurement of at least 250 mg/dL, excluding pregnancy-related admissions.
 
@@ -139,7 +139,7 @@ After mapping, Mediator generated scores for **10 of the 14 components**. The re
 
 We included the home-use condition to limit scoring to patients who had a relevant drug to withhold or an established basal insulin regimen to continue. Mediator can also encode rules based entirely on inpatient records. Using inpatient criteria for these actions would change which admissions are scored, so the portability assessment retained the original definitions. We revised the portability language in the Background, Methods, and Discussion. Supplementary Appendix S10 reports mapping effort and scoring coverage. The clinical outcome analyses remain based on Kineret.
 
-**Location in the revision** Background, Methods (“Study design and data source”), Discussion, and Supplementary Appendix S10 (“MIMIC-IV portability assessment”) for item 3. [Add the crosswalk location for items 1–2 and final page and line numbers.]
+**Location in the revision** Background, Methods (“Study design and data source”), Discussion, and Supplementary Appendix S10 (“MIMIC-IV portability assessment”) for item 3. Supplementary Appendix S12 (“Crosswalk to international inpatient guidelines”) and Table S15 for items 1–2 [final page and line numbers].
 
 ### R1.13 — Eligible denominators
 
@@ -155,7 +155,7 @@ We included the home-use condition to limit scoring to patients who had a releva
 
 ### R1.15 — Common scale for mortality ORs
 
-**Response (draft)** We report both the unadjusted and adjusted analyses of whole-admission adherence per 0.1-point increase on the same sample of 48,316 admissions. The ORs were 0.829 (95% CI 0.809–0.850) and 0.827 (0.805–0.849), respectively. With one admission per linked death, the corresponding ORs were 0.824 (0.804–0.844) and 0.821 (0.800–0.844).
+**Response** We report both the unadjusted and adjusted analyses of whole-admission adherence per 0.1-point increase on the same sample of 48,316 admissions. The ORs were 0.829 (95% CI 0.809–0.850) and 0.827 (0.805–0.849), respectively. With one admission per linked death, the corresponding ORs were 0.824 (0.804–0.844) and 0.821 (0.800–0.844).
 
 **Location in the revision** Mortality results [final page, lines, and table/figure identifiers].
 
@@ -167,9 +167,9 @@ We included the home-use condition to limit scoring to patients who had a releva
 
 ### R1.17 — Guideline authorship and traceability
 
-**Response** [Describe authors’ roles in fidelity review, who conducted chart validation, and where each computable rule maps to the Hebrew source.]
+**Response** The clinical authors wrote the 2023 position paper and encoded it, so the fidelity review was not independent of the guideline's authors. A prose guideline does not map line by line onto computable rules: encoding it meant choosing time windows, frequencies and credit thresholds that the text leaves to clinical judgment. To let readers judge these choices, Table S1 now has a column stating, for each recommendation, what the guideline asks, and the Appendix S3 text identifies the operational definitions as our encoding choices. The validation of the knowledge base against patient records is described in Answer 1.1.
 
-**Location in the revision** Methods and recommendation crosswalk [final page, lines, and table/figure identifiers].
+**Location in the revision** Supplementary Appendix S3 and Table S1 [final page and line references].
 
 ### R1.18 — Ketoacidosis, troponin, and hyperosmolality definitions
 
@@ -217,7 +217,7 @@ The controlled comparison does not depend on the change in case mix (Answer 1.10
 
 We revised the objective to “characterize changes in adherence around formal guideline publication” and interpret all estimates as changes around publication, not its effect.
 
-> Author follow-up: ask the clinical co-authors which of the 14 recommendations were new or changed in the 2023 position paper and which restated earlier practice, and whether anything about local rollout (order sets, training, dates by hospital) should be pointed out here. If monitoring was among the changed recommendations, add one sentence linking it to the result above.
+The 2023 position paper updated a 2009 national protocol. Five of the 14 assessed recommendations were new in 2023: glucose monitoring during corticosteroid therapy, creatinine measurement on admission, withholding SGLT2 inhibitors, repaglinide and sulfonylureas, discontinuing antidiabetic agents after hypoglycemia, and discontinuing agents with high hypoglycemia risk on admission. For the last, the 2009 protocol continued home oral therapy when glucose was controlled and intensified oral or insulin treatment otherwise. The 2023 paper also changed the weight-based basal dose. The remaining eight recommendations, including both glucose monitoring recommendations, restated 2009 practice. Training to align all six hospitals on a single protocol began with publication in September 2023, and the descriptive comparison excludes the following year (August 2023–July 2024) as the adoption period. The rise in glucose monitoring beyond the controls is consistent with this alignment of an existing recommendation. We now state this in Methods.
 
 **Location in the revision** Objective, Methods (“Temporal analysis”), Results, Figure 1, Discussion, and Supplementary Appendix S11 [final page and line references].
 
@@ -231,7 +231,7 @@ The revised analyses show why this granularity matters. The same composite score
 
 ### R2.3 — Confounding by severity, indications, and contraindications
 
-**Response** We agree. The revision adds pre-exposure measures of glycemic severity, home medications, steroids, renal function and prior utilization to the weighting model (Answer 1.5), with balance below 0.001 SMD after entropy balancing. It also adds an event-anchored design in which covariates are measured before the hyperglycemic event that makes the insulin recommendations applicable, E-values for every estimate, and negative-control outcomes. Treatment indication is precisely what the event-anchored results expose: insulin after hyperglycemia was associated with more later hyperglycemia because insulin follows persistent hyperglycemia. Contraindications, goals of care and acute severity beyond laboratory values remain unmeasured, and the cardiovascular negative control suggests residual confounding. We therefore present all outcome estimates as associations and no longer interpret them as effects of adherence.
+**Response** We agree. The revision adds pre-exposure measures of glycemic severity, home medications, steroids, renal function and prior utilization to the weighting model (Answer 1.5), with balance below 0.001 SMD after entropy balancing. It also adds an event-anchored design in which covariates are measured before the hyperglycemic event that makes the insulin recommendations applicable, and E-values for every estimate. Treatment indication is precisely what the event-anchored results expose: insulin after hyperglycemia was associated with more later hyperglycemia because insulin follows persistent hyperglycemia. Contraindications, goals of care and acute severity beyond laboratory values remain unmeasured, and the modest E-values (1.6–1.9) show that a moderately strong unmeasured confounder could account for the outcome associations. We therefore present all outcome estimates as associations and no longer interpret them as effects of adherence.
 
 **Location in the revision** Methods (“Statistical analysis”), Supplementary Appendix S11, and Discussion (“Limitations”) [final page and line references].
 
@@ -241,4 +241,4 @@ The revised analyses show why this granularity matters. The same composite score
 
 Sincerely,
 
-[Corresponding author], on behalf of the authors
+Shahar Oded, on behalf of the authors

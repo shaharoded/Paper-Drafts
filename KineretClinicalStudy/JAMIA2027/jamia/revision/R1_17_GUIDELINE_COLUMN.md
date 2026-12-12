@@ -17,8 +17,8 @@ Column 2 says in plain English what the guideline asks. Column 3 lists the decis
 | Antidiabetic discontinuation after hypoglycemia | Stop antidiabetic drugs after a hypoglycemic event. | Time frame: credit builds over 72 h and stays full after that. |
 | Basal dose reduction after hypoglycemia | Lower the basal dose after hypoglycemia. | Any reduction gets full credit. If no basal dose follows within 24 h, we count the event as compliant, treating withholding as a reduction. |
 | Bolus dose reduction after hypoglycemia | Lower the bolus dose after hypoglycemia. | Same scoring as basal, but events with no bolus in the next 24 h are not scored, because bolus is given in reaction to glucose rather than routinely. |
-| Routine basal dosage (frequency) | Give basal insulin regularly to patients with hyperglycemia. | Frequency: 1 to 4 doses a day counts as full credit, assessed on days with hyperglycemia up to day 14. |
-| Routine basal dosage (dose) | Start basal insulin at a weight-based dose. | Range: 0.2 to 0.6 units/kg full credit, none at 1.0; 81 kg assumed when no weight is recorded; a home dose is accepted as given. |
+| Routine basal dosage (frequency) | Give basal insulin regularly to patients with hyperglycemia. | How often: a daily basal dose on each day with hyperglycemia, assessed up to day 14. |
+| Routine basal dosage (dose) | Give a weight-based daily basal dose. Patients already on basal insulin at home are exempt: their home dose is accepted as given. | Range, for patients without home basal insulin: 0.2 to 0.6 units/kg full credit, none at 1.0; 81 kg assumed when no weight is recorded. Patients continuing a home basal dose always get full credit, whatever their weight. |
 
 ## Letter text for R1.17 (draft)
 
