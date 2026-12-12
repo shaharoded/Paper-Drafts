@@ -1,0 +1,317 @@
+%File: main.tex
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+\usepackage{ijcai27}
+
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage{xr-hyper}  % before hyperref
+\usepackage[hidelinks]{hyperref}
+\externaldocument{technical-supplement}
+\usepackage[utf8]{inputenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[switch]{lineno}
+
+\linenumbers
+\urlstyle{same}
+
+% natbib-style citation commands mapped onto the IJCAI named style
+\newcommand{\citep}[1]{\cite{#1}}
+\newcommand{\citet}[1]{\citeauthor{#1}~\shortcite{#1}}
+
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.1)
+}
+
+\title{INTERVenE: Temporal-Abstraction-Interval Based Transformers for Short-Horizon Medical Event Prediction}
+\author{Anonymous Submission}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Electronic Health Record (EHR) prediction models in the intensive care unit must learn from sparse and irregular measurements while preserving the clinical meaning of time and supporting transparent decision-making. We present INTERVenE, a family of Transformer architectures whose input is an interval-based, knowledge-based temporal abstraction (KBTA), a token stream of named clinical concepts (states, trends, events, contexts) drawn from a curated medical ontology, rather than an unnamed bin index or a raw measurement triplet. This naming layer is what we ask KBTA to do: it makes the model's per-token attributions resolve to clinical concepts by construction. INTERVenE offers two complementary variants: an autoregressive decoder that generates future abstraction trajectories with a per-step risk readout showing how risk evolves along them, and a bidirectional encoder for single-pass joint risk and time-to-event prediction. On 57,078 MIMIC-IV admissions, INTERVenE-Enc outperformed GRU-D, STraTS, and KarmaLego, reaching a support-weighted AUPRC of 0.672 ($+0.046$ over the strongest neural baseline, with non-overlapping 95\% bootstrap CIs), AUROC of 0.901, and length-of-stay MAE of 44.4\,h. INTERVenE-Ar complements these predictions with generated abstraction trajectories and evolving risk scores, achieving AUROC of 0.854 and AUPRC of 0.588 under the harder generative readout. An alternative-discretization ablation preserved predictive performance, supporting KBTA's role as a clinically named attribution substrate rather than a prerequisite for accuracy.
+\end{abstract}
+
+\section{Introduction}
+
+Short-horizon complication prediction in the intensive care unit (ICU) is challenging because physiological events are embedded in irregular, sparse, and heterogeneous electronic health record streams. Raw observations, such as laboratory measurements, medication administrations, and sporadic interventions, arrive at irregular patient-specific times, and their clinical interpretation often depends on duration, contextual trends, and missingness. Although high-capacity neural models excel on such complex temporal data, their ``black-box'' nature limits clinical trust. This paper asks whether a model that first converts raw observations into \textit{knowledge-based temporal-abstraction} (KBTA) intervals can outperform strong neural and symbolic alternatives while yielding clinically interpretable intermediate representations.
+
+We focus on diabetic ICU admissions in MIMIC-IV \citep{johnson2023mimiciv}. Rather than treating diabetes as a static comorbidity, we recognize that inpatient dysglycemia (blood-glucose disturbances) is a highly dynamic process: rapid fluctuations and persistent trends dictate immediate clinical actions and drive severe downstream complications. Accordingly, our task observes the first 48 hours of each admission and predicts whether six target complications will occur during hours 48--336.
+
+We present INTERVenE, an interval-based Transformer family for temporal EHR data with two variants: \textbf{INTERVenE-Ar}, an autoregressive decoder that forecasts future KBTA abstraction trajectories with token-level risk readouts, and \textbf{INTERVenE-Enc}, a bidirectional encoder for single-pass joint risk and time-to-event prediction. \textbf{INTERVenE-Enc} is probed with sparse transcoders that express token-level attribution scores over named clinical states, trends, and events, while \textbf{INTERVenE-Ar}'s autoregressive decoding provides a direct readout of generated abstraction tokens alongside evolving risk trends. Benchmarked against GRU-D \citep{che2018recurrent}, supervised and self-supervised STraTS \citep{tipirneni2022strats}, and KarmaLego+TPF \citep{moskovitch2015karmalego,sheetrit2019tpf} on 57,078 MIMIC-IV admissions, INTERVenE-Enc reaches a support-weighted AUPRC of 0.672 ($+0.046$ over the strongest neural competitor, with non-overlapping 95\% confidence intervals), while INTERVenE-Ar generates complete admission abstraction trajectories with per-step risk curves and maintains competitive predictive performance. An input-representation ablation demonstrates that KBTA serves as an \emph{interpretability} substrate rather than a predictive prerequisite.
+
+\noindent\textbf{Contributions:}
+\begin{itemize}\setlength{\itemsep}{.1em}
+  \item A KBTA-based interval tokenization framework casting clinical temporal abstractions as a named-concept Transformer vocabulary.
+  \item Two complementary Transformer variants over interval abstractions: INTERVenE-Enc for single-pass risk and time-to-event prediction, and INTERVenE-Ar for autoregressive trajectory generation with per-step risk curves.
+  \item A gradient-decoupled sparse-transcoder attribution pipeline whose token-level scores resolve to named clinical concepts by vocabulary construction.
+  \item Empirical validation on 57{,}078 MIMIC-IV admissions against four baselines with 2{,}000-resample patient-level bootstrap confidence intervals.
+\end{itemize}
+\noindent\textbf{Central thesis:} KBTA provides the interpretability substrate; INTERVenE provides the predictive framework operating over it.
+
+\section{Related Work}
+
+\paragraph{Temporal abstraction and interval mining.}
+Statistical symbolic representations such as SAX discretize segment averages into symbols \citep{lin2003symbolic}. KBTA instead uses declarative, potentially context-sensitive medical knowledge to represent observations as named clinical states, trends, events, and contexts, such as high glucose or a decreasing glucose trend \citep{shahar1997framework}. KarmaLego mines temporal interval patterns, and Temporal Probabilistic Profiles (TPF) summarize them for prediction \citep{moskovitch2015karmalego,sheetrit2019tpf}; together they form our symbolic baseline. Cumulative stay-time representations encode accumulated time in health states for event-time prediction \citep{katsuki2022cumulative}, whereas INTERVenE retains a sequence of interval boundaries.
+
+\paragraph{Deep learning for irregular clinical sequences.}
+GRU-D models missingness and elapsed time through learned decays \citep{che2018recurrent}, while STraTS embeds value--time--variable triplets \citep{tipirneni2022strats}. Other EHR Transformers model longitudinal histories and concept relations \citep{li2020behrt,yang2023transformehr,huang2024heart}. Closest to our work, Multi-TA \citep{sohn2024multi} aggregates measurements into hourly windows of feature-state tokens (e.g., SystolicBP=H), pretrains a BERT on their order and time gaps, and uses it for worst-case data augmentation in septic-shock prediction. INTERVenE does not bucket records: it applies the full KBTA methodology to derive variable-duration intervals of states, trends, events, and contexts, and encodes their duration explicitly through START/END boundary tokens with continuous timestamps, rather than implicitly through repeated hourly tokens. Its hierarchical vocabulary supports multi-outcome risk, time-to-event prediction, trajectory generation, and concept-level attribution.
+
+\paragraph{Explainability in sequential clinical models.}
+KBTA represents clinical states and trends as distinct named tokens, making their temporal meaning explicit in the input vocabulary. Sparse-transcoder attribution \citep{dunefsky2024transcoders} assigns signed scores to these tokens, supporting inspection of model sensitivity in clinical terms.
+
+\section{Cohort and Prediction Task}
+
+The cohort contains 57,078 adult diabetes-related admissions from MIMIC-IV. Admissions exceeding 14 days were excluded. For deaths within 30 days after discharge, the RELEASE token was relabeled DEATH, making the terminal categories mutually exclusive and exhaustive in the retained cohort. We focus on diabetic admissions because they provide dense physiological measurements, a mature KBTA ontology, and six clinically meaningful complications with lab-derived onset times, making the cohort well suited to interval-based modeling. Admissions are split at the patient level into 39,954 training, 8,562 validation, and 8,562 held-out test admissions. All methods use the same patient split, 48-hour observation window, and outcome labels.
+
+All models shared a flat vector of demographics and admission-level descriptors. GRU-D and both STraTS variants used irregularly timed laboratory measurements, medication administrations, and interventions; KarmaLego+TPF and INTERVenE used the KBTA states, trends, events, and contexts produced by Mediator \citep{shahar1997framework}. All models used the same 48-hour cutoff. State and trend labels were based on measurements available at interval onset (Appendix~\ref{app:abstraction-construction}).
+
+The prediction window spans hours 48--336 after admission. Target complications occurring during the initial 48-hour observation window are excluded from the positive label, ensuring models predict future events rather than observations already seen. We predict six binary outcomes: death, kidney complication (AKI), hyperglycemia, severe hyperglycemia, hypoglycemia, and severe hypoglycemia. Clinical thresholds are provided in the Appendix. A continuous length-of-stay target serves as an auxiliary regression objective across all models. AUPRC is the primary evaluation metric because the outcomes are imbalanced; AUROC and best F1 are reported as secondary measures. F1 thresholds were selected on the validation set and applied unchanged to the test set. Support-weighted metrics average per-outcome scores weighted by the number of positive cases.
+
+\section{Methods}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{architecture_diagram.png}
+    \caption{The INTERVenE architecture. Raw clinical sequences are abstracted into KBTA intervals. These intervals are tokenized into a hierarchical vocabulary, enriched with Time2Vec continuous temporal encodings, and processed by either an autoregressive decoder (INTERVenE-Ar) or a bidirectional encoder (INTERVenE-Enc). Temporal Rotary Position Embeddings (RoPE) are applied within the attention layers, while AdaLN-Zero injects static patient context.}
+    \label{fig:architecture}
+\end{figure*}
+
+\subsection{Shared Representation and Backbone}
+
+The core of INTERVenE is a structured alignment of discrete medical knowledge and continuous temporal dynamics. Raw temporal records are mapped to KBTA intervals using the Mediator temporal abstraction engine \citep{shahar1997framework}, which applies a diabetes-specific knowledge base to identify clinically meaningful states, trends, contexts and events.
+
+To represent variable durations, each interval contributes two timestamped tokens: \emph{START} and \emph{END}. Each boundary combines four hierarchical embeddings (Raw Concept, TAK Abstraction Concept, Concept with Value, and Positional Role) within one vector, without adding sequence positions. For example, a high-glucose interval start maps to \emph{GLUCOSE} $\rightarrow$ \emph{GLUCOSE\_STATE} $\rightarrow$ \emph{GLUCOSE\_STATE\_HIGH} $\rightarrow$ \emph{GLUCOSE\_STATE\_HIGH\_START}. Sharing embedding components encourages related representations: \emph{GLUCOSE\_STATE} and \emph{GLUCOSE\_TREND} share the \emph{GLUCOSE} embedding, while the START and END boundaries of the same interval share three of four embedding components. Appendix Figure~\ref{fig:hierarchy-tokenization} illustrates the lookups; learned embedding geometry is shown in Appendix~\ref{app:embedding-geometry}.
+
+To model time, absolute timestamps are anchored to admission and encoded with Time2Vec, which learns linear and periodic temporal components \citep{kazemi2019time2vec}. Unlike standard Transformers, which combine token and positional information through element-wise addition, INTERVenE concatenates the four hierarchical concept embeddings with the Time2Vec representation. The resulting $5d$-dimensional vector is then linearly projected back to the model embedding dimension $d$, preserving concept identity and temporal information as distinct subspaces while allowing the projection layer to learn their interaction. Concretely, each boundary token $c_i$ is represented as
+
+\begin{equation}
+\begin{aligned}
+z_i =\;&
+\Big[
+E_1(c_i^{(1)}) \Vert
+E_2(c_i^{(2)}) \Vert
+E_3(c_i^{(3)}) \Vert\\
+&\qquad E_4(c_i^{(4)}) \Vert
+\phi_{\mathrm{T2V}}(t_i-t_0)
+\Big],\\
+h_i^{(0)} =\;& W z_i + b
+\end{aligned}
+\end{equation}
+
+where $\Vert$ denotes vector concatenation, $E_\ell(c_i^{(\ell)}) \in \mathbb{R}^{d}$ is the embedding of the $\ell$-th hierarchical concept associated with token $i$, and $\phi_{\mathrm{T2V}}(t_i-t_0) \in \mathbb{R}^{d}$ is the Time2Vec encoding of the elapsed time from the admission timestamp $t_0$ to the token timestamp $t_i$. The resulting $5d$-dimensional representation is linearly projected to the model embedding dimension $d$ before entering the Transformer. Temporal rotary position embeddings (RoPE) \citep{su2024roformer} are also applied within the attention layers. Finally, static patient context (e.g., age, sex) is injected directly into each Transformer block through AdaLN-Zero adaptive layer-normalization \citep{peebles2023adaln0}. The raw context attributes are linearly projected to $d_\text{model}$ before entering AdaLN-Zero; this projected vector acts as a global bias to shift the entire event manifold into a patient-specific subspace, utilizing context-dropout during training to regularize the shared latent space.
+
+Training batches group sequences of similar length to reduce padding, with each batch padded to its longest sequence and no fixed token-count cutoff. The encoder processes the observation sequence jointly; autoregressive decoding retains attention history and updates explicit open-interval state.
+
+The embedder, temporal-RoPE attention, and AdaLN-Zero conditioning over SwiGLU blocks form the shared backbone. The variants differ only in attention mask (causal for INTERVenE-Ar, bidirectional for INTERVenE-Enc) and Phase-2/3 objectives; both use the same three-phase schedule. \textbf{Phase 1 (representation)} trains the embedder with a temporal next-token objective: multi-hot BCE over events in a short future window, plus a time-delta regression auxiliary,
+\begin{equation}
+\mathcal{L}_1 = \mathrm{BCE}_{\text{win}}\big(\hat{y}, y\big) + \lambda_{\Delta t}\,\mathrm{MSE}\big(\widehat{\Delta t}, \Delta t\big)
+\end{equation}
+The $\Delta t$ term is held behind a BCE-only warmup and unlocked once the main signal is meaningful; its weight $\lambda_{\Delta t}$ is then calibrated once from the loss ratio at unlock and capped at a fixed fraction of the BCE so it never dominates. This phase isolates a patient-aware event representation before the deeper sequence model is trained on top of it.
+
+\subsection{INTERVenE-Ar (Autoregressive Decoder)}
+
+INTERVenE-Ar applies a causal mask and is trained to generate full abstraction trajectories while reading a risk curve at every generated step.
+
+\textbf{Phase 2 (causal pretraining).} The backbone is pretrained with a legality-masked multi-hot next-token BCE under teacher forcing, with clinically illegal continuations removed from the target (e.g., opening a \texttt{GLUCOSE\_STATE\_NORMAL} while \texttt{GLUCOSE\_STATE\_HIGH} is still active; rules in Appendix~\ref{app:legality-masking}). In irregular clinical sequences, token adjacency does not reflect elapsed time, and events sharing a timestamp have an arbitrary order. We therefore use time-decayed targets over future occurrences across the full vocabulary, emphasizing nearer events and providing anticipatory supervision beyond the next token, particularly for sparse terminal events. For each query position $t$ and token class $v$, the soft target is
+
+\begin{equation}
+  \tilde{y}_v(t) = \begin{cases}
+    \exp(-\Delta t_{tv}/\tau_v), & 0<\Delta t_{tv}\le H,\\
+    0, & \text{otherwise},
+  \end{cases}
+\end{equation}
+
+where $\Delta t_{tv}$ is the gap to the nearest strictly future occurrence of $v$ ($\infty$ if absent), $H$ is the look-ahead horizon, and $\tau_v$ is a class-specific decay constant. Appendix Table~\ref{tab:abl-ar-all} compares against a near-next-token reference ($\tau=0.5$\,h). Terminal-token decay constants are fixed; outcome-class constants remain learnable (settings in Appendix~\ref{app:implementation}). The outcome head is trained through pairwise ranking of positions with versus without an outcome within $H_{\text{out}}$, as determined by the temporal outcome targets. The combined objective is
+\begin{equation}
+\begin{aligned}
+\mathcal{L}_{\mathrm{Ar},2} ={}& \mathcal{L}_{\mathrm{token}}
++ \lambda_{\mathrm{CE}}\mathcal{L}_{\mathrm{setCE}}
++ \lambda_{\Delta t}\mathcal{L}_{\mathrm{time}}\\
+&+ \lambda_{\mathrm{ttt}}\mathcal{L}_{\mathrm{ttt}}
++ \lambda_{\mathrm{rank}}\mathcal{L}_{\mathrm{rank}}.
+\end{aligned}
+\end{equation}
+Here, $\mathcal{L}_{\mathrm{token}}$ is legality-masked, focal-weighted BCE on temporal soft targets. Set cross-entropy concentrates probability on legal target tokens; the timing auxiliary combines a binary time-advance gate with next-timestamp regression; and the time-to-terminal auxiliary regresses $\log(1+\delta_i)$, where $\delta_i$ is hours to the next terminal event. These three auxiliaries activate after token-only warmup, followed by outcome ranking when validation loss plateaus. Weights are calibrated once relative to the token loss; precise definitions and scheduling appear in Appendix~\ref{app:ar-phase2-loss}. Curriculum-by-masking (CBM) atomically corrupts linked START/END pairs on the input side to improve tolerance to corrupted context.
+
+\textbf{Phase 3 (risk-head alignment).} Phase 3 fine-tunes the risk head under teacher forcing on natural-distribution batches using outcome BCE on time-decayed soft targets together with pairwise ranking, with a reduced backbone learning rate and per-outcome positive weighting to compensate class imbalance. A patient-level attention pool auxiliary trains in parallel: a learnable query per outcome attends over the backbone hidden states to produce a patient-level BCE signal, calibrated once after the first epoch. This phase gave the largest single lift in our ablation (Appendix Table~\ref{tab:abl-ar-all}).
+
+\textbf{Inference.} The decoder is seeded with the observation window and generates a free-running trajectory, reading the risk head at each step to produce a per-complication probability curve over time. A \texttt{ttt}-driven \emph{inference gate} uses the model's own time-to-terminal estimate to halt generation, re-calibrating trajectory length post hoc with no retraining. Patients that reach the length cap receive a forced terminal token (DEATH or RELEASE by highest logit), clamped to the generation horizon.
+
+\subsection{INTERVenE-Enc (Bidirectional Encoder)}
+
+INTERVenE-Enc replaces the causal mask with full bidirectional attention, trading trajectory generation for a faster, single-pass discriminative read-out.
+
+\textbf{Phase 2 (masked pretraining).} The backbone is pretrained with masked language modeling using \emph{atomic-interval masking}: roughly 15\% of eligible positions are selected, and linked interval START/END pairs are masked jointly with dedicated \texttt{[MASK\_INTERVAL\_*]} tokens: masking boundaries independently would allow the model to infer a masked boundary from its visible partner, reducing the task to near-trivial position lookup rather than genuine context reconstruction. The combined objective is
+\begin{equation}
+\mathcal{L}_{\mathrm{Enc},2}
+= \mathcal{L}_{\mathrm{MLM}}
++ \lambda_{\mathrm{pos}}\mathcal{L}_{\mathrm{pos}}
++ \lambda_{\mathrm{local}}\mathcal{L}_{\mathrm{local}}.
+\end{equation}
+Here, $\mathcal{L}_{\mathrm{MLM}}$ is full-vocabulary cross-entropy at masked positions. The temporal auxiliaries are MSE losses: $\mathcal{L}_{\mathrm{pos}}$ predicts normalized time-since-admission at non-padding positions, while $\mathcal{L}_{\mathrm{local}}$ predicts the normalized gap to the nearest eligible unmasked event at masked positions, encouraging temporal placement to remain recoverable when concept identity is hidden. Auxiliary weights are zero during initial MLM-only training and subsequently calibrated relative to the main loss; target definitions and scheduling details appear in Appendix~\ref{app:enc-phase2-loss}.
+
+\textbf{Phase 3 (joint risk and time).} A task module attaches a per-outcome attention pool (the same mechanism as the Ar pool head) feeding a shared MLP and two heads, optimized jointly:
+\begin{equation}
+\mathcal{L}_{\mathrm{Enc},3} = \mathrm{BCE}_{w}(\text{risk}) + \lambda_{\text{time}}\mathrm{MSE}(\text{time})
+\end{equation}
+The risk term is a multi-label BCE over the scored outcomes (RELEASE dropped and reported separately as length-of-stay) with per-outcome positive weighting from training prevalence; the time term is a per-outcome MSE in $z$-normalized hours over positive patients only, regressing hours to first occurrence, with the RELEASE slot trained on patients released within the horizon so it doubles as a length-of-stay predictor. The balance weight $\lambda_{\text{time}}{=}0.1$ is the encoder's single dominant lever: shifting toward the risk-dominant regime lifts AUPRC substantially while remaining robust at full-data scale (Appendix Table~\ref{tab:abl-enc-all}). The backbone again runs at a small fraction of the head learning rate.
+
+\textbf{Inference.} A single bidirectional pass yields, per (patient, outcome), a risk probability $P = \sigma(\cdot)$ from the risk head and a time estimate $T = \mathrm{softplus}(\cdot)$ from the time head, with $P_{\text{RELEASE}} = 1 - P(\text{DEATH})$. No trajectory generation or terminal forcing is required, giving markedly lower latency than INTERVenE-Ar.
+
+\subsection{Interpretability via Sparse Transcoders}
+
+Operating on a KBTA vocabulary provides named clinical units for attribution. Sparse transcoders provide a feature basis for probing MLP hidden states beyond attention maps. We probed a trained INTERVenE-Enc with sparse transcoders \citep{dunefsky2024transcoders}. For each encoder block $L$ we fitted a JumpReLU transcoder \citep{rajamanoharan2024jumping} that encodes the block's MLP input $x_L$ (the post-normalisation, pre-MLP activation) into a sparse feature code $f_L$, and reconstructs the MLP output $\hat{y}_L$ from $f_L$ under a reconstruction + L0 objective, reaching high per-layer reconstruction (R$^2\approx 0.97$) with a sparse per-token code. Crucially, the transcoder is never substituted into the network. Instead we attach it via a \emph{gradient-decoupled hook}: the hook injects
+\begin{equation}
+y^{\mathrm{used}}_L = y^{\mathrm{true}}_L + \big(\hat{y}_L - \mathrm{sg}(\hat{y}_L)\big)
+\label{eq:gd-hook}
+\end{equation}
+where $\mathrm{sg}(\cdot)$ denotes stop-gradient. The added term is numerically zero, so the forward pass is bit-exact to the deployed model; but autograd retains a live path from the risk logit through $\hat{y}_L$ to $f_L$, enabling attribution without altering model behavior. The transcoder supplies a sparse feature basis for attribution; clinical names come from the input vocabulary. The signed attribution score for input token $t$ to outcome $k$ is the layer-summed, first-order input$\times$gradient attribution
+\begin{equation}
+\mathrm{contrib}_t^{(k)} \;=\; \sum_{L=1}^{N_{\mathrm{layers}}}\,\sum_{j=1}^{d_{\mathrm{feat}}} f_L(t,j)\;\frac{\partial\,\mathrm{risk}_k}{\partial f_L(t,j)},
+\label{eq:contrib}
+\end{equation}
+aggregated by token across patients. Equation~\eqref{eq:contrib} summarizes local sensitivity through the transcoder paths. These scores describe the fitted model rather than patient physiology and do not provide a complete account of an individual prediction. Because every input token is a KBTA abstraction, each $\mathrm{contrib}_t^{(k)}$ resolves to a named clinical concept (a state, trend, or event) rather than a raw numerical artifact.
+
+
+\subsection{Baselines}
+
+We benchmarked against four baselines spanning the principal modeling paradigms for irregular clinical sequences. \textbf{GRU-D} \citep{che2018recurrent} augments a gated recurrent network with learned exponential decays that model elapsed time between observations and the effects of missing data, providing the canonical recurrent approach to irregular clinical sampling. \textbf{STraTS} \citep{tipirneni2022strats} represents each observation as a (concept, time, value) triplet, embedding continuous values and timestamps before processing the resulting set with a Transformer. We evaluated both its self-supervised variant (forecasting pretraining followed by supervised fine-tuning) and a supervised-only variant trained from scratch, both at the authors' published architecture and recommended settings, as pretraining did not consistently improve performance on this cohort. \textbf{KarmaLego+TPF} is the only baseline that operates on the same KBTA representation as INTERVenE. KarmaLego \citep{moskovitch2015karmalego} mines frequent Allen-style temporal interval relation patterns (TIRPs) from the interval sequences; we mined patterns on the training split using a class-balanced discovery subset, a reduced three-relation set, 1-minute tolerance, 4-hour maximum gap, and minimum vertical support of 0.20. Temporal Probabilistic Profiles (TPF) \citep{sheetrit2019tpf} summarize each patient by per-pattern count and duration statistics. Features were selected using $\chi^2$/BH-FDR ($q<0.05$), and $\ell_2$-regularized logistic regression classifiers were tuned by grid search on the validation split.
+
+All baselines were re-implemented, trained, and selected using the shared patient-level split, observation window, static context, and validation-based model selection. The comparisons address two axes: KarmaLego+TPF versus INTERVenE-Enc compares symbolic pattern mining with Transformer modeling on the same KBTA interval stream; GRU-D and both STraTS variants versus INTERVenE-Enc compares raw-input neural pipelines with an abstraction-based neural pipeline. The latter jointly varies representation and architecture, including model capacity. GRU-D uses measurement sequences with missingness and elapsed-time inputs, while STraTS uses value--time--variable triplets. Both were evaluated with their native raw-measurement inputs; adapting them to interval tokens would constitute a separate baseline configuration.
+
+\section{Results}
+
+Table~\ref{tab:headline} summarizes support-weighted headline metrics and Table~\ref{tab:per-outcome} reports the per-outcome breakdown. All methods share the same train/validation/test split and evaluation protocol, with statistical significance assessed by non-overlapping 95\% patient-level bootstrap confidence intervals (2,000 resamples). INTERVenE-Ar is reported for completeness under its generative rollout scoring contract rather than as a like-for-like discriminative baseline.
+
+\begin{table}[t]
+  
+  \centering
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{lccccc}
+    \toprule
+    Method & Params & AUPRC$_w$ (\%) & AUROC$_w$ (\%) & F1$_w$ (\%) & LoS (h) \\
+    \midrule
+    KarmaLego+TPF   & 25.6k\,feat. & $59.1{\pm}1.2$ & $85.4{\pm}0.5$ & $57.0{\pm}1.0$ & $100.1{\pm}3.4$ \\
+    GRU-D           & 47.9k        & $62.1{\pm}1.4$ & $89.0{\pm}0.5$ & $60.2{\pm}1.1$ & $47.9{\pm}0.8$ \\
+    STraTS (pre+ft) & 92.7k        & $61.0{\pm}1.4$ & $89.0{\pm}0.5$ & $59.5{\pm}1.1$ & $48.6{\pm}0.9$ \\
+    ss-STraTS       & 86.5k        & $62.7{\pm}1.4$ & $89.5{\pm}0.5$ & $60.8{\pm}1.1$ & $48.5{\pm}0.9$ \\
+    INTERVenE-Ar    & 1.77M        & $58.8{\pm}1.3$ & $85.4{\pm}0.7$ & $57.2{\pm}1.1$ & $65.1{\pm}1.1$ \\
+    \textbf{INTERVenE-Enc} & 1.85M  & $\mathbf{67.2{\pm}1.2}$ & $\mathbf{90.1{\pm}0.5}$ & $\mathbf{63.1{\pm}1.1}$ & $\mathbf{44.4{\pm}0.9}$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+
+  \smallskip
+  \footnotesize INTERVenE-Ar is evaluated from a free-running autoregressive rollout; LoS MAE is read from the terminal generated state. Its headline metrics therefore reflect a generative rollout rather than the single-pass discriminative evaluation used by the other models and are reported for completeness rather than as a like-for-like comparison. The locked Ar configuration is detailed in Appendix Table~\ref{tab:abl-ar-all}.
+  \caption{Headline patient-level performance on the MIMIC-IV diabetic cohort, support-weighted across the six outcomes. AUPRC$_w$ is the primary evaluation metric; AUROC$_w$ and F1$_w$ summarize discrimination; LoS is length-of-stay MAE (hours). Parameter counts correspond to the deployed models; for KarmaLego, the budget is the number of selected sparse TIRP features. Bold indicates the best result in each column.}
+  \label{tab:headline}
+\end{table}
+
+\begin{table*}[t]
+  
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{llcccccc}
+    \toprule
+    Method & Metric & KIDNEY & Hyperglyc. & Sev.\ Hyper. & Hypoglyc. & Sev.\ Hypo. & DEATH \\
+           & \emph{prev.}        & 9.3\%  & 26.4\% & 12.6\% & 5.8\%  & 2.7\%  & 12.9\% \\
+           & \emph{base MAE (h)} & 28.8   & 26.6   & 33.2   & 42.6   & 45.3   & 136.9 \\
+    \midrule
+    \multirow{3}{*}{KarmaLego + TPF}
+      & AUPRC (\%) & $70.4 \pm 2.9$ & $77.6 \pm 1.4$ & $52.1 \pm 2.9$ & $21.1 \pm 3.1$ & $8.1 \pm 2.1$ & $47.7 \pm 2.9$ \\
+      & AUROC (\%) & $91.0 \pm 1.2$ & $88.4 \pm 0.7$ & $84.7 \pm 1.2$ & $75.4 \pm 2.1$ & $73.4 \pm 3.0$ & $82.7 \pm 1.2$ \\
+      & Best-F1 (\%) & $67.4 \pm 2.5$ & $69.5 \pm 1.4$ & $53.2 \pm 2.1$ & $28.0 \pm 3.1$ & $15.5 \pm 2.9$ & $49.2 \pm 2.2$ \\
+    \midrule
+    \multirow{3}{*}{GRU-D}
+      & AUPRC (\%) & $72.9 \pm 2.9$ & $77.8 \pm 1.8$ & $55.9 \pm 3.2$ & $24.9 \pm 3.6$ & $12.8 \pm 3.2$ & $55.3 \pm 3.3$ \\
+      & AUROC (\%) & $92.1 \pm 1.1$ & $89.9 \pm 0.7$ & $88.9 \pm 1.0$ & $81.7 \pm 1.8$ & $82.6 \pm 2.4$ & $\mathbf{89.6 \pm 1.0}$ \\
+      & Best-F1 (\%) & $67.8 \pm 2.7$ & $71.8 \pm 1.5$ & $58.2 \pm 2.2$ & $31.0 \pm 3.2$ & $21.8 \pm 4.4$ & $54.2 \pm 2.5$ \\
+    \midrule
+    \multirow{3}{*}{STraTS (pre+ft)}
+      & AUPRC (\%) & $70.8 \pm 3.2$ & $76.8 \pm 1.8$ & $54.4 \pm 3.3$ & $28.2 \pm 4.0$ & $\mathbf{15.0 \pm 4.0}$ & $52.2 \pm 3.5$ \\
+      & AUROC (\%) & $91.7 \pm 1.1$ & $89.6 \pm 0.7$ & $88.8 \pm 1.0$ & $84.6 \pm 1.5$ & $\mathbf{83.9 \pm 2.4}$ & $88.8 \pm 1.0$ \\
+      & Best-F1 (\%) & $67.2 \pm 2.7$ & $71.0 \pm 1.4$ & $56.1 \pm 2.2$ & $33.6 \pm 3.2$ & $\mathbf{24.5 \pm 4.7}$ & $52.9 \pm 2.6$ \\
+    \midrule
+    \multirow{3}{*}{ss-STraTS}
+      & AUPRC (\%) & $72.6 \pm 3.2$ & $78.2 \pm 1.7$ & $56.6 \pm 3.1$ & $26.7 \pm 3.6$ & $12.3 \pm 2.8$ & $56.3 \pm 3.3$ \\
+      & AUROC (\%) & $92.5 \pm 1.1$ & $90.2 \pm 0.7$ & $89.2 \pm 0.9$ & $\mathbf{84.7 \pm 1.5}$ & $83.3 \pm 2.5$ & $89.5 \pm 1.0$ \\
+      & Best-F1 (\%) & $69.5 \pm 2.6$ & $71.8 \pm 1.4$ & $57.5 \pm 2.2$ & $33.6 \pm 3.1$ & $23.0 \pm 4.0$ & $55.3 \pm 2.6$ \\
+    \midrule
+    \multirow{4}{*}{INTERVenE-Ar}
+      & AUPRC (\%) & $70.1 \pm 3.5$ & $77.2 \pm 1.7$ & $58.8 \pm 3.2$ & $27.4 \pm 4.0$ & $12.0 \pm 3.3$ & $36.8 \pm 2.9$ \\
+      & AUROC (\%) & $90.6 \pm 1.4$ & $88.4 \pm 0.9$ & $88.4 \pm 1.1$ & $81.4 \pm 2.0$ & $80.4 \pm 2.8$ & $75.2 \pm 1.5$ \\
+      & Best-F1 (\%) & $69.5 \pm 2.7$ & $70.2 \pm 1.4$ & $57.6 \pm 2.4$ & $\mathbf{36.5 \pm 3.3}$ & $19.6 \pm 3.8$ & $38.3 \pm 2.3$ \\
+      & MAE (h) & $28.0 \pm 3.0$    & $30.6 \pm 1.7$    & $41.4 \pm 2.9$    & $50.6 \pm 4.4$    & $60.4 \pm 7.5$    & $159.6 \pm 10.2$ \\
+    \midrule
+    \multirow{4}{*}{\textbf{INTERVenE-Enc}}
+      & AUPRC (\%) & $\mathbf{79.0 \pm 2.8}$ & $\mathbf{81.8 \pm 1.4}$ & $\mathbf{62.9 \pm 3.2}$ & $\mathbf{30.8 \pm 4.2}$ & $14.4 \pm 3.6$ & $\mathbf{60.5 \pm 3.0}$ \\
+      & AUROC (\%) & $\mathbf{94.4 \pm 0.9}$ & $\mathbf{91.1 \pm 0.7}$ & $\mathbf{90.1 \pm 1.0}$ & $84.0 \pm 1.7$ & $\mathbf{83.9 \pm 2.4}$ & $88.8 \pm 1.0$ \\
+      & Best-F1 (\%) & $\mathbf{73.7 \pm 2.5}$ & $\mathbf{73.3 \pm 1.4}$ & $\mathbf{60.3 \pm 2.4}$ & $36.3 \pm 3.5$ & $23.4 \pm 4.2$ & $\mathbf{57.6 \pm 2.3}$ \\
+      & MAE (h) & $18.4 \pm 2.4$    & $18.5 \pm 1.1$    & $25.7 \pm 2.0$    & $34.1 \pm 3.1$    & $38.8 \pm 4.7$    & $123.0 \pm 8.1$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+
+  \smallskip
+  \footnotesize Time MAEs are reported only for the INTERVenE variants because the baselines lack per-outcome time heads. INTERVenE-Ar's MAE corresponds to the peak predicted probability along the generated trajectory matched to the nearest ground-truth event.
+  \caption{Per-outcome AUPRC, AUROC, Best-F1, and time-head MAE. Header rows report the positive prevalence (\emph{prev.}, the AUPRC random baseline) and the median-time baseline MAE (\emph{base MAE}). Bold indicates the best value for each (outcome, metric) pair; MAE is reported only for the INTERVenE variants.}
+  \label{tab:per-outcome}
+\end{table*}
+
+INTERVenE-Enc achieves the strongest overall performance, improving the primary metric to a support-weighted AUPRC of $0.672$ ($+0.046$ over the strongest neural baseline, ss-STraTS, and $+0.081$ over KarmaLego; non-overlapping 95\% CIs). It also achieves the best AUROC$_w$, Best-F1$_w$, and LoS MAE, making it the strongest single-pass discriminative model in the comparison. INTERVenE-Ar attains competitive performance despite the substantially harder generative evaluation protocol, in which predictions are scored only after a full autoregressive rollout. Its strongest performance is observed on the dysglycemia outcomes (Appendix Fig.~\ref{fig:ar-trajectory}), while DEATH remains challenging because of the long prediction horizon and sparse terminal events.
+
+Per-outcome (Table~\ref{tab:per-outcome}), INTERVenE-Enc achieves the highest AUPRC on five of the six outcomes, with the largest improvements for KIDNEY ($0.790$ vs.\ $0.726$) and DEATH ($0.605$ vs.\ $0.563$). STraTS has the highest AUPRC point estimate for the rarest outcome (SEVERE HYPOGLYCEMIA; $2.7$\% prevalence), with overlapping 95\% CIs between STraTS and INTERVenE-Enc. INTERVenE-Enc consistently outperforms the median-time baseline in event-time prediction, reducing MAE by $6.5$--$13.9$\,h across all six outcomes.
+
+\paragraph{Calibration.}
+Both variants support per-outcome temperature scaling, fitted on the validation split and applied unchanged to the held-out test set. INTERVenE-Enc is well calibrated as emitted (support-weighted ECE $0.016$), with only a small improvement after scaling ($0.013$; Appendix Table~\ref{tab:calibration}). INTERVenE-Ar exhibits higher calibration error under its peak-detector readout ($\approx4$--$12\%$ ECE), but temperature scaling substantially improves the prevalent outcomes (e.g., DEATH: $0.050 \rightarrow 0.011$; Appendix Table~\ref{tab:ar-calibration}).
+
+\paragraph{Interpretability.}
+Our exploratory analysis aggregates per-token DEATH attributions across 300 test patients (Figure~\ref{fig:xai}); the complete six-outcome panel is provided in Appendix Figure~\ref{fig:xai-all}. Positive attribution is dominated by \emph{severe hypoalbuminemia}, a well-established mortality marker, followed by elevation of amino-transferase (liver stress) and increasing bicarbonate (acid--base decompensation). Negative attribution highlights recovery-associated concepts, including a decreasing trend of aspartate-aminotransferase and a subcutaneous basal-insulin treatment state, illustrating that attribution distinguishes clinical states from directional trends. The KBTA vocabulary makes these signed scores clinically legible by distinguishing named states and trends. Similar clinically coherent patterns are observed across all six outcomes (Appendix Figure~\ref{fig:xai-all}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{xai_death.png}
+  \caption{Per-token DEATH attribution scores from gradient-decoupled sparse-transcoder attribution, averaged over 300 test patients. Red and blue denote positive and negative attribution scores, respectively. Full six-outcome panel in Appendix Fig.~\ref{fig:xai-all}.}
+  \label{fig:xai}
+\end{figure}
+
+\section{Discussion}
+
+These results support two complementary conclusions. First, parameter count alone did not account for the gain. A 0.46M-parameter encoder also exceeded ss-STraTS (AUPRC$_w$ $0.646$ vs.\ $0.627$; Appendix Table~\ref{tab:abl-enc-capacity}), and in a separate multi-site inpatient cohort (anonymized manuscript under review, provided as supplementary material), widening ss-STraTS from 91k to 1.83M parameters under fixed training settings lowered weighted AUPRC from $0.475$ to $0.395$. Interval persistence also mattered: collapsing all KBTA intervals to a 1-second duration lowered weighted AUPRC from $0.672$ to $0.593$ and raised LoS MAE by $7.4$\,h (Appendix Table~\ref{tab:abl-enc-all}). Second, KBTA's predictive contribution appears setting-dependent. Here, $\sigma$-based bins matched KBTA in discrimination, so the architecture runs without a knowledge base and can be applied where none exists; in the inpatient cohort, clinical intervals improved weighted AUPRC by $0.060$ over SAX intervals in the same encoder. What KBTA contributes in every setting is the named vocabulary through which attribution scores resolve to clinical concepts.
+
+The representation helps most where the clinical target is itself an abstraction: severe dysglycemia outcomes are defined by threshold-crossing states and their durations, so the input injects the clinical definition directly into the model. The gain extends to DEATH (AUPRC $0.605$ vs.\ ss-STraTS $0.563$) and length-of-stay ($44.4$\,h vs.\ $\sim$$48$\,h), outcomes not defined by any single KBTA threshold: here the model appears to recognize combinations of abstracted states, including hypoalbuminemia, organ-stress trends, and acid-base shifts, that collectively signal physiological deterioration, consistent with the clinically coherent DEATH drivers in Figure~\ref{fig:xai}.
+
+Finally, the two variants are complementary rather than redundant. \textbf{INTERVenE-Enc} is designed as the production predictor, providing the strongest single-pass accuracy with low-latency inference. \textbf{INTERVenE-Ar} instead prioritizes interpretability, generating complete abstraction trajectories with per-step risk curves that show how risk evolves along a generated admission. This distinction is reflected in deployment characteristics: INTERVenE-Enc processes patients in $3.3$\,ms each on a single RTX A5000 (batch size 16; $302$ patients/s, allowing the full 8{,}562-patient test set to be evaluated in under 30\,seconds), whereas INTERVenE-Ar requires $255$\,ms per patient ($3.9$ patients/s; CPU inference is impractical), yielding an approximately $77\times$ latency difference and two distinct deployment niches.
+
+\section{Limitations}
+
+The central limitation is intrinsic to the representation. The KBTA layer is only as expressive as its underlying temporal abstraction knowledge (TAK) base: concepts without an explicit abstraction rule receive no symbolic temporal abstractions from Mediator and are therefore absent from INTERVenE's symbolic temporal input. Consequently, extending INTERVenE to new diseases, patient populations, or healthcare settings requires constructing a new domain-specific TAK knowledge base rather than simply retraining on new labels. This is an expert-driven process involving the selection of relevant clinical variables and the definition of abstraction rules, making adaptation substantially more labor-intensive than for end-to-end models trained directly on raw observations. The diabetes knowledge base used here comprises 159 TAK abstraction definitions yielding a vocabulary of 506 named clinical concepts.
+
+A related limitation is granularity. Rule-based abstractions intentionally collapse clinically equivalent values into the same concept; for example, glucose measurements of 260\,mg/dL and 300\,mg/dL both map to the \emph{severe-hyperglycemia} state.
+
+Appendix~\ref{app:threshold-proximity} reports threshold proximity and sampled state/trend stability under controlled value perturbations and random observation removal. Beyond the representation, this study evaluates a single MIMIC-IV cohort. In a separate study across six general hospitals in another health system (supplementary material), the same encoder with the same diabetes knowledge base mapped to local codes (the concept count varies with the data each cohort records), fitted in that cohort, outperformed ss-STraTS at every daily cutoff and retained discrimination on each hospital held out from training (weighted AUROC 0.725--0.828). Subgroup fairness and attribution robustness across random initializations remain future work. Finally, we report patient-level bootstrap confidence intervals rather than multi-seed variance: full training takes approximately 8--12 hours for INTERVenE-Enc and more than 24 hours for INTERVenE-Ar on a single RTX A5000, making multi-seed sweeps prohibitively expensive.
+
+\section{Conclusion}
+
+We presented INTERVenE, a Transformer family for temporal EHR modeling over knowledge-based temporal abstractions. INTERVenE-Enc achieves the strongest predictive performance on the MIMIC-IV diabetic cohort while providing clinically legible, token-level sensitivity scores through gradient-decoupled sparse-transcoder attribution. INTERVenE-Ar complements it with autoregressive abstraction trajectories and per-step risk curves, enabling temporal inspection of how clinical evidence accumulates over an admission. Together, these results demonstrate that competitive predictive performance and attribution over named clinical concepts can be combined within a single neuro-symbolic framework.
+
+\paragraph{Data and code availability.}
+Source code for INTERVenE, all baselines, and the MIMIC-IV cohort pipeline is included in the supplement; a public repository will be released upon acceptance. Both INTERVenE variants train on a single GPU, while KarmaLego runs CPU-only. Hardware and software details appear in Appendix~\ref{app:implementation}. The pipeline fits within 25\,GB on disk. An anonymized copy of the inpatient study is included in the supplementary material.
+
+\bibliographystyle{named}
+\bibliography{bib}
+
+
+\end{document}
