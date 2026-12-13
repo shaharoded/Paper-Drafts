@@ -175,10 +175,10 @@ Differences are for a day-K score of 1 vs 0, with 95% CIs clustered by person.
 
 **New figures from the new analyses (draft).** Each result we lead with should have a picture.
 
-- **Within-admission figure (draft ready, `figures/within_admission_glucose.pdf`).** For each glucose measure, the gray point compares different patients and the blue point compares the same admission day by day. The gray points sit on the "worse" side, the blue points on the "better" side for high glucose, and both show more lows. This one picture explains the whole revision story. Once F and G are back, it can gain a panel for readings in range and for Mediator events.
+- **Within-admission figure.** A draft from cell E is in `figures/within_admission_glucose.pdf`: full vs no adherence on day K, same admission. The final version should show *more adherence, more balance* across the whole scale, not only full vs none. Cell I estimates next-day glucose for each band of day-K adherence (0, up to 0.25, 0.5, 0.75, below 1, and 1) against zero adherence in the same admission. If the bands step down steadily, the figure becomes a dose-response curve.
 - **Mortality falsification figure (after H).** A forest plot of mortality ORs: the diabetes score next to the unrelated care processes (potassium, hemoglobin, albumin), for each group.
 
 **To decide.**
 
-1. Do the two new figures go in the main text (Figures 5 and 6), keeping Figures 3 and 4 as they are?
-2. Is the main-text figure limit a problem? If so, which figure moves to the supplement?
+1. Proposal: the within-admission (dose-response) figure replaces Figure 4 (recurring components). Figure 4's message, that a component's direction differs across outcomes, is what comparing different patients produced, and the new figure answers it. Figure 4 moves to the supplement with one sentence kept in Results. Figure 3 (mortality importance) stays.
+2. Does the mortality falsification figure go in the main text or the supplement?

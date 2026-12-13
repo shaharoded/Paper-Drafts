@@ -58,8 +58,7 @@ for ax, (title, outcomes, xlabel) in zip(axes, PANELS):
     for key, name in outcomes:
         for day in ('K+1', 'K+2'):
             r = e.loc[e.outcome.eq(key) & e.day.eq(day)].iloc[0]
-            for col, colour, dy, lab in (('adjusted_full_vs_none', ACROSS, 0.17, 'Comparing different patients'),
-                                         ('within_admission_full_vs_none', WITHIN, -0.17, 'Same admission, day by day')):
+            for col, colour, dy, lab in (('within_admission_full_vs_none', WITHIN, 0, 'Same admission, day by day'),):
                 est, lo, hi = parse_ci(r[col])
                 ax.errorbar(est, y + dy, xerr=[[est - lo], [hi - est]], fmt='o', color=colour, ms=5,
                             elinewidth=1.4, capsize=0, label=lab)
@@ -80,10 +79,7 @@ for ax, (title, outcomes, xlabel) in zip(axes, PANELS):
     ax.set_title(title)
     ax.tick_params(axis='y', length=0)
     ax.spines['left'].set_visible(False)
-handles, labs = axes[0].get_legend_handles_labels()
-seen = dict(zip(labs, handles))
-fig.legend(seen.values(), seen.keys(), loc='lower center', ncol=2, frameon=False, fontsize=9, bbox_to_anchor=(0.5, -0.02))
-fig.tight_layout(rect=(0, 0.07, 1, 1))
+fig.tight_layout()
 OUT.mkdir(exist_ok=True)
 for ext in ('png', 'pdf'):
     path = OUT / f'within_admission_glucose.{ext}'
