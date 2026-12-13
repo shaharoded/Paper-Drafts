@@ -108,9 +108,34 @@ Adjusted risk ratio per 0.1 points of the score: 1.01 to 1.02 for hyperglycemia,
 2. **The outcome counts new events only.** A hyperglycemia event that starts on day K and continues into day K+1 is not counted on day K+1. Day K+1 events are therefore partly "a new event started", not "glucose was still high". That may be why the partial band looks worst.
 3. **The hypoglycemia rise is believable.** More insulin, more lows. It matches Topic 3.
 
-**Proposed rerun on glucose values.** Replace the event outcomes with the raw readings on day K+1 and K+2: mean glucose, highest glucose, share of readings ≥180, and any reading ≤70. Compare days within the same admission, so each patient serves as their own control. Adjust for day K's full glucose profile (mean, highest, share ≥180, number of tests), not only its highest value. This removes problem 2 and reduces problem 1, though it can't remove it entirely. This is cell E of Mediator's `analysis/revision/Coauthor_supporting_analyses.ipynb`, being run now.
+**Rerun on glucose values (cell E).** We replaced the event outcomes with the raw readings on day K+1 and K+2: mean glucose, highest glucose, share of readings ≥180, and any reading ≤70. Each comparison holds day K's glucose fixed: its mean, highest value, share ≥180, any low, number of tests and day number. It is run two ways:
+
+- **Across patients:** a full-adherence day compared with a zero-adherence day in any patient.
+- **Within the same admission:** each patient's full-adherence days compared with their own other days, so each patient serves as their own control.
+
+**Within the same admission, full adherence goes with lower glucose the next day, and with more lows.** Across patients it still looks backwards.
+
+| Early-hyperglycemia group (113,809 day pairs, 35,096 admissions), day K+1 | Across patients | Within admission |
+|---|---|---|
+| Mean glucose | +7.3 mg/dL (+6.1, +8.4) | **−12.3 mg/dL (−14.0, −10.7)** |
+| Highest glucose | +22.6 mg/dL (+20.8, +24.4) | **−11.5 mg/dL (−13.8, −9.2)** |
+| Readings ≥180 | +4.1 points (+3.5, +4.8) | **−5.6 points (−6.6, −4.6)** |
+| Any reading ≤70 | +2.5 points (+2.0, +3.0) | +1.8 points (+1.0, +2.6) |
+
+Differences are for a day-K score of 1 vs 0, with 95% CIs clustered by person.
+
+- **Day K+2:** same pattern, a little weaker. Within admission, mean glucose is −9.0 mg/dL (−10.9, −7.1), readings ≥180 are −3.7 points, and lows are +2.7 points.
+- **The group without early hyperglycemia** (about 1,400 admissions) points the same way. Within admission, mean glucose at K+1 is −9.4 mg/dL (−17.9, −0.9). Its other intervals include zero.
+- **Raw averages already hint at it.** Next-day mean glucose was 186 mg/dL after full-adherence days, 194 after zero-adherence days and 219 after partial days.
+
+**What it means.** The backwards result came from comparing different patients: those who reach full adherence are sicker. Comparing the same patient's own days, full insulin adherence is followed by about 12 mg/dL lower mean glucose and 6 points fewer readings ≥180 the next day, at the cost of about 2 points more days with a low reading. This matches Topic 3: insulin lowers glucose and raises the risk of lows.
+
+**Caveats for the discussion.**
+
+- This is still observational. Within an admission, what changes between days (a steroid started or stopped, an infection resolving) could drive both adherence and glucose.
+- Comparisons within an admission that also adjust for the previous day's glucose can be biased in short stays. A check that drops the day-K glucose adjustment, or uses day number as categories, would show whether the result holds. We have not run it yet.
 
 **To decide.**
 
-1. Run the glucose-value version before deciding anything about this question?
-2. Whatever the rerun shows, does any of it go in the paper or the letter, or does it stay internal? Any wording that touches on what the scores can and cannot show needs agreement first.
+1. Is the within-admission result worth bringing into the paper or the letter, for example as support that the insulin patterns measure care that matters? Or does it stay internal? Any wording about what the scores can and cannot show needs agreement first.
+2. If it goes in, run the robustness check above first.
