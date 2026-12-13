@@ -1,0 +1,192 @@
+Source: Kineret VM output from Mediator analysis/revision/Coauthor_supporting_analyses.ipynb (b5605b2).
+Section B transcribed from nine screenshots. Highlighted overlap rows appear once, and wrapped values are joined.
+
+=== B. Day-K insulin adherence and day K+1 / K+2 events
+Early-HYPER admissions: 38,482; admissions with a day-K insulin score: 40,507
+Day K is 24 h from admission (day 1 = hours 0-24), K = 1..12. Outcome days are fully inside the stay and have at least one glucose test. Adjusted: day-K max glucose, log day-K tests, K, and the same event on day K.
+
+B1. Risk ratio per 0.1-point higher day-K insulin adherence
+lag|outcome|group|exposure|model|day_pairs|admissions|people|events|rr_per_0_1|ci_low|ci_high
+K+1|hyper|early HYPER (first 48 h)|insulin_combined|unadjusted|115440|35835|21681|77316|1.022|1.02|1.024
+K+1|hyper|early HYPER (first 48 h)|insulin_combined|adjusted|113809|35096|21224|76713|1.011|1.01|1.013
+K+1|hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|unadjusted|101329|35445|21427|72787|1.019|1.018|1.021
+K+1|hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|adjusted|100261|34991|21152|72338|1.009|1.008|1.01
+K+1|hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|unadjusted|71815|28089|18584|48919|1.016|1.015|1.018
+K+1|hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|adjusted|70233|27062|17915|48365|1.005|1.004|1.006
+K+1|hyper|no early HYPER|insulin_combined|unadjusted|3861|1420|1386|2086|1.019|1.008|1.029
+K+1|hyper|no early HYPER|insulin_combined|adjusted|3791|1397|1366|2053|1.014|1.004|1.025
+K+1|hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|unadjusted|3291|1414|1380|1928|1.019|1.008|1.03
+K+1|hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|adjusted|3239|1395|1364|1901|1.011|1|1.022
+K+1|hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|unadjusted|2029|1005|987|1092|1.022|1.012|1.033
+K+1|hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|adjusted|1970|969|953|1070|1.012|1.004|1.02
+K+1|severe_hyper|early HYPER (first 48 h)|insulin_combined|unadjusted|115440|35835|21681|53679|1.039|1.037|1.042
+K+1|severe_hyper|early HYPER (first 48 h)|insulin_combined|adjusted|113809|35096|21224|53166|1.02|1.018|1.022
+K+1|severe_hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|unadjusted|101329|35445|21427|51298|1.033|1.03|1.035
+K+1|severe_hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|adjusted|100261|34991|21152|50910|1.015|1.012|1.017
+K+1|severe_hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|unadjusted|71815|28089|18584|35177|1.028|1.026|1.031
+K+1|severe_hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|adjusted|70233|27062|17915|34706|1.011|1.009|1.012
+K+1|severe_hyper|no early HYPER|insulin_combined|unadjusted|3861|1420|1386|1203|1.021|1.004|1.038
+K+1|severe_hyper|no early HYPER|insulin_combined|adjusted|3791|1397|1366|1179|1.014|0.9981|1.03
+K+1|severe_hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|unadjusted|3291|1414|1380|1126|1.015|0.9958|1.034
+K+1|severe_hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|adjusted|3239|1395|1364|1103|1.003|0.984|1.022
+K+1|severe_hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|unadjusted|2029|1005|987|678|1.031|1.014|1.047
+K+1|severe_hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|adjusted|1970|969|953|664|1.015|1.004|1.027
+K+1|hypo|early HYPER (first 48 h)|insulin_combined|unadjusted|115440|35835|21681|2209|1.067|1.052|1.082
+K+1|hypo|early HYPER (first 48 h)|insulin_combined|adjusted|113809|35096|21224|2199|1.055|1.042|1.069
+K+1|hypo|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|unadjusted|101329|35445|21427|1759|1.077|1.06|1.093
+K+1|hypo|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|adjusted|100261|34991|21152|1754|1.053|1.038|1.069
+K+1|hypo|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|unadjusted|71815|28089|18584|1354|1.022|1.008|1.036
+K+1|hypo|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|adjusted|70233|27062|17915|1344|1.028|1.014|1.041
+K+1|hypo|no early HYPER|insulin_combined|unadjusted|3861|1420|1386|58|1.103|1.029|1.183
+K+1|hypo|no early HYPER|insulin_combined|adjusted|3791|1397|1366|58|1.088|1.019|1.162
+K+1|hypo|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|unadjusted|3291|1414|1380|42|1.112|1.024|1.207
+K+1|hypo|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|adjusted|3239|1395|1364|42|1.102|1.019|1.191
+K+1|hypo|no early HYPER|ROUTINE_BASAL_DOSAGE|unadjusted|2029|1005|987|36|1.059|0.9883|1.134
+K+1|hypo|no early HYPER|ROUTINE_BASAL_DOSAGE|adjusted|1970|969|953|36|1.051|0.9742|1.133
+K+2|hyper|early HYPER (first 48 h)|insulin_combined|unadjusted|87149|28763|19004|55055|1.027|1.025|1.029
+K+2|hyper|early HYPER (first 48 h)|insulin_combined|adjusted|85992|28469|18820|54558|1.015|1.014|1.017
+K+2|hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|unadjusted|76584|28393|18760|51110|1.022|1.021|1.024
+K+2|hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|adjusted|75821|28198|18641|50747|1.01|1.008|1.012
+K+2|hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|unadjusted|53009|21285|15042|35051|1.017|1.016|1.019
+K+2|hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|adjusted|51877|20626|14577|34572|1.007|1.006|1.009
+K+2|hyper|no early HYPER|insulin_combined|unadjusted|2775|1053|1033|1379|1.023|1.009|1.037
+K+2|hyper|no early HYPER|insulin_combined|adjusted|2726|1040|1021|1355|1.022|1.008|1.036
+K+2|hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|unadjusted|2387|1044|1024|1258|1.028|1.013|1.043
+K+2|hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|adjusted|2347|1034|1015|1238|1.02|1.006|1.035
+K+2|hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|unadjusted|1451|740|729|778|1.015|1.002|1.029
+K+2|hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|adjusted|1408|713|702|758|1.01|0.9987|1.021
+K+2|severe_hyper|early HYPER (first 48 h)|insulin_combined|unadjusted|87149|28763|19004|38694|1.041|1.038|1.044
+K+2|severe_hyper|early HYPER (first 48 h)|insulin_combined|adjusted|85992|28469|18820|38328|1.023|1.02|1.026
+K+2|severe_hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|unadjusted|76584|28393|18760|36544|1.033|1.03|1.036
+K+2|severe_hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|adjusted|75821|28198|18641|36266|1.015|1.012|1.018
+K+2|severe_hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|unadjusted|53009|21285|15042|25030|1.029|1.027|1.032
+K+2|severe_hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|adjusted|51877|20626|14577|24677|1.013|1.011|1.016
+K+2|severe_hyper|no early HYPER|insulin_combined|unadjusted|2775|1053|1033|828|1.029|1.008|1.05
+K+2|severe_hyper|no early HYPER|insulin_combined|adjusted|2726|1040|1021|813|1.026|1.006|1.047
+K+2|severe_hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|unadjusted|2387|1044|1024|773|1.032|1.01|1.055
+K+2|severe_hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|adjusted|2347|1034|1015|758|1.025|1.003|1.048
+K+2|severe_hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|unadjusted|1451|740|729|489|1.017|0.9967|1.037
+K+2|severe_hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|adjusted|1408|713|702|476|1.007|0.9908|1.024
+K+2|hypo|early HYPER (first 48 h)|insulin_combined|unadjusted|87149|28763|19004|1748|1.072|1.055|1.089
+K+2|hypo|early HYPER (first 48 h)|insulin_combined|adjusted|85992|28469|18820|1741|1.063|1.046|1.08
+K+2|hypo|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|unadjusted|76584|28393|18760|1424|1.082|1.063|1.1
+K+2|hypo|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|adjusted|75821|28198|18641|1420|1.062|1.044|1.081
+K+2|hypo|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|unadjusted|53009|21285|15042|1104|1.014|0.9986|1.03
+K+2|hypo|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|adjusted|51877|20626|14577|1097|1.02|1.005|1.036
+K+2|hypo|no early HYPER|insulin_combined|unadjusted|2775|1053|1033|49|1.103|1.031|1.18
+K+2|hypo|no early HYPER|insulin_combined|adjusted|2726|1040|1021|49|1.08|1.014|1.151
+K+2|hypo|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|unadjusted|2387|1044|1024|41|1.08|0.9965|1.171
+K+2|hypo|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|adjusted|2347|1034|1015|41|1.054|0.9771|1.137
+K+2|hypo|no early HYPER|ROUTINE_BASAL_DOSAGE|unadjusted|1451|740|729|22|1.125|1.045|1.21
+K+2|hypo|no early HYPER|ROUTINE_BASAL_DOSAGE|adjusted|1408|713|702|22|1.097|1.019|1.181
+
+B2. Event risk on the outcome day by day-K adherence band
+lag|outcome|group|exposure|score|day_pairs|admissions|events|risk_per_1000
+K+1|hyper|early HYPER (first 48 h)|insulin_combined|0|74216|29693|45608|614.5
+K+1|hyper|early HYPER (first 48 h)|insulin_combined|1|5758|4215|3555|617.4
+K+1|hyper|early HYPER (first 48 h)|insulin_combined|partial|35466|13348|28153|793.8
+K+1|hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|0|67643|29807|45447|671.9
+K+1|hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|1|7174|4487|5432|757.2
+K+1|hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|partial|26512|12314|21908|826.3
+K+1|hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|0|50852|24268|33002|649
+K+1|hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|1|13688|5533|10412|760.7
+K+1|hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|partial|7275|3310|5505|756.7
+K+1|hyper|no early HYPER|insulin_combined|0|2903|1244|1484|511.2
+K+1|hyper|no early HYPER|insulin_combined|1|214|168|107|500
+K+1|hyper|no early HYPER|insulin_combined|partial|744|336|495|665.3
+K+1|hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|0|2582|1245|1451|562
+K+1|hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|1|201|148|129|641.8
+K+1|hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|partial|508|281|348|685
+K+1|hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|0|1550|850|790|509.7
+K+1|hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|1|303|151|190|627.1
+K+1|hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|partial|176|99|112|636.4
+K+1|severe_hyper|early HYPER (first 48 h)|insulin_combined|0|74216|29693|29508|397.6
+K+1|severe_hyper|early HYPER (first 48 h)|insulin_combined|1|5758|4215|2383|413.9
+K+1|severe_hyper|early HYPER (first 48 h)|insulin_combined|partial|35466|13348|21788|614.3
+K+1|severe_hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|0|67643|29807|30133|445.5
+K+1|severe_hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|1|7174|4487|3867|539
+K+1|severe_hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|partial|26512|12314|17298|652.5
+K+1|severe_hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|0|50852|24268|22852|449.4
+K+1|severe_hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|1|13688|5533|8117|593
+K+1|severe_hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|partial|7275|3310|4208|578.4
+K+1|severe_hyper|no early HYPER|insulin_combined|0|2903|1244|828|285.2
+K+1|severe_hyper|no early HYPER|insulin_combined|1|214|168|47|219.6
+K+1|severe_hyper|no early HYPER|insulin_combined|partial|744|336|328|440.9
+K+1|severe_hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|0|2582|1245|823|318.7
+K+1|severe_hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|1|201|148|60|298.5
+K+1|severe_hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|partial|508|281|243|478.3
+K+1|severe_hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|0|1550|850|479|309
+K+1|severe_hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|1|303|151|126|415.8
+K+1|severe_hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|partial|176|99|73|414.8
+K+1|hypo|early HYPER (first 48 h)|insulin_combined|0|74216|29693|1240|16.71
+K+1|hypo|early HYPER (first 48 h)|insulin_combined|1|5758|4215|224|38.9
+K+1|hypo|early HYPER (first 48 h)|insulin_combined|partial|35466|13348|745|21.01
+K+1|hypo|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|0|67643|29807|1018|15.05
+K+1|hypo|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|1|7174|4487|210|29.27
+K+1|hypo|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|partial|26512|12314|531|20.03
+K+1|hypo|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|0|50852|24268|908|17.86
+K+1|hypo|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|1|13688|5533|329|24.04
+K+1|hypo|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|partial|7275|3310|117|16.08
+K+1|hypo|no early HYPER|insulin_combined|0|2903|1244|33|11.37
+K+1|hypo|no early HYPER|insulin_combined|1|214|168|6|28.04
+K+1|hypo|no early HYPER|insulin_combined|partial|744|336|19|25.54
+K+1|hypo|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|0|2582|1245|24|9.295
+K+1|hypo|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|1|201|148|5|24.88
+K+1|hypo|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|partial|508|281|13|25.59
+K+1|hypo|no early HYPER|ROUTINE_BASAL_DOSAGE|0|1550|850|24|15.48
+K+1|hypo|no early HYPER|ROUTINE_BASAL_DOSAGE|1|303|151|9|29.7
+K+1|hypo|no early HYPER|ROUTINE_BASAL_DOSAGE|partial|176|99|3|17.05
+K+2|hyper|early HYPER (first 48 h)|insulin_combined|0|56706|23826|32601|574.9
+K+2|hyper|early HYPER (first 48 h)|insulin_combined|1|4218|3146|2539|601.9
+K+2|hyper|early HYPER (first 48 h)|insulin_combined|partial|26225|10330|19915|759.4
+K+2|hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|0|51762|23878|32042|619
+K+2|hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|1|5131|3286|3627|706.9
+K+2|hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|partial|19691|9540|15441|784.2
+K+2|hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|0|37760|18339|23732|628.5
+K+2|hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|1|9947|4156|7362|740.1
+K+2|hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|partial|5302|2494|3957|746.3
+K+2|hyper|no early HYPER|insulin_combined|0|2104|928|969|460.6
+K+2|hyper|no early HYPER|insulin_combined|1|143|113|65|454.5
+K+2|hyper|no early HYPER|insulin_combined|partial|528|248|345|653.4
+K+2|hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|0|1890|928|933|493.7
+K+2|hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|1|131|96|74|564.9
+K+2|hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|partial|366|210|251|685.8
+K+2|hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|0|1117|625|578|517.5
+K+2|hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|1|218|115|128|587.2
+K+2|hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|partial|116|70|72|620.7
+K+2|severe_hyper|early HYPER (first 48 h)|insulin_combined|0|56706|23826|21686|382.4
+K+2|severe_hyper|early HYPER (first 48 h)|insulin_combined|1|4218|3146|1765|418.4
+K+2|severe_hyper|early HYPER (first 48 h)|insulin_combined|partial|26225|10330|15243|581.2
+K+2|severe_hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|0|51762|23878|21876|422.6
+K+2|severe_hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|1|5131|3286|2647|515.9
+K+2|severe_hyper|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|partial|19691|9540|12021|610.5
+K+2|severe_hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|0|37760|18339|16335|432.6
+K+2|severe_hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|1|9947|4156|5705|573.5
+K+2|severe_hyper|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|partial|5302|2494|2990|563.9
+K+2|severe_hyper|no early HYPER|insulin_combined|0|2104|928|564|268.1
+K+2|severe_hyper|no early HYPER|insulin_combined|1|143|113|34|237.8
+K+2|severe_hyper|no early HYPER|insulin_combined|partial|528|248|230|435.6
+K+2|severe_hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|0|1890|928|556|294.2
+K+2|severe_hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|1|131|96|40|305.3
+K+2|severe_hyper|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|partial|366|210|177|483.6
+K+2|severe_hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|0|1117|625|361|323.2
+K+2|severe_hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|1|218|115|76|348.6
+K+2|severe_hyper|no early HYPER|ROUTINE_BASAL_DOSAGE|partial|116|70|52|448.3
+K+2|hypo|early HYPER (first 48 h)|insulin_combined|0|56706|23826|986|17.39
+K+2|hypo|early HYPER (first 48 h)|insulin_combined|1|4218|3146|181|42.91
+K+2|hypo|early HYPER (first 48 h)|insulin_combined|partial|26225|10330|581|22.15
+K+2|hypo|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|0|51762|23878|844|16.31
+K+2|hypo|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|1|5131|3286|179|34.89
+K+2|hypo|early HYPER (first 48 h)|INSULIN_ON_HYPERGLYCEMIA|partial|19691|9540|401|20.36
+K+2|hypo|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|0|37760|18339|762|20.18
+K+2|hypo|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|1|9947|4156|253|25.43
+K+2|hypo|early HYPER (first 48 h)|ROUTINE_BASAL_DOSAGE|partial|5302|2494|89|16.79
+K+2|hypo|no early HYPER|insulin_combined|0|2104|928|29|13.78
+K+2|hypo|no early HYPER|insulin_combined|1|143|113|4|27.97
+K+2|hypo|no early HYPER|insulin_combined|partial|528|248|16|30.3
+K+2|hypo|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|0|1890|928|27|14.29
+K+2|hypo|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|1|131|96|2|15.27
+K+2|hypo|no early HYPER|INSULIN_ON_HYPERGLYCEMIA|partial|366|210|12|32.79
+K+2|hypo|no early HYPER|ROUTINE_BASAL_DOSAGE|0|1117|625|12|10.74
+K+2|hypo|no early HYPER|ROUTINE_BASAL_DOSAGE|1|218|115|10|45.87
+K+2|hypo|no early HYPER|ROUTINE_BASAL_DOSAGE|partial|116|70|0|0
