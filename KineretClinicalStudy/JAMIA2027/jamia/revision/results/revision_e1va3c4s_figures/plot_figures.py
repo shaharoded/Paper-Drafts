@@ -4,9 +4,11 @@ Run from anywhere: python plot_figures.py
 Writes adherence_trend.{png,pdf} and adherence_mortality.{png,pdf} into jamia/figures.
 """
 from pathlib import Path
+import re
 
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
+from matplotlib.transforms import blended_transform_factory
 import numpy as np
 import pandas as pd
 from scipy.stats import norm
@@ -107,7 +109,9 @@ def figure2():
     bins = bins.loc[bins.outcome_definition.eq('death_linked') & bins.n.ge(MIN_BIN)].reset_index(drop=True)
     p = welch_p(linkage.iloc[0], linkage.iloc[1])
 
-    fig, (left, right) = plt.subplots(1, 2, figsize=(10, 3.8), gridspec_kw=dict(width_ratios=[1, 2.3]))
+    fig = plt.figure(figsize=(12, 7.6))
+    grid = fig.add_gridspec(2, 2, width_ratios=[1, 2.3], height_ratios=[3.8, 3.0])
+    left, right, bottom = fig.add_subplot(grid[0, 0]), fig.add_subplot(grid[0, 1]), fig.add_subplot(grid[1, :])
     mean_bars(left, linkage, ['No linked death', 'Linked death\nwithin 30 days'],
               [BEFORE, AFTER], 'Mean overall adherence')
     left.set_title('A. By mortality linkage')
@@ -129,8 +133,48 @@ def figure2():
     right.text(0.99, 0.97, OR_TEXT, transform=right.transAxes, ha='right', va='top', fontsize=8.5)
     right.yaxis.grid(True, color=GRID, lw=0.6)
     right.set_axisbelow(True)
+    falsification(bottom)
     fig.tight_layout()
     return fig
+
+
+def falsification(ax):
+    # 48 h landmark, early hyperglycemia, entropy-balanced ORs (cell H of the coauthor notebook).
+    lines = (HERE.parent / 'coauthor_supporting_analyses_vm_section_h.txt').read_text().splitlines()
+    i = next(n for n, l in enumerate(lines) if l.startswith('group|exposure|'))
+    rows = []
+    for l in lines[i + 1:]:
+        if '|' not in l:
+            break
+        rows.append(l.split('|'))
+    h = pd.DataFrame(rows, columns=lines[i].split('|'))
+    h = h.loc[h.group.eq('early HYPER')]
+    shown = [('Diabetes adherence score (paper)', 'Diabetes guideline adherence', AFTER),
+             ('Diabetes score, also adjusted for the control processes', 'Diabetes guideline adherence,\nadjusted for control processes', AFTER),
+             ('Control process score (mean of the processes)', 'Unrelated processes, combined', BEFORE),
+             ('Potassium in first 24h', 'Potassium in first 24 h', BEFORE),
+             ('Hemoglobin in first 24h', 'Hemoglobin in first 24 h', BEFORE),
+             ('Albumin in first 24h', 'Albumin in first 24 h', BEFORE)]
+    for y, (key, label, colour) in enumerate(shown):
+        est, lo, hi = (float(v) for v in re.findall(r'\d+\.\d+', h.loc[h.exposure.eq(key), 'EB OR (95% CI)'].iloc[0]))
+        ax.errorbar(est, -y, xerr=[[est - lo], [hi - est]], fmt='o', color=colour, ms=6, elinewidth=1.6, capsize=0)
+        ax.text(1.01, -y, f'{est:.2f} ({lo:.2f}–{hi:.2f})', va='center', ha='left', fontsize=8,
+                transform=blended_transform_factory(ax.transAxes, ax.transData))
+    ax.set_xscale('log')
+    ax.set_xlim(0.5, 6)
+    ax.set_ylim(-len(shown) + 0.4, 0.5)
+    ax.set_xticks([0.5, 0.75, 1, 1.5, 2, 3, 5])
+    ax.set_xticklabels(['0.5', '0.75', '1', '1.5', '2', '3', '5'])
+    ax.axvline(1, color=MUTED, lw=0.9)
+    ax.set_yticks(-np.arange(len(shown)))
+    ax.set_yticklabels([label for _, label, _ in shown], fontsize=8.5)
+    ax.tick_params(axis='y', length=0)
+    ax.spines['left'].set_visible(False)
+    ax.xaxis.grid(True, color=GRID, lw=0.6)
+    ax.set_axisbelow(True)
+    ax.set_xlabel('Odds ratio for linked 30-day death, high vs low adherence (log scale)')
+    ax.set_title('C. Early hyperglycemia, 48-hour landmark: diabetes guideline vs unrelated care processes')
+    ax.text(0.52, -len(shown) + 0.5, '← lower mortality', fontsize=8, color=MUTED, va='bottom')
 
 
 if __name__ == '__main__':

@@ -39,11 +39,18 @@ adjusted for age, sex, hospital and comorbidity. Error bars are 95\% CIs
 clustered by patient.} \rnote{R1.16}{The two
 lowest displayed bins contain 50 and 361 admissions. The gradient is not
 monotonic: mortality was 8.2--8.5\% between scores of 0.34 and 0.62 and
-2.6\% (95\% CI 2.1--3.0) above 0.91.}}
+2.6\% (95\% CI 2.1--3.0) above 0.91.}
+\rnote{R1.5}{\textbf{Bottom:} admissions with early hyperglycemia, alive and in
+hospital at 48 hours (38,388). Entropy-balanced ORs for linked 30-day death,
+high versus low adherence, for the diabetes guideline score, for the same
+score additionally adjusted for the control processes, and for three care
+processes the guideline does not address (potassium, hemoglobin and albumin
+measured within 24 hours of admission), with 95\% CIs clustered by patient.}}
 \label{fig:adherence-mortality}
 \noindent\textit{Alt text:} Bar charts displaying average guideline adherence
 \rnine{by mortality linkage and the percentage of death-linked admissions
-across equal-width adherence bins.}
+across equal-width adherence bins,} \rnote{R1.5}{and a forest plot of mortality
+odds ratios for diabetes guideline adherence and unrelated care processes.}
 \par\endgroup
 \clearpage
 
@@ -64,18 +71,20 @@ predicting 30-day mortality.
 \clearpage
 
 \begingroup
-\figimage{figures/recurring_guideline_components.png}
-\captionof{figure}{Recurring guideline-adherence components identified by the
-bias-reduced regression models across clinical outcomes. Rows correspond to
-guideline recommendations and columns to clinical outcomes. Colored cells
-indicate statistically significant associations after false discovery rate
-correction (red, positive coefficient; blue, negative coefficient). Stars
-denote associations that remained significant with a consistent direction
-across all three observation-window definitions (24, 48, and 72 hours). Blank
-cells indicate no statistically significant association.}
-\label{fig:recurring-guidelines}
-\noindent\textit{Alt text:} Heatmap matrix showing recurring guideline
-adherence components across ten clinical complications with direction of
-association.
+\revisedfigimage{R1.4}{figures/insulin_within_admission.pdf}
+\captionof{figure}{\rnote{R1.4}{Next-day glycemia after insulin adherence on
+day K, compared within the same admission (admissions with early
+hyperglycemia; 113,809 day pairs in 35,096 admissions). \textbf{A--B:} mean
+glucose and share of readings on day K+1 by band of day-K insulin
+adherence, relative to days scored 0 in the same admission (number of day
+pairs below each band). \textbf{C:} days with a Mediator glycemic event per
+1,000, full versus no adherence on day K, on days K+1 and K+2. All
+estimates are adjusted for day-K glucose (mean, peak, share of readings
+$\geq$180 mg/dL, any reading $\leq$70 mg/dL), number of tests and day number,
+and in panel C for the events present on day K. Error bars are 95\% CIs
+clustered by patient.}}
+\label{fig:within-admission}
+\noindent\textit{Alt text:} Line plots of next-day glucose differences by
+insulin adherence band and a forest plot of next-day glycemic event days.
 \par\endgroup
 \clearpage

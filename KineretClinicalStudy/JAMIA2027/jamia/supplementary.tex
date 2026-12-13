@@ -987,6 +987,120 @@ Across all periods, 19,822 of 48,354 admissions (41.0\%) received any
 insulin. Diabetes type and department were not available in the extract.
 \ifdefined\JAMIAmarked\endgroup\fi
 
+\subsection{Within-admission analyses and mortality falsification}
+\label{app:within-admission}
+\ifdefined\JAMIAmarked\begingroup\color{red}\textbf{[R1.4/R1.5]} \fi
+For the insulin recommendations, each admission day K (K = 1--12) with an
+insulin score was paired with day K+1 or K+2 of the same admission. The
+day's insulin score was the mean of the insulin-after-hyperglycemia and
+routine-basal scores. Outcome days lay fully within the stay and had at
+least one glucose reading. Estimates come from linear models with admission
+fixed effects, adjusted for day-K glucose (mean, peak, share of readings
+$\geq$180 mg/dL, any reading $\leq$70 mg/dL), the logarithm of the number of
+tests and day number, and for Mediator events also for the four glycemic
+events present on day K. Events count on every day they overlap. Confidence
+intervals are clustered by patient. Table~\ref{tab:within-admission} gives
+the difference between a day-K score of 1 and 0. Comparing admissions with
+the same adjustment gave the opposite direction for hyperglycemia: mean
+glucose $+$7.3 mg/dL (6.1 to 8.4) and $+$77.7 hyperglycemia days per 1,000
+(68.8 to 86.7) on day K+1 with early hyperglycemia. Readings in range rose
+by 4.4 points (3.4 to 5.4) without the day-K glucose adjustment and by 4.3
+(3.3 to 5.3) with day number as categories.
+
+\begin{center}\begin{minipage}{\textwidth}
+\captionof{table}{Day K+1 and K+2 outcomes, full versus no insulin adherence on
+day K, within the same admission. Parentheses give 95\% CIs clustered by
+patient. With early hyperglycemia, 113,809 day pairs in 35,096 admissions
+for day K+1 and 85,992 in 28,469 for day K+2; without it, 3,791 in 1,397.}
+\label{tab:within-admission}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xrrr}
+\toprule
+Outcome & \makecell[r]{Early hyperglycemia\\day K+1} & \makecell[r]{Early hyperglycemia\\day K+2} & \makecell[r]{No early hyperglycemia\\day K+1} \\
+\midrule
+Mean glucose (mg/dL) & \makecell[r]{$-$12.3\\($-$14.0 to $-$10.7)} & \makecell[r]{$-$9.0\\($-$10.9 to $-$7.1)} & \makecell[r]{$-$9.4\\($-$17.9 to $-$0.9)} \\
+Readings 70--180 mg/dL (points) & \makecell[r]{+5.2\\(4.2 to 6.1)} & \makecell[r]{+3.1\\(1.9 to 4.2)} & \makecell[r]{+3.0\\($-$2.6 to 8.6)} \\
+Readings $\geq$180 mg/dL (points) & \makecell[r]{$-$5.6\\($-$6.6 to $-$4.6)} & \makecell[r]{$-$3.7\\($-$4.9 to $-$2.6)} & \makecell[r]{$-$3.3\\($-$8.9 to 2.3)} \\
+Readings $\leq$70 mg/dL (points) & \makecell[r]{+0.5\\(0.2 to 0.7)} & \makecell[r]{+0.7\\(0.4 to 1.0)} & \makecell[r]{+0.3\\($-$1.0 to 1.7)} \\
+Any reading $\leq$54 mg/dL (points) & \makecell[r]{+0.5\\(0.1 to 1.0)} & \makecell[r]{+0.9\\(0.3 to 1.4)} & \makecell[r]{+1.7\\($-$1.3 to 4.8)} \\
+Glucose SD (mg/dL) & \makecell[r]{$-$0.6\\($-$1.5 to 0.4)} & \makecell[r]{+0.5\\($-$0.6 to 1.6)} & \makecell[r]{$-$0.4\\($-$5.8 to 5.0)} \\
+Glucose CV (points) & \makecell[r]{+1.2\\(0.7 to 1.6)} & \makecell[r]{+1.4\\(0.9 to 1.9)} & \makecell[r]{+1.0\\($-$1.8 to 3.8)} \\
+Hyperglycemia days per 1,000 & \makecell[r]{$-$56.4\\($-$70.3 to $-$42.4)} & \makecell[r]{$-$27.1\\($-$42.7 to $-$11.6)} & \makecell[r]{+0.5\\($-$82.8 to 83.8)} \\
+Severe hyperglycemia days per 1,000 & \makecell[r]{$-$76.3\\($-$90.8 to $-$61.8)} & \makecell[r]{$-$43.9\\($-$60.1 to $-$27.6)} & \makecell[r]{$-$122.2\\($-$208.0 to $-$36.4)} \\
+Hypoglycemia days per 1,000 & \makecell[r]{+4.9\\($-$0.6 to 10.4)} & \makecell[r]{+12.1\\(5.3 to 18.9)} & \makecell[r]{+15.9\\($-$19.6 to 51.4)} \\
+Severe hypoglycemia days per 1,000 & \makecell[r]{+4.9\\(0.3 to 9.5)} & \makecell[r]{+8.5\\(2.9 to 14.1)} & \makecell[r]{+16.9\\($-$13.8 to 47.6)} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\end{center}
+
+\begin{center}\begin{minipage}{\textwidth}
+\captionof{table}{Day K+1 outcomes by band of day-K insulin adherence,
+relative to days scored 0 in the same admission (admissions with early
+hyperglycemia; 72,739, 8,383, 13,283, 11,617, 2,069 and 5,718 day pairs
+in the bands from 0 to 1). Glucose in mg/dL, readings in percentage
+points; 95\% CIs clustered by patient.}
+\label{tab:within-bands}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xrrrrr}
+\toprule
+Outcome & $>$0--0.25 & 0.25--0.5 & 0.5--0.75 & 0.75--$<$1 & 1 \\
+\midrule
+Mean glucose (mg/dL) & \makecell[r]{$-$10.3\\($-$11.8 to $-$8.7)} & \makecell[r]{$-$9.1\\($-$10.5 to $-$7.7)} & \makecell[r]{$-$14.4\\($-$16.1 to $-$12.6)} & \makecell[r]{$-$11.7\\($-$14.3 to $-$9.1)} & \makecell[r]{$-$9.7\\($-$11.6 to $-$7.9)} \\
+Readings 70--180 mg/dL & \makecell[r]{+5.6\\(4.8 to 6.4)} & \makecell[r]{+3.8\\(3.0 to 4.6)} & \makecell[r]{+6.4\\(5.5 to 7.4)} & \makecell[r]{+5.9\\(4.3 to 7.5)} & \makecell[r]{+4.2\\(3.0 to 5.3)} \\
+Readings $\geq$180 mg/dL & \makecell[r]{$-$5.8\\($-$6.7 to $-$5.0)} & \makecell[r]{$-$4.1\\($-$4.9 to $-$3.2)} & \makecell[r]{$-$6.8\\($-$7.7 to $-$5.8)} & \makecell[r]{$-$6.3\\($-$7.9 to $-$4.7)} & \makecell[r]{$-$4.6\\($-$5.8 to $-$3.5)} \\
+Readings $\leq$70 mg/dL & \makecell[r]{+0.2\\(0.0 to 0.4)} & \makecell[r]{+0.3\\(0.1 to 0.4)} & \makecell[r]{+0.3\\(0.1 to 0.5)} & \makecell[r]{+0.4\\(0.0 to 0.8)} & \makecell[r]{+0.5\\(0.2 to 0.8)} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\end{center}
+
+The mortality falsification analysis repeated the 48-hour landmark model
+(extended covariates, entropy balancing, and continuous logistic
+regression) with three processes the guideline does not address as
+exposures: potassium, hemoglobin and albumin measured from 6 hours before
+to 24 hours after admission. With early hyperglycemia, 95.1\%, 95.9\%
+and 68.6\% of admissions had these tests.
+
+\begin{center}\begin{minipage}{\textwidth}
+\captionof{table}{Linked 30-day death after the 48-hour landmark: diabetes
+guideline adherence and unrelated care processes. Entropy-balanced ORs for
+high versus low adherence and continuous ORs (per 0.1 point for scores,
+done versus not for single processes); 95\% CIs clustered by patient.
+Without early hyperglycemia, entropy balancing had no overlap for the
+diabetes score, so continuous ORs are shown. With early hyperglycemia, 38,388 admissions
+(38,395 for the control processes); without it, 8,913 (8,928).}
+\label{tab:mortality-falsification}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xrrr}
+\toprule
+Exposure & \makecell[r]{Early hyperglycemia\\weighted} & \makecell[r]{Early hyperglycemia\\continuous} & \makecell[r]{No early hyperglycemia\\continuous} \\
+\midrule
+Diabetes guideline score & \makecell[r]{0.843\\(0.764--0.931)} & \makecell[r]{0.866\\(0.839--0.893)} & \makecell[r]{1.038\\(0.941--1.145)} \\
+Diabetes score, adjusted for control processes & \makecell[r]{0.843\\(0.764--0.931)} & \makecell[r]{0.868\\(0.842--0.896)} & \makecell[r]{1.042\\(0.944--1.151)} \\
+Control processes, combined & \makecell[r]{1.553\\(1.391--1.735)} & \makecell[r]{1.124\\(1.093--1.154)} & \makecell[r]{1.016\\(0.958--1.077)} \\
+Potassium within 24 h & \makecell[r]{1.836\\(1.163--2.898)} & \makecell[r]{1.681\\(1.215--2.327)} & \makecell[r]{1.391\\(0.686--2.821)} \\
+Hemoglobin within 24 h & \makecell[r]{2.954\\(1.692--5.156)} & \makecell[r]{2.221\\(1.450--3.402)} & \makecell[r]{0.795\\(0.391--1.615)} \\
+Albumin within 24 h & \makecell[r]{1.592\\(1.422--1.783)} & \makecell[r]{1.555\\(1.399--1.728)} & \makecell[r]{1.065\\(0.836--1.358)} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\end{center}
+
+\begin{center}
+\includegraphics[width=\textwidth,trim={0 0.85in 0 0},clip]{figures/recurring_guideline_components.png}
+\captionof{figure}{Recurring guideline-adherence components identified by the
+bias-reduced regression models across clinical outcomes (Figure~4 of the
+submitted manuscript). Rows correspond to guideline recommendations and
+columns to clinical outcomes. Colored cells indicate statistically
+significant associations after false discovery rate correction (red,
+positive coefficient; blue, negative coefficient). Stars denote associations
+that remained significant with a consistent direction across all three
+observation-window definitions (24, 48, and 72 hours).}
+\label{fig:recurring-guidelines}
+\end{center}
+\ifdefined\JAMIAmarked\endgroup\fi
+
 \section{Crosswalk to international inpatient guidelines}
 \label{app:crosswalk}
 \ifdefined\JAMIAmarked\begingroup\color{red}\textbf{[R1.12]} \fi

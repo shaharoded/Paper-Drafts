@@ -231,6 +231,22 @@ $<$70 and $<$54 mg/dL, and day-mean glucose. Glucose-monitoring components
 were removed from exposures used for glycemic, hyperosmolality and
 ketoacidosis outcomes.}
 
+\rnote{R1.4}{Because insulin is given in response to high glucose,
+comparisons between admissions confound treatment with its indication. We
+therefore also compared days within the same admission. Each admission day
+K (24-hour periods from admission, K = 1--12) received an insulin score, the
+mean of the insulin-after-hyperglycemia and routine-basal scores, and was
+paired with day K+1 or K+2, lying fully within the stay and with at least
+one glucose reading. Outcomes were mean glucose, the shares of readings at
+70--180, $\geq$180 and $\leq$70 mg/dL, and the Mediator-recorded glycemic
+events present on that day. Linear models with admission fixed effects
+were adjusted for day-K glucose (mean, peak, share $\geq$180 mg/dL, any
+reading $\leq$70 mg/dL), number of tests and day number, and for events
+also for the events present on day K. The score was entered as a line from
+0 to 1 and, for dose-response, in bands relative to days scored 0. Analyses
+were stratified by early hyperglycemia, and confidence intervals clustered
+by patient.}
+
 \rnote{R1.5}{All covariates were measured before the cutoff. The core set
 comprised age, sex, hospital, admission year and comorbidity score. The
 extended set, used for primary estimates, added mean and peak glucose,
@@ -241,4 +257,8 @@ serum creatinine, and inpatient and emergency visits in the previous six
 months. Entropy balancing on means and squares was the primary weighting
 method and logistic IPTW a sensitivity analysis. Exposures compared any
 credit with none, or full with less than full adherence when most admissions
-scored 1. We report weighted risks per 1,000 and E-values.\citep{vanderweele2017evalue} Confidence intervals were clustered by patient (Appendix~S11).}
+scored 1. We report weighted risks per 1,000 and E-values.\citep{vanderweele2017evalue} Confidence intervals were clustered by patient (Appendix~S11). As a falsification test, the mortality model
+was repeated with three care processes the guideline does not address
+(potassium, hemoglobin and albumin measured within 24 hours of admission)
+as exposures, and the diabetes estimate was re-estimated with them added as
+covariates.}

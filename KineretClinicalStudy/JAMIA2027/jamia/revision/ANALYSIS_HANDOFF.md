@@ -28,6 +28,12 @@ In the fixed-mix follow-up, recorded early HYPER rose from 14,876/21,605 (68.9%)
 - To retrieve remaining results, paste the [print helper](../../../../../Mediator/analysis/revision/print_causality_revision_results.py) into a VM notebook cell. `outcomes` was shared. `publication`, `components`, `cohort`, and `figures` read the same completed run and print the remaining outputs. A screenshot or pasted text is sufficient to continue. See the [output index](results/README.md) for exact artifact names.
 - The marked [main](marked.tex) and [supplement](marked_supplementary.tex) wrappers use the current sources with comment IDs. Regenerate the marked files from those wrappers for review. The `q4-marked-*.pdf` files are earlier snapshots.
 
+## Coauthor supporting analyses (Dec 2026)
+
+- [Coauthor_supporting_analyses.ipynb](../../../../../Mediator/analysis/revision/Coauthor_supporting_analyses.ipynb), cells E to I; outputs in `results/coauthor_supporting_analyses_vm_section_{e..i}.txt`.
+- Within admission (E, F, G, I): days of the same admission, admission fixed effects, CIs clustered by person. Main text Figure 4 (`results/plot_within_admission.py`), Supplementary Tables S15 and S16.
+- Mortality falsification (H): Table 8 model with potassium, hemoglobin and albumin as exposures and covariates. Figure 2 panel C, Supplementary Table S17.
+
 ## Editor and Reviewer 1
 
 | Comment | Work completed and result | Open work and manuscript location |

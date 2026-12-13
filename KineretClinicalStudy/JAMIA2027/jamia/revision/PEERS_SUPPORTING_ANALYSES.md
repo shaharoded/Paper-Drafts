@@ -150,19 +150,19 @@ Differences are for a day-K score of 1 vs 0, with 95% CIs clustered by person.
 
 | Claim | Design | Status |
 |---|---|---|
-| Following the insulin recommendations is followed by better glucose | Each admission compared with itself, day by day (cells E, F, G) | E done: 12 mg/dL lower mean glucose next day, 6 points fewer readings ≥180, 2 points more lows. F and G running |
+| Following the insulin recommendations is followed by better glucose | Each admission compared with itself, day by day (cells E, F, G) | Done: next day 12.3 mg/dL lower mean glucose, 5.2 points more readings 70–180, 56 fewer hyperglycemia and 76 fewer severe hyperglycemia days per 1,000; lows up 0.5 points. Glucose SD not reduced |
 | Responding to hypoglycemia as the protocol says is followed by fewer lows | Anchored at the first hypoglycemia (in the paper) | Done: 4.4 fewer low-glucose days per 100 monitored days |
-| Adherence is associated with lower mortality, specifically for diabetes care | 48 h landmark, early-hyperglycemia group, full adjustment (OR 0.843, in the paper), plus a falsification check with unrelated care processes (cell H) | H running |
+| Adherence is associated with lower mortality, specifically for diabetes care | 48 h landmark, early-hyperglycemia group, full adjustment (OR 0.843, in the paper), plus a falsification check with unrelated care processes (cell H) | Passed: 0.843 unchanged after adjusting for the controls; the controls go the other way (OR 1.55); no-early group null (1.04) |
 | Composite scores mislead unless split by group and component | Stratified analyses (in the paper) | Done |
 
-**What changes in the paper if F, G and H hold.**
+**What changed in the paper (F, G, H and I held).**
 
 1. For the insulin recommendations, the within-admission analysis becomes the main glycemic result. The event-anchored ORs stay in Appendix S11 as the comparison that is biased by who needs insulin.
 2. The Discussion can state that confounding by indication was shown and handled, not just suspected.
 3. Mortality: one main estimate per group (early group 0.843; the group without early hyperglycemia is null, as expected, since its score is mostly monitoring). The wording ceiling: "Among admissions with early hyperglycemia, adherence was associated with lower 30-day mortality after adjustment for severity. This association was not seen for unrelated care processes."
 4. The abstract's OR 2.04 sentence is replaced.
 
-**To decide.** If H shows the unrelated processes *also* go with lower mortality, the mortality claim drops to descriptive. Are we agreed on that rule before we see the result?
+**Result.** The rule we set in advance (controls also protective means descriptive only) did not trigger: the controls went with higher mortality. The claim is in the paper at the wording ceiling above.
 
 ---
 
@@ -175,10 +175,11 @@ Differences are for a day-K score of 1 vs 0, with 95% CIs clustered by person.
 
 **New figures from the new analyses (draft).** Each result we lead with should have a picture.
 
-- **Within-admission figure.** A draft from cell E is in `figures/within_admission_glucose.pdf`: full vs no adherence on day K, same admission. The final version should show *more adherence, more balance* across the whole scale, not only full vs none. Cell I estimates next-day glucose for each band of day-K adherence (0, up to 0.25, 0.5, 0.75, below 1, and 1) against zero adherence in the same admission. If the bands step down steadily, the figure becomes a dose-response curve.
-- **Mortality falsification figure (after H).** A forest plot of mortality ORs: the diabetes score next to the unrelated care processes (potassium, hemoglobin, albumin), for each group.
+- **Within-admission figure (now Figure 4).** `figures/insulin_within_admission.pdf`: A, next-day mean glucose by day-K adherence band; B, readings in range, high and low by band; C, Mediator event days per 1,000 at K+1 and K+2. Same admission only.
+- **Mortality falsification (now Figure 2, panel C).** Diabetes score next to potassium, hemoglobin and albumin, early-hyperglycemia group.
 
-**To decide.**
+**Decided and done.**
 
-1. Proposal: the within-admission (dose-response) figure replaces Figure 4 (recurring components). Figure 4's message, that a component's direction differs across outcomes, is what comparing different patients produced, and the new figure answers it. Figure 4 moves to the supplement with one sentence kept in Results. Figure 3 (mortality importance) stays.
-2. Does the mortality falsification figure go in the main text or the supplement?
+1. Done: the within-admission (dose-response) figure replaces Figure 4 (recurring components). Figure 4's message, that a component's direction differs across outcomes, is what comparing different patients produced, and the new figure answers it. Figure 4 moves to the supplement with one sentence kept in Results. Figure 3 (mortality importance) stays.
+2. Done: the mortality falsification is panel C (bottom) of Figure 2, with full tables in Supplementary Table S17.
+3. Dose-response (cell I): the bands do not step down. Any protocol-consistent response lowers next-day glucose by 9 to 14 mg/dL versus none, and higher bands add nothing. Lows rise gradually (0.2 to 0.5 points). The paper words it as a threshold, not a gradient. Worth discussing: do we agree with this framing?
