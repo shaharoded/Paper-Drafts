@@ -66,15 +66,6 @@ largely independent of whether diabetes had been formally documented (0.669 vs
 0.661 among admissions with hyperglycemia in the first 48 hours), a difference
 reaching significance only by virtue of the sample size.
 
-\ifdefined\JAMIAmarked\begingroup\color{red}\textbf{[R1.4]} \fi
-Among 48,352 admissions still in hospital after 48 hours, those with early
-qualifying hyperglycemia had a median of six scored patterns over the stay,
-compared with four among those with measured glucose who did not meet the
-early glycemic entry criteria. Mean adherence was 0.674 and 0.770,
-respectively. Insulin after hyperglycemia contributed to 97.2\% and 20.9\%
-of scores, respectively (Supplementary Appendix~S8).
-\ifdefined\JAMIAmarked\endgroup\fi
-
 \begin{table}[t]
 \centering
 \caption{Adherence to each assessed inpatient diabetes guideline
@@ -141,39 +132,19 @@ throughout the stay scored 1.00 in both periods}. Center-level trajectories rang
 improvement through no measurable change to modest decreases, so the pooled
 increase conceals substantial inter-hospital heterogeneity.
 
-\rtemporal{The pooled segmented analysis estimated an immediate change of
-$-0.31$ percentage points at formal publication in September 2023
-(95\% CI $-1.50$ to 0.89) and a slope change of $+0.12$ points per month
-(0.01 to 0.22). Hospital level changes ranged from $-2.94$ to $+1.20$
-percentage points.} \rnote{R2.1}{The three control processes rose at
-publication by 1.50 to 3.74 points, more than the overall score did, and
-the controlled series showed no guideline-specific change ($-2.89$ to
-$-0.66$ points). Glucose monitoring was the exception: on admission it
-rose by 6.57 points (4.29 to 8.85) with a slope change of $+0.37$ points per
-month (0.20 to 0.54), whereas the controls showed no slope change
-(Supplementary Appendix~S11).} \rnote{R1.19}{The case mix shifted between
-periods: early hyperglycemia, which makes the insulin recommendations
-applicable, rose from 68.9\% to 90.1\% of admissions. With each period
-reweighted to the prepublication mix, adherence rose by 6.04 points from
-before to after (2.05 observed), and the level change at publication was
-$+1.62$ points (0.68 to 2.55). Standardized the same way, the controls rose
-as much as the score (score minus control, $-0.75$ to $+0.25$ points, all
-intervals including zero).}
-
-\subsection{Adherence and clinical outcomes}
-
-\rnine{In the descriptive analysis of whole-admission adherence, unadjusted
-and adjusted mortality ORs per 0.1-point increase were 0.829 (95\% CI
-0.809--0.850) and 0.827 (0.805--0.849) on the same 48,316 admissions.
-With one admission per linked death, the corresponding ORs were 0.824
-(0.804--0.844) and 0.821 (0.800--0.844).} Adherence to the insulin-management
-recommendations showed negligible correlation with subsequent hypoglycemic
-burden, for both hypoglycemia ($r=0.052$) and severe hypoglycemia ($r=0.056$;
-$n=40{,}719$). \rnote{R1.11}{The correlation measures linear association
-with the number of event days. With an event rate near 5\%, it is compatible
-with a clear difference in the probability of any event between weighted
-adherence groups (OR 1.609, 1.451--1.785, in the aligned 48-hour sample of
-34,365 admissions).}
+\rtemporal{Segmented regression estimated a level change of $-0.31$
+percentage points at publication (95\% CI $-1.50$ to 0.89) and a slope
+change of $+0.12$ points per month (0.01 to 0.22), ranging by hospital from
+$-2.94$ to $+1.20$ points.} \rnote{R2.1}{The control processes rose at
+publication by 1.50 to 3.74 points, more than the score, leaving no
+guideline-specific change ($-2.89$ to $-0.66$). Admission glucose
+monitoring was the exception, rising 6.57 points (4.29 to 8.85) with a slope
+change of $+0.37$ per month (0.20 to 0.54; Supplementary Appendix~S11).}
+\rnote{R1.19}{Early hyperglycemia, which makes the insulin recommendations
+applicable, rose from 68.9\% to 90.1\% of admissions. Reweighted to the
+prepublication mix, adherence rose 6.04 points (2.05 observed), with a
+level change of $+1.62$ (0.68 to 2.55), but the controls rose as much
+(score minus control, $-0.75$ to $+0.25$).}
 
 \subsection{Outcome-associated recommendations}
 
@@ -193,164 +164,55 @@ different endpoints.
 
 \subsection{Association with outcomes}
 
-\rnote{R1.4}{At the 48-hour landmark, admissions with early hyperglycemia
-had a median of four scored patterns (IQR 3--4) and those without had two
-(2--2); insulin after hyperglycemia was scored in 97.9\% and 0\%,
-respectively. Among 35,057 admissions with early hyperglycemia, the
-composite score excluding routine monitoring was not associated with later
-hyperglycemia (OR 0.983, 95\% CI 0.923--1.047) or hypoglycemia (0.948,
-0.843--1.066). Among 7,526 admissions without it, higher scores went with
-more glucose testing (2.98 versus 2.04 tests per monitored day), and the
-basic-adjusted OR for hyperglycemia was 1.869 (1.649--2.118).}
+\rnine{Whole-admission associations and the submitted propensity-weighted
+comparisons are reported in Supplementary Appendix~S11.}
 
-\rnote{R1.4}{In the primary event-anchored analysis of 33,126 admissions
-entered at their first hyperglycemic event, any credit for insulin after
-hyperglycemia was associated with more subsequent hyperglycemia (OR 2.044,
-1.914--2.182; 796.6 versus 657.1 per 1,000), hypoglycemia (1.298,
-1.158--1.454), and a day-mean glucose 16.0 mg/dL higher (14.4--17.6), with
-all pre-event covariates balanced (maximum SMD $<$0.001; E-value 1.72).
-Admissions with credit were tested more often (3.59 versus 3.19 tests per
-monitored day). The direction held with core covariates, IPTW, continuous
-adherence (OR 1.101 per 0.1 point, 1.086--1.117), and in documented diabetes
-(1.742, 1.608--1.887). The composite excluding routine monitoring was
-associated with less subsequent hyperglycemia (0.739, 0.699--0.780), but
-removing all monitoring components reversed this (1.486, 1.413--1.563).}
+\rnote{R1.4}{At the 48-hour landmark, admissions with early hyperglycemia
+had a median of four scored patterns and those without had two. Among
+35,057 admissions with early hyperglycemia, the composite excluding routine
+monitoring was not associated with later hyperglycemia (OR 0.983, 95\% CI
+0.923--1.047) or hypoglycemia (0.948, 0.843--1.066). Among 7,526 without
+it, higher scores went with more testing, and the OR for hyperglycemia was
+1.869 (1.649--2.118).}
+
+\rnote{R1.4}{In the primary event-anchored analysis of 33,126 admissions,
+any credit for insulin after hyperglycemia was associated with more
+subsequent hyperglycemia (OR 2.044, 1.914--2.182; 796.6 versus 657.1 per
+1,000) and hypoglycemia (1.298, 1.158--1.454), with pre-event covariates
+balanced (maximum standardized mean difference $<$0.001; E-value 1.72). The direction held with
+continuous adherence (OR 1.101 per 0.1 point, 1.086--1.117) and in
+documented diabetes (1.742, 1.608--1.887). The composite excluding routine
+monitoring was associated with less hyperglycemia (0.739, 0.699--0.780),
+but removing all monitoring reversed this (1.486, 1.413--1.563).}
 
 \rnote{R1.4}{Within the same admission the direction reversed
 (Figure~\ref{fig:within-admission}). Across 113,809 day pairs in 35,096
-admissions with early hyperglycemia, full versus no insulin adherence on a
-given day was followed the next day by mean glucose 12.3 mg/dL lower
-(10.7--14.0), 5.2 percentage points more readings at 70--180 mg/dL
-(4.2--6.1), 56.4 fewer hyperglycemia and 76.3 fewer severe hyperglycemia
-days per 1,000 (42.4--70.3 and 61.8--90.8), and 0.5 points more readings
-$\leq$70 mg/dL (0.2--0.7). Two days later the benefit was smaller but present
-(mean glucose $-$9.0 mg/dL, $-$10.9 to $-$7.1). Every band of
-partial adherence lowered next-day glucose by 9--14 mg/dL relative to
-days scored 0, with no further gain at higher bands, while readings
-$\leq$70 mg/dL rose gradually from 0.2 to 0.5 points. In the 1,397
-admissions without early hyperglycemia, mean glucose was 9.4 mg/dL lower
-(0.9--17.9) and severe hyperglycemia days 122.2 per 1,000 fewer
-(36.4--208.0) (Supplementary Tables~S15
-and~S16).}
+admissions with early hyperglycemia, full versus no insulin adherence was
+followed the next day by mean glucose 12.3 mg/dL lower (10.7--14.0), 5.2
+percentage points more readings at 70--180 mg/dL (4.2--6.1), 76.3 fewer
+severe hyperglycemia days per 1,000 (61.8--90.8), and 0.5 points more
+readings $\leq$70 mg/dL (0.2--0.7), with smaller effects two days later.
+Any partial adherence lowered next-day glucose by 9--14 mg/dL, with no
+further gain at higher bands. Without early hyperglycemia, mean glucose was
+9.4 mg/dL lower (0.9--17.9) (Supplementary Tables~S15 and~S16).}
 
 \rnote{R1.4}{Among 2,234 admissions anchored at the first hypoglycemic
 event, full adherence to the hypoglycemia-response recommendations was
-associated with 4.4 fewer subsequent days below 70 mg/dL per 100 monitored
-days (0.6--8.2) and 2.6 fewer below 54 mg/dL (0.1--5.1). The ORs for any
-recurrent and severe recurrent hypoglycemia were 0.820 (0.590--1.140) and
-0.704 (0.494--1.002).}
+associated with 4.4 fewer days below 70 mg/dL per 100 monitored days
+(0.6--8.2) and 2.6 fewer below 54 mg/dL (0.1--5.1).}
 
-\rnote{R1.5}{Among admissions with early hyperglycemia, the composite score
-was associated with lower linked mortality (OR 0.843, 0.764--0.931;
-E-value 1.62) and with fewer cardiovascular events (0.575,
-0.336--0.987), but not with infection (0.908, 0.699--1.180) or kidney
-complication (0.950, 0.779--1.157). With core covariates the pooled mortality OR was 0.996
-(0.918--1.081). Most other recommendations lacked overlap between adherence
-groups or had too few events to estimate (Supplementary Appendix~S11).
-Adding potassium, hemoglobin and albumin testing as covariates left the
-mortality OR unchanged (0.843, 0.764--0.931). As exposures, these processes
-went the opposite way: OR 1.553 (1.391--1.735) for their combined score,
-and 1.836, 2.954 and 1.592 for each (Figure~\ref{fig:adherence-mortality},
-bottom; Supplementary Table~S17). Without
-early hyperglycemia, adherence was not associated with mortality
-(continuous OR 1.038 per 0.1 point, 0.941--1.145).}
+\rnote{R1.5}{With early hyperglycemia, the composite score was associated
+with lower linked mortality (OR 0.843, 0.764--0.931; E-value 1.62; 0.996
+with core covariates only) and fewer cardiovascular events (0.575,
+0.336--0.987), but not with infection or kidney complications. Adding the
+control processes as covariates left the mortality OR unchanged (0.843);
+as exposures they went the opposite way (combined OR 1.553, 1.391--1.735;
+Figure~\ref{fig:adherence-mortality}, bottom; Supplementary Table~S17).
+Without early hyperglycemia, adherence was not associated with mortality
+(OR 1.038 per 0.1 point, 0.941--1.145). Most other recommendations lacked
+overlap or events (Supplementary Appendix~S11).}
 
-\subsection{Submitted propensity-weighted comparisons}
 
-\rfour{Tables~\ref{tab:iptw-overall} and~\ref{tab:iptw-patterns} show the
-submitted overall and component-level results for reference. Those models
-used outcome-specific admission windows and excluded admissions with an
-event before the model cutoff.}
-
-\begin{table}[t]
-\centering
-\caption{\rfour{Submitted} inverse probability of treatment weighting analysis of overall
-guideline adherence. Adherence was dichotomized at the median of each
-outcome's eligible population, so $\beta$ is the log-odds ratio comparing the
-above-median with the at-or-below-median group and OR $=\exp(\beta)$.
-Confidence intervals are unadjusted; $P$ values were adjusted across outcomes
-using the Benjamini--Hochberg false discovery rate procedure. Balance was
-assessed by the maximum standardized mean difference (SMD) after weighting.
-AKI, acute kidney injury; MI, myocardial infarction.}
-\label{tab:iptw-overall}
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrlrr}
-\toprule
-Outcome & $\beta$ & OR & 95\% CI (OR) & Max SMD & $P$ \\
-\midrule
-Hyperglycemia        & $-1.742$ & 0.175 & 0.154 to 0.199 & 0.019 & $<.001$ \\
-Severe hyperglycemia & $-0.724$ & 0.485 & 0.450 to 0.523 & 0.012 & $<.001$ \\
-30-day mortality     & $-0.586$ & 0.557 & 0.514 to 0.603 & 0.020 & $<.001$ \\
-Hypoglycemia         & $0.186$  & 1.204 & 1.090 to 1.331 & 0.034 & $<.001$ \\
-Severe hypoglycemia  & $0.121$  & 1.129 & 1.001 to 1.274 & 0.030 & .096 \\
-Hyperosmolality      & $0.106$  & 1.112 & 0.652 to 1.896 & 0.020 & .800 \\
-Ketoacidosis         & $0.116$  & 1.123 & 0.561 to 2.246 & 0.021 & .800 \\
-Inpatient MI         & $0.055$  & 1.057 & 0.732 to 1.523 & 0.020 & .800 \\
-Infection            & $-0.025$ & 0.975 & 0.809 to 1.175 & 0.020 & .800 \\
-Inpatient AKI        & $0.018$  & 1.018 & 0.888 to 1.168 & 0.022 & .800 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Only a subset of the recurrent component-level predictors remained significant
-after weighting, indicating that several predictive associations were largely
-explained by differences in baseline patient characteristics. A further six
-significant associations were set aside because weighting failed to achieve
-acceptable balance (maximum SMD, 0.90--2.46). All six concerned BMI or
-creatinine measurement on admission, for which adherence is near-universal, so
-that dichotomizing at the median produces groups too dissimilar to balance;
-those coefficients were numerically degenerate and are reported as
-non-estimable.
-
-\rfour{Eight component associations in the submitted analysis met the
-significance and balance criteria (Table~\ref{tab:iptw-patterns}). The estimates
-include associations between insulin management scores and recorded glycemic
-events and linked mortality. Glucose monitoring on admission was associated
-with greater odds of recorded hyperglycemia and severe hyperglycemia. More
-frequent testing provides more opportunities to detect these events.}
-
-\begin{table}[t]
-\centering
-\caption{\rfour{Submitted} inverse probability of treatment weighting analysis of individual
-guideline recommendations. Rows are the component--outcome pairs that were
-both statistically significant after false discovery rate correction and
-adequately balanced after weighting (maximum standardized mean difference
-$<$0.10). A further six significant associations, all concerning BMI or
-creatinine measurement on admission, failed the balance criterion (maximum
-standardized mean difference, 0.90--2.46) and are not reported.
-$^{\dagger}$Likely to reflect ascertainment rather than harm: the outcome is
-detected from glucose measurements, so more frequent early measurement
-increases the opportunity to record an event.}
-\label{tab:iptw-patterns}
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llrrlr}
-\toprule
-Outcome & Recommendation & $\beta$ & OR & 95\% CI (OR) & $P$ \\
-\midrule
-30-day mortality & Routine basal dosage
-  & $-0.291$ & 0.748 & 0.691 to 0.809 & $<.001$ \\
-30-day mortality & Routine glucose monitoring
-  & $-0.139$ & 0.870 & 0.809 to 0.937 & $<.001$ \\
-30-day mortality & Insulin after hyperglycemia
-  & $-0.098$ & 0.907 & 0.842 to 0.977 & .011 \\
-\midrule
-Severe hyperglycemia & Insulin after hyperglycemia
-  & $-1.514$ & 0.220 & 0.202 to 0.239 & $<.001$ \\
-Severe hyperglycemia & Routine basal dosage
-  & $-0.912$ & 0.402 & 0.372 to 0.434 & $<.001$ \\
-Severe hyperglycemia & Admission glucose monitoring$^{\dagger}$
-  & $0.752$ & 2.121 & 1.974 to 2.280 & $<.001$ \\
-\midrule
-Hyperglycemia & Admission glucose monitoring$^{\dagger}$
-  & $0.980$ & 2.664 & 2.389 to 2.971 & $<.001$ \\
-\midrule
-Hypoglycemia & Insulin after hyperglycemia
-  & $0.249$ & 1.283 & 1.163 to 1.416 & $<.001$ \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 % =====================================================================
 % Table 2 -- merged overall adherence + pre/post change

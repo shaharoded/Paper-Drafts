@@ -3,52 +3,38 @@
 
 \subsection{Principal findings}
 
-\rnote{R2.1}{Adherence was modestly higher in the later comparison period,
-more so when the later period was reweighted to the earlier case mix, but the overall score did not change at publication more than unrelated
-laboratory processes did. Glucose monitoring was the one area that rose
-beyond these controls.} Near-universal implementation was observed
-for several admission and medication-management actions, whereas the largest gaps were concentrated in
-insulin management. This pattern separates recommendations satisfied by a single
-discrete action, such as ordering a laboratory test or discontinuing a
-medication on admission, from those requiring repeated insulin decisions
-across the hospitalization.
+\rnote{R2.1}{Adherence was modestly higher in the later period, more so
+after reweighting to the earlier case mix, but the overall score did not
+change at publication more than unrelated laboratory processes did; only
+glucose monitoring rose beyond them.} Single discrete actions, such as
+ordering a test or stopping a drug on admission, were near-universal,
+whereas repeated insulin decisions across the stay had the largest gaps.
 
 \rnote{R1.4}{Early glycemic status determined which recommendations
-contributed to the score, and the submitted association between the
-composite and less hyperglycemia did not survive stratification. The
-composite was associated with less or more later hyperglycemia depending
-on whether monitoring components were included, so composite
-process--outcome associations are not interpretable on their own. At the
-recommendation level, insulin after hyperglycemia was associated with more
-later hyperglycemia when admissions were compared, which reflects
-confounding by indication: correction insulin follows persistent
-hyperglycemia, and persistent hyperglycemia predicts more of it. Comparing
-days of the same admission removes this, and the direction reversed: days
-with protocol-consistent insulin were followed by lower glucose, more
-readings in range and fewer hyperglycemic days, at the cost of a small rise
-in low readings. The benefit appeared with any protocol-consistent response
-and did not grow with fuller adherence. Adherence to the hypoglycemia-response
-recommendations, whose action and outcome are directly linked, was
-associated with fewer subsequent hypoglycemic days. The mortality
-association among admissions with early hyperglycemia was modest, with an
-E-value of 1.62. It was unchanged after adjusting for unrelated early care
-processes, which themselves went with higher mortality, so it is not
-explained by general care intensity, and it was absent where the insulin
-recommendations did not apply.}
+contributed to the score, and composite associations changed direction
+depending on whether monitoring was included, so composites are not
+interpretable on their own. Across admissions, insulin after hyperglycemia
+went with more later hyperglycemia, reflecting confounding by indication:
+insulin follows persistent hyperglycemia. Comparing days of the same
+admission removes this, and the direction reversed: protocol-consistent
+insulin was followed by lower glucose and fewer hyperglycemic days, with a
+small rise in low readings. The benefit appeared with any protocol-consistent
+response and did not grow with fuller adherence. Hypoglycemia-response
+adherence was associated with fewer recurrent hypoglycemic days. The
+mortality association with early hyperglycemia (E-value 1.62) was unchanged
+after adjusting for unrelated care processes, which themselves went with
+higher mortality, and was absent where the insulin recommendations did not
+apply.}
 
 \subsection{Implications}
 
-\rfour{Insulin following hyperglycemia and the frequency and dose components
-of routine basal insulin had the lowest measured adherence. These repeated
-care processes can be examined individually to understand when the expected
-actions were recorded and what circumstances may explain low scores.}
-\rnote{R2.2}{Evaluating such processes against outcomes requires anchoring
-on the event that makes each recommendation applicable and separating
-actions that respond to an outcome from actions that prevent it;
-component-level measurement makes both possible.}
-\rnote{R1.22}{The lowest-scoring processes are those with the strongest
-trial support: scheduled basal--bolus insulin improved glycemic control in
-RABBIT~2.\citep{umpierrez2007rabbit2}}
+\rfour{Insulin after hyperglycemia and routine basal insulin had the lowest
+measured adherence, and can be examined individually to understand when the
+expected actions were missed.} \rnote{R2.2}{Relating them to outcomes
+requires anchoring on the event that makes each recommendation applicable
+and separating actions that respond to an outcome from those that prevent
+it; component-level measurement makes both possible.} \rnote{R1.22}{These
+are also the processes with the strongest trial support, from RABBIT~2.\citep{umpierrez2007rabbit2}}
 
 This should not be read as an attribution of fault. A low adherence score
 records that the action expected by the guideline is absent from the record,
@@ -57,11 +43,10 @@ imminent procedure, a deliberate decision to tolerate higher glucose in a frail
 patient---is frequently the correct reason for a departure, and none of it is
 recoverable from records collected for clinical rather than research purposes.
 The measure is a population-level statistic, as is the inter-hospital variation
-reported here. \rnote{R1.12.3}{The system measures documented adherence at
-the recommendation level. In MIMIC-IV, 10 of 14 components produced scores
-after mapping the source inputs. The remaining components required home
-medication reconciliation, for which MIMIC-IV's hospital and ICU modules
-have no dedicated structured record (Supplementary Appendix~S10).}
+reported here. \rnote{R1.12.3}{In MIMIC-IV, 10 of 14 components produced
+scores after mapping; the rest require home medication reconciliation,
+which MIMIC-IV does not record in structured form (Supplementary
+Appendix~S10).}
 
 Nothing restricts the approach to recommendations a guideline already contains.
 Because each is declared externally as a pattern rather than implemented in
@@ -76,19 +61,11 @@ here.
 \subsection{Limitations}
 
 \ifdefined\JAMIAmarked\begingroup\color{red}\textbf{[R1.2]} \fi
-For insulin after hyperglycemia, the rule scores a missed dose only when a
-scheduled meal window overlaps a high-glucose interval and no modeled
-insulin-coverage interval overlaps that window. The rule assigns four hours
-of coverage after a qualifying insulin record. High glucose outside these windows
-creates no additional missed-dose penalty. Actual meal times and fasting
-status were unavailable, so a zero score may include appropriate withholding.
-In a sensitivity sample of 250 admissions, the mean score was 0.174 under
-the original schedule and ranged from 0.130 to 0.199 when we varied meal
-timing or window width (Supplementary Appendix~S6).
-In a separate sample of 500 admissions with a basal dose score, five used
-the default weight to score a dose. Varying the default from 65 to 88~kg
-changed the sample mean by less than 0.001, although the mean in those
-five admissions ranged from 0.611 to 0.749 (Supplementary Appendix~S7).
+Meal times and fasting status were unavailable, so a zero score for insulin
+after hyperglycemia may include appropriate withholding. Varying meal timing
+and window width moved the mean score by at most 0.045, and the default body
+weight changed the basal-dose score by less than 0.001 (Supplementary
+Appendices~S6 and~S7).
 \ifdefined\JAMIAmarked\endgroup\fi
 
 The design is observational, and none of the estimates should be read as causal
@@ -99,13 +76,8 @@ Direction was not uniform across outcomes, reflecting differences in indication
 and applicability. \rnote{R2.3}{Treatment indications, contraindications
 and goals of care were not recorded; the E-values were modest (1.6--1.9).}
 
-\rnine{Whole-admission scores can reflect changes in care during clinical
-deterioration. In the revised landmark analyses, we used the linked
-death date and checked sensitivity to assigning a death to one admission.
-Eligibility at each landmark conditions on the patient still being in
-hospital at that time.} \rfour{Dichotomizing adherence at the median
-summarizes a contrast between two score groups and obscures variation
-within those groups.}
+\rnine{Whole-admission scores can reflect care during deterioration, and
+landmark eligibility conditions on the patient still being in hospital.}
 
 Adherence and outcomes were ascertained during the same hospitalization, and
 detecting glycemic events depends on glucose being measured; routine glucose

@@ -9,29 +9,26 @@ network, represented in the Observational Medical Outcomes Partnership (OMOP)
 common data model. The assessed recommendations are those of the national
 position paper on the treatment of diabetes in hospitalization in a general
 hospital,\citep{hochberg2023inpatient} issued in September 2023.
-\rtemporal{Several recommendations were already reflected in care before
-formal publication. September 2023 is the common reference point for the
-time-series analysis. \rnote{R2.1}{The position paper updated a 2009 national
-protocol.\citep{il2009protocol} Five of the fourteen assessed recommendations
-were new in 2023 (glucose monitoring during corticosteroid therapy, creatinine
-measurement on admission, withholding the SGLT2 inhibitor and sulfonylurea
-group, and discontinuing antidiabetic agents on admission and after
-hypoglycemia), the weight-based basal dose was revised, and the remaining
-eight restated 2009 practice. Training to align all six hospitals on a single protocol
-began with publication.} The descriptive comparison uses August 2022--July
-2023 as the prepublication period and August 2024--December 2025 as the
-later period\rnote{R2.1}{, excluding the intervening year to allow for
-adoption}. The time series includes the intervening months.}
+\rtemporal{September 2023 is the reference point for the time series.
+\rnote{R2.1}{The position paper updated a 2009 national
+protocol:\citep{il2009protocol} five of the fourteen assessed recommendations
+were new (glucose monitoring during corticosteroids, creatinine on
+admission, withholding the SGLT2 inhibitor and sulfonylurea group, and discontinuing antidiabetic
+agents on admission and after hypoglycemia), the basal dose was revised, and
+eight restated 2009 practice. Training across the six hospitals began with
+publication.} The descriptive comparison uses August 2022--July 2023 as the
+prepublication period and August 2024--December 2025 as the later
+period\rnote{R2.1}{, excluding the intervening year for adoption}; the time
+series includes all months.}
 
 Kineret was not mapped to an international coding system at the time of this
 work, so a dataset-specific concept index---a many-to-one mapping from local
 codes onto the concepts named in the knowledge base---was curated first.
 The curated indices are provided as supplementary material, and the
 curation procedure is described in Supplementary Appendix~S1.
-\rnote{R1.12.3}{The index allows the scoring engine to use a common input
-representation. Applying the rules to another source depends on mapping the
-required concepts, units, and timestamps. We assessed scoring coverage in a
-separately prepared MIMIC-IV extract (Supplementary Appendix~S10).}
+\rnote{R1.12.3}{Applying the rules to another source requires mapping the
+same concepts, units and timestamps; we assessed this in MIMIC-IV
+(Supplementary Appendix~S10).}
 
 \subsection{Cohort definition}
 \label{sec:cohort-definition}
@@ -46,31 +43,14 @@ criteria: a documented diabetes
 diagnosis from a manually curated list of concept identifiers; recurrent
 hyperglycemia, two glucose measurements $\geq$180 mg/dL separated by 2 to 24
 hours; or extreme hyperglycemia, any glucose measurement $\geq$250 mg/dL.
-Hypoglycemia was deliberately not an entry criterion: the cohort is defined by
-hyperglycemic burden, and hypoglycemia is treated throughout as an outcome
-rather than as a route into the study population. Full eligibility rules are
+Hypoglycemia was not an entry criterion; it is treated as an outcome. Full
+eligibility rules are
 given in Supplementary Appendix~S1.
 \rnote{R1.19}{Data access was limited to approximately 30,000 patients
-meeting these diabetes or hyperglycemia criteria, and all of their
-admissions in the study period were screened for eligibility. Monthly
-admission counts therefore reflect this patient sample rather than total
-hospital volume.}
+meeting these criteria, all of whose admissions were screened, so monthly
+counts reflect this sample rather than hospital volume.}
 \rnine{Supplementary Figure~S1 shows cohort selection and the analytic
 populations for the mortality analyses.}
-
-\subsection{Abstraction input}
-
-The \emph{temporal input} is a long-format table in which each row records one
-time-stamped clinical fact, with structural tokens inserted to make the
-admission timeline explicit---notably recurring \textsc{meal} tokens, assumed
-to fall at fixed daily times because meal times are not recorded in the source
-data. The \emph{context input} holds one row per admission of baseline
-characteristics from the first 48 hours, from which a modified Charlson
-comorbidity index (CCI) was computed (Supplementary Appendix~S1).
-
-\rthree{Home medication use was ascertained from the chronic-medication list
-recorded by a clinician at admission (Kineret drug type 32865). Inpatient
-administrations were identified separately (drug types 32818 and 32833).}
 
 \subsection{Guideline adherence assessment}
 
@@ -95,12 +75,10 @@ fixed-length windows.
 
 Compliance is graded rather than binary. Each constraint carries a trapezoidal
 membership function mapping observed timing, frequency, or value to $[0,1]$.
-\rnote{R1.14}{For example, for patients established on basal insulin at home,
-a first inpatient basal dose within 36 hours of admission scores 1, credit
-declines linearly to 0 at 48 hours, and a dose at 42 hours scores 0.5.
-Insulin after hyperglycemia is the exception: it is defined by overlap
-between a meal window and elevated glucose, so each opportunity scores 1 or
-0 (Supplementary Appendix~S3).} Three constraint types are
+\rnote{R1.14}{For example, for patients on home basal insulin, a first
+inpatient basal dose within 36 hours scores 1, falling linearly to 0 at 48
+hours; insulin after hyperglycemia scores each opportunity 1 or 0
+(Supplementary Appendix~S3).} Three constraint types are
 used---\emph{time}, \emph{value}, and \emph{cyclic}---corresponding to the
 compliance aspects reported below. An unanswered anchor
 scores 0 where the recommendation requires an action, and 1 where it requires
@@ -111,12 +89,10 @@ zero, so inapplicable recommendations do not depress the score.
 Fourteen recommendations were formalized by the first author under the guidance
 of two co-authors specializing in temporal reasoning and in diabetes care, who
 reviewed them for clinical fidelity against the source position paper.
-\rnote{R1.1}{During development, the knowledge base was validated against
-patient records: the clinical authors reviewed the trajectories of several
-dozen patients, sampled across the patterns, to check how each pattern scored
-against the patient's course. This validation was not blinded, in line
-with earlier computational work from our group that builds on
-clinician-specified temporal-abstraction
+\rnote{R1.1}{During development, the clinical authors validated the
+knowledge base by reviewing the trajectories of several dozen patients
+sampled across the patterns, unblinded, as in earlier work from our group
+on clinician-specified temporal-abstraction
 knowledge.\citep{weismanraymond2023provision,weismanraymond2026predicting}} Scoring
 is retrospective and offline: the procedure issues no recommendation and
 returns nothing to the treating team. Thresholds and the full pattern
@@ -133,11 +109,10 @@ explicit knowledge base. Thirty-day mortality was taken from linked death
 records, defined as death between 14 days before and 30 days after the recorded
 discharge datetime, the backward tolerance capturing in-hospital deaths whose
 death record precedes the discharge timestamp.
-\rnine{The original linkage was applied to each admission, allowing multiple
-admissions to link to the same death. Data preparation encoded the flag as a
-death marker at recorded discharge. The submitted mortality models applied
-their time cutoffs to this marker. The mortality audit used the linked death
-date to check timing and repeated attribution (Supplementary Appendix~S9).}
+\rnine{Because linkage was applied per admission, several admissions could
+link to one death, and the submitted models applied their cutoffs to a
+death marker placed at discharge; the revised analyses use the linked death
+date (Supplementary Appendix~S9).}
 Operational definitions are given in Supplementary Appendix~S2.
 
 \subsection{Statistical analysis}
@@ -157,37 +132,23 @@ discovery rate (FDR) procedure.\citep{benjamini1995controlling} Monthly means ca
 from the within-month standard error, and the temporal trend is an ordinary
 least-squares fit to those means in the descriptive plot.
 
-\rtemporal{We used the prepublication trend as the reference for segmented
-regression of monthly mean adherence, pooled across hospitals and fitted
-for each hospital. The models estimate the change in level and the change
-in slope at September 2023. The pooled model includes hospital fixed
-effects, and monthly uncertainty estimates account for serial correlation.
-Sensitivity analyses use October 2023 as the first full month after
-publication and admission-level models with uncertainty clustered by
-patient.} \rnote{R2.1}{As concurrent controls we used care processes the
-guideline does not address, recorded in the same hospitals and months:
-potassium, hemoglobin and albumin measured within 24 hours of admission. The
-controlled series is the monthly score minus the control, and the same
-segmented model was fitted to each recommendation.} \rnote{R1.19}{Because
-the case mix changed between periods, we repeated the period comparison and
-the segmented models with each month directly standardized to the
+\rtemporal{Segmented regression of monthly mean adherence, pooled with
+hospital fixed effects and fitted per hospital, estimated level and slope
+changes at September 2023 against the prepublication trend, with errors
+robust to serial correlation. Sensitivity analyses used October 2023 and
+patient-clustered admission-level models.} \rnote{R2.1}{Concurrent controls
+were care processes the guideline does not address, recorded in the same
+hospitals: potassium, hemoglobin and albumin measured within 24 hours of
+admission, modeled as score minus control.} \rnote{R1.19}{Because case mix
+changed, we repeated these analyses with months standardized to the
 prepublication distribution of hospital, documented diabetes, glucose entry
-and early hyperglycemia (onset within 48 hours).}
-
-\rnine{Whole-admission mortality models used the same complete-case sample
-for the unadjusted estimates and the estimates adjusted for age, sex,
-modified CCI, and hospital. We report both odds ratios (ORs) per 0.1-point
-increase in adherence, with standard errors clustered by patient. We
-compared the original linkage rule with one admission per linked death.
-These models describe associations with adherence across the whole stay.}
+and hyperglycemia within 48 hours.}
 
 To identify which individual recommendations were associated with each
-complication, one model was fitted per complication at cutoffs of 24, 48, and
-72 hours. \rfour{In the submitted analyses, the cutoff determined eligibility
-for each admission--complication pair. Admissions with a recorded event before
-the cutoff were excluded. Adherence was summarized from admission until the
-first later recorded event for positive admissions or until discharge for
-negative admissions.}
+complication, one model was fitted per complication at cutoffs of 24, 48, and 72 hours.
+\rfour{In these submitted models, the cutoff set eligibility, admissions
+with an event before it were excluded, and adherence ran from admission to
+the first later event or discharge.}
 Models were fitted by bias-reduced (Firth penalized-likelihood) logistic
 regression,\citep{firth1993bias} unpenalized maximum likelihood having failed
 to converge under separation for most complications. Correlated predictors were
@@ -197,68 +158,45 @@ windows. To avoid mechanical circularity, routine glucose monitoring was
 excluded from the glycemic models, since glucose measurement is itself the
 mechanism by which those events are detected.
 
-\rfour{Overall adherence and the recurrent components were also analyzed using
-inverse probability of treatment weighting, comparing admissions above the
-median with those at or below it in each outcome's eligible population.}
-\rnote{R1.7}{The median split was retained for comparison with the submitted
-analysis; it is not required by the design, since propensity methods extend to
-continuous exposures.\citep{hirano2004propensity, fong2018covariate} We
-therefore also modeled adherence as a continuous exposure by logistic outcome
-regression with the same covariates, reporting the OR per 0.1-point increase
-and standardized risks at the 25th and 75th score percentiles.}
-Propensity scores \citep{rosenbaum1983central} were estimated by bias-reduced logistic
-regression, converted to stabilized weights and trimmed at the 1st and 99th
-percentiles. Balance was assessed by the maximum post-weighting standardized
-mean difference (SMD),\citep{austin2009balance} with
-$<$0.10 required for an estimate to be interpretable; pairs failing this are
-reported as non-estimable. Confidence intervals are unadjusted throughout, so an
-interval excluding the null may accompany a nonsignificant adjusted $P$ value.
+\rnote{R1.7}{Adherence was also modeled as a continuous exposure, reporting
+the OR per 0.1-point increase from logistic regression with the same
+covariates.\citep{hirano2004propensity, fong2018covariate}}
 Analyses used Python 3.13 (Supplementary Appendix~S1).
 
-\rnote{R1.4}{The revised outcome analyses used two designs. In the
-landmark design, adherence was fixed at hour 48 from opportunities completed
-by then, and results were stratified by recorded hyperglycemia before the
-landmark. Because the insulin recommendations apply whenever hyperglycemia
-occurs, the primary analysis for them was event-anchored: each admission
-entered at its first hyperglycemic event up to day 12, adherence was scored
-through 48 hours after that event, and outcomes were counted from the end of
-that window to day 14 or discharge. Hypoglycemia-response recommendations
-were anchored in the same way at the first hypoglycemic event. Eligibility
-used only diagnoses and glucose values recorded before the cutoff. Besides
-recorded events, glycemic outcomes included glucometrics per monitored
-day: days with glucose $\geq$180 and $\geq$250 mg/dL, days with glucose
-$<$70 and $<$54 mg/dL, and day-mean glucose. Glucose-monitoring components
-were removed from exposures used for glycemic, hyperosmolality and
-ketoacidosis outcomes.}
+\rnote{R1.4}{The revised outcome analyses were stratified by recorded
+hyperglycemia before the cutoff, and eligibility used only data recorded
+before it. In the landmark design, adherence was fixed at hour 48. Because
+the insulin recommendations apply whenever hyperglycemia occurs, their
+primary analysis was anchored at the first hyperglycemic event up to day 12:
+adherence was scored for 48 hours after it, and outcomes were counted from
+then to day 14 or discharge. Hypoglycemia-response recommendations were
+anchored at the first hypoglycemic event. Glycemic outcomes also included
+glucometrics per monitored day (days $\geq$180, $\geq$250, $<$70 and
+$<$54 mg/dL; day-mean glucose). Glucose-monitoring components were removed
+from exposures for glycemic, hyperosmolality and ketoacidosis outcomes.}
 
-\rnote{R1.4}{Because insulin is given in response to high glucose,
-comparisons between admissions confound treatment with its indication. We
-therefore also compared days within the same admission. Each admission day
-K (24-hour periods from admission, K = 1--12) received an insulin score, the
-mean of the insulin-after-hyperglycemia and routine-basal scores, and was
-paired with day K+1 or K+2, lying fully within the stay and with at least
-one glucose reading. Outcomes were mean glucose, the shares of readings at
-70--180, $\geq$180 and $\leq$70 mg/dL, and the Mediator-recorded glycemic
-events present on that day. Linear models with admission fixed effects
-were adjusted for day-K glucose (mean, peak, share $\geq$180 mg/dL, any
-reading $\leq$70 mg/dL), number of tests and day number, and for events
-also for the events present on day K. The score was entered as a line from
-0 to 1 and, for dose-response, in bands relative to days scored 0. Analyses
-were stratified by early hyperglycemia, and confidence intervals clustered
-by patient.}
+\rnote{R1.4}{Because insulin follows high glucose, we also compared days
+within the same admission. Each day K (24-hour periods from admission,
+K = 1--12) was scored as the mean of the insulin-after-hyperglycemia and
+routine-basal scores and paired with day K+1 or K+2 within the stay.
+Outcomes were mean glucose, the shares of readings at 70--180, $\geq$180
+and $\leq$70 mg/dL, and Mediator glycemic events. Linear models with
+admission fixed effects adjusted for day-K glucose, number of tests, day
+number and, for events, day-K events; the score entered linearly and in
+bands.}
 
 \rnote{R1.5}{All covariates were measured before the cutoff. The core set
-comprised age, sex, hospital, admission year and comorbidity score. The
+comprised age, sex, hospital, admission year and modified Charlson comorbidity index. The
 extended set, used for primary estimates, added mean and peak glucose,
 number of glucose tests, readings $\geq$180 and $\geq$250 mg/dL, any
 hypoglycemia, hours from admission to the anchor, documented diabetes, home
 basal insulin, home antidiabetic and SGLT2-group drugs, corticosteroids,
 serum creatinine, and inpatient and emergency visits in the previous six
 months. Entropy balancing on means and squares was the primary weighting
-method and logistic IPTW a sensitivity analysis. Exposures compared any
-credit with none, or full with less than full adherence when most admissions
-scored 1. We report weighted risks per 1,000 and E-values.\citep{vanderweele2017evalue} Confidence intervals were clustered by patient (Appendix~S11). As a falsification test, the mortality model
-was repeated with three care processes the guideline does not address
-(potassium, hemoglobin and albumin measured within 24 hours of admission)
-as exposures, and the diabetes estimate was re-estimated with them added as
-covariates.}
+method and inverse probability of treatment weighting a sensitivity
+analysis. Exposures compared any credit with
+none, or full with less than full adherence when most admissions scored 1.
+We report weighted risks per 1,000, E-values,\citep{vanderweele2017evalue}
+and CIs clustered by patient (Supplementary Appendix~S11). As a
+falsification test, the mortality model was repeated with the control
+processes above as exposures and as added covariates.}

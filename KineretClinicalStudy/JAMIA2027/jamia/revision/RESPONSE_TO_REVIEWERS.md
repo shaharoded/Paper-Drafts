@@ -40,13 +40,13 @@ For the default-weight sensitivity, we replayed the basal dose component in a se
 
 Insulin data are administration records, not orders. Inpatient drug records in Kineret are documented administrations (drug types 32818 and 32833), and each carries the administration timestamp used by the rule. NPO status and nutrition support were not modeled because the extract contains no structured record of either. A zero for a meal window can therefore include insulin appropriately withheld from a fasting patient, and we state this in the Limitations.
 
-**Location in the revision** Methods (“Abstraction input”) for administration records; Discussion (“Limitations”) for meal timing, fasting and nutrition support; Supplementary Appendices S6 (meal timing) and S7 (default body weight) [final page and line references].
+**Location in the revision** Supplementary Appendix S1 (“Abstraction input”) for administration records; Discussion (“Limitations”) for meal timing, fasting and nutrition support; Supplementary Appendices S6 (meal timing) and S7 (default body weight) [final page and line references].
 
 ### R1.3 — Home medications and the SGLT2 discontinuation score
 
 **Answer 1.3** A clinician records chronic medications at admission. We used the corresponding Kineret drug type (32865) to ascertain documented home use and drug types 32818 and 32833 to identify inpatient administrations. We have clarified the scope of the rule previously labeled "SGLT2 discontinuation." The protocol groups SGLT2 inhibitors, repaglinide, glimepiride, glyburide, and glipizide for withholding throughout hospitalization. Among admissions with documented home use of a drug in this group, a score of 1 means that no administration of any drug in the group was recorded during the stay. This interpretation assumes complete recording of inpatient administrations. We agree that formulary practice can produce the same observation. Kineret contains no record of the clinician's decision or reason for withholding a drug, so we cannot distinguish deliberate discontinuation from formulary practice.
 
-**Location in the revision** Methods, "Abstraction input". Results and Table 2, "Withholding selected home drugs throughout stay". Supplementary Table S1, corresponding rule description. [Add final page and line references.]
+**Location in the revision** Supplementary Appendix S1, "Abstraction input". Results and Table 2, "Withholding selected home drugs throughout stay". Supplementary Table S1, corresponding rule description. [Add final page and line references.]
 
 ### R1.4 — Applicability, early glycemia, and missing features
 
@@ -130,7 +130,7 @@ The hypoglycemia findings measure different things. The correlation in the submi
 
 ### R1.12 — International recommendations and portability
 
-**Response** (1–2) New Supplementary Appendix S12 (Table S18) maps each recommendation to the ADA Standards of Care 2026, Section 16, and to the Endocrine Society inpatient guidelines (2022, and 2012 where the 2022 update is silent). All 14 recommendations have a counterpart in at least one of them. BMI and creatinine measurement on admission are not stand-alone recommendations in either, but both are inputs these guidelines require for insulin dosing: the starting dose is weight-based, and the Endocrine Society lowers it when GFR is below 60 mL/min. The Israeli guideline makes these measurements explicit.
+**Response** (1–2) New Supplementary Appendix S12 (Table S20) maps each recommendation to the ADA Standards of Care 2026, Section 16, and to the Endocrine Society inpatient guidelines (2022, and 2012 where the 2022 update is silent). All 14 recommendations have a counterpart in at least one of them. BMI and creatinine measurement on admission are not stand-alone recommendations in either, but both are inputs these guidelines require for insulin dosing: the starting dose is weight-based, and the Endocrine Society lowers it when GFR is below 60 mL/min. The Israeli guideline makes these measurements explicit.
 
 The glycemic thresholds match ADA: hypoglycemia below 70 and below 54 mg/dL, and insulin initiation at 180 mg/dL or above confirmed twice within 24 hours. Our severe-hyperglycemia outcome threshold (250 mg/dL) has no ADA equivalent. Two parameters differ. The Israeli full-credit daily basal dose, 0.2–0.6 units/kg, reaches about twice the ADA basal share (about 0.15–0.3 units/kg, half of a 0.3–0.6 units/kg total daily dose). ADA also allows SGLT2 inhibitors to continue for heart failure, while our rule credits withholding in all patients. Because the glycemic thresholds coincide, rescoring under ADA parameters would change only the basal dose component. We assess adherence to the Israeli protocol that governed care in these hospitals, so we report this difference rather than rescore against a guideline the clinicians were not following. Supplementary Appendix S7 reports how the basal dose component responds to its main encoding assumption, the default body weight.
 
@@ -142,7 +142,7 @@ After mapping, Mediator generated scores for **10 of the 14 components**. The re
 
 We included the home-use condition to limit scoring to patients who had a relevant drug to withhold or an established basal insulin regimen to continue. Mediator can also encode rules based entirely on inpatient records. Using inpatient criteria for these actions would change which admissions are scored, so the portability assessment retained the original definitions. We revised the portability language in the Background, Methods, and Discussion. Supplementary Appendix S10 reports mapping effort and scoring coverage. The clinical outcome analyses remain based on Kineret.
 
-**Location in the revision** Background, Methods (“Study design and data source”), Discussion, and Supplementary Appendix S10 (“MIMIC-IV portability assessment”) for item 3. Supplementary Appendix S12 (“Crosswalk to international inpatient guidelines”) and Table S18 for items 1–2 [final page and line numbers].
+**Location in the revision** Background, Methods (“Study design and data source”), Discussion, and Supplementary Appendix S10 (“MIMIC-IV portability assessment”) for item 3. Supplementary Appendix S12 (“Crosswalk to international inpatient guidelines”) and Table S20 for items 1–2 [final page and line numbers].
 
 ### R1.13 — Eligible denominators
 
@@ -160,7 +160,7 @@ We included the home-use condition to limit scoring to patients who had a releva
 
 **Response** We report both the unadjusted and adjusted analyses of whole-admission adherence per 0.1-point increase on the same sample of 48,316 admissions. The ORs were 0.829 (95% CI 0.809–0.850) and 0.827 (0.805–0.849), respectively. With one admission per linked death, the corresponding ORs were 0.824 (0.804–0.844) and 0.821 (0.800–0.844).
 
-**Location in the revision** Mortality results [final page, lines, and table/figure identifiers].
+**Location in the revision** Supplementary Appendix S11 (“Whole-admission associations and submitted propensity-weighted comparisons”) [final page, lines, and table/figure identifiers].
 
 ### R1.16 — Sparse mortality bin and nonmonotonic gradient
 
@@ -240,7 +240,7 @@ The revised analyses show why this granularity matters. The same composite score
 
 ## Additional changes identified during revision
 
-(1) The submitted outcome models used outcome-specific admission windows and excluded admissions with an event before the cutoff; this is now stated, and the submitted tables are retained in the supplement for reference. (2) The submitted Firth models median-imputed missing QA aspects with indicators (Answer 1.4). (3) The submitted mortality count mixed admission- and person-level denominators (Answer 1.9). (4) An earlier audit counted only intravenous insulin; the corrected exposure is in Answer 1.19.
+(1) The submitted outcome models used outcome-specific admission windows and excluded admissions with an event before the cutoff; this is now stated, and the submitted tables, with the whole-admission mortality models, are retained in Supplementary Appendix S11 for reference. (2) The submitted Firth models median-imputed missing QA aspects with indicators (Answer 1.4). (3) The submitted mortality count mixed admission- and person-level denominators (Answer 1.9). (4) An earlier audit counted only intravenous insulin; the corrected exposure is in Answer 1.19.
 
 Sincerely,
 

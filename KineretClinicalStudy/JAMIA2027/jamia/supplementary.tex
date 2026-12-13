@@ -74,6 +74,20 @@ duration. Dimension tables enumerating the distinct clinical, measurement,
 and drug concepts, together with their units and administration routes, were
 derived from the unified tables and used to support concept curation.
 
+\paragraph{Abstraction input.}
+\ifdefined\JAMIAmarked\begingroup\color{red}\textbf{[Moved from the main text; R1.2, R1.3]} \fi
+The \emph{temporal input} is a long-format table in which each row records one
+time-stamped clinical fact, with structural tokens inserted to make the
+admission timeline explicit, notably recurring \textsc{meal} tokens, assumed
+to fall at fixed daily times because meal times are not recorded in the source
+data. The \emph{context input} holds one row per admission of baseline
+characteristics from the first 48 hours, from which a modified Charlson
+comorbidity index (CCI) was computed. Home medication use was ascertained
+from the chronic-medication list recorded by a clinician at admission
+(Kineret drug type 32865). Inpatient administrations were identified
+separately (drug types 32818 and 32833).
+\ifdefined\JAMIAmarked\endgroup\fi
+
 \paragraph{Concept curation.}
 Candidate codes for each target concept were surfaced by descriptive
 analytics over the dimension tables, ranked by frequency of occurrence and by
@@ -1099,6 +1113,116 @@ that remained significant with a consistent direction across all three
 observation-window definitions (24, 48, and 72 hours).}
 \label{fig:recurring-guidelines}
 \end{center}
+\ifdefined\JAMIAmarked\endgroup\fi
+
+\subsection{Whole-admission associations and submitted propensity-weighted comparisons}
+\label{app:whole-admission}
+\ifdefined\JAMIAmarked\begingroup\color{red}\textbf{[Moved from the main text; R1.7, R1.9, R1.11]} \fi
+Whole-admission mortality ORs per 0.1-point increase in adherence,
+unadjusted and adjusted for age, sex, modified CCI and hospital, used one
+complete-case sample with patient-clustered errors, under the original
+linkage and with one admission per linked death (Appendix~S9). The ORs were
+0.829 (95\% CI 0.809--0.850) and 0.827 (0.805--0.849) on the same 48,316
+admissions, and 0.824 (0.804--0.844) and 0.821 (0.800--0.844) with one
+admission per linked death. These models describe associations with
+adherence across the whole stay. Adherence to the insulin-management
+recommendations showed negligible correlation with subsequent hypoglycemic
+burden ($r=0.052$; severe, $r=0.056$; $n=40{,}719$). With an event rate near
+5\%, this is compatible with a clear difference in the probability of any
+event between weighted adherence groups (OR 1.609, 1.451--1.785, in the
+aligned 48-hour sample of 34,365 admissions).
+
+The submitted analysis compared overall adherence and the recurrent
+components by inverse probability of treatment weighting (IPTW), above
+versus at or below the median of each outcome's eligible population; the
+median split is kept for comparison with the submission. Those models used
+outcome-specific admission windows and excluded admissions with an event
+before the model cutoff. Propensity scores\citep{rosenbaum1983central} were
+estimated by bias-reduced logistic regression, converted to stabilized
+weights and trimmed at the 1st and 99th percentiles. Balance was assessed by
+the maximum post-weighting standardized mean difference
+(SMD),\citep{austin2009balance} with $<$0.10 required for an estimate to be
+interpretable; pairs failing this are reported as non-estimable. Confidence
+intervals are unadjusted, so an interval excluding the null may accompany a
+nonsignificant adjusted $P$ value. After weighting, eight component
+associations met the significance and balance criteria
+(Table~\ref{tab:iptw-patterns}). Six more, all for BMI or creatinine
+measurement on admission, failed balance because adherence was
+near-universal. Admission glucose monitoring was associated with more
+recorded hyperglycemia, which more frequent testing detects.
+
+\begin{center}\begin{minipage}{\textwidth}
+\captionof{table}{Submitted inverse probability of treatment weighting analysis of overall
+guideline adherence. Adherence was dichotomized at the median of each
+outcome's eligible population, so $\beta$ is the log-odds ratio comparing the
+above-median with the at-or-below-median group and OR $=\exp(\beta)$.
+Confidence intervals are unadjusted; $P$ values were adjusted across outcomes
+using the Benjamini--Hochberg false discovery rate procedure. Balance was
+assessed by the maximum standardized mean difference (SMD) after weighting.
+AKI, acute kidney injury; MI, myocardial infarction.}
+\label{tab:iptw-overall}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrlrr}
+\toprule
+Outcome & $\beta$ & OR & 95\% CI (OR) & Max SMD & $P$ \\
+\midrule
+Hyperglycemia        & $-1.742$ & 0.175 & 0.154 to 0.199 & 0.019 & $<.001$ \\
+Severe hyperglycemia & $-0.724$ & 0.485 & 0.450 to 0.523 & 0.012 & $<.001$ \\
+30-day mortality     & $-0.586$ & 0.557 & 0.514 to 0.603 & 0.020 & $<.001$ \\
+Hypoglycemia         & $0.186$  & 1.204 & 1.090 to 1.331 & 0.034 & $<.001$ \\
+Severe hypoglycemia  & $0.121$  & 1.129 & 1.001 to 1.274 & 0.030 & .096 \\
+Hyperosmolality      & $0.106$  & 1.112 & 0.652 to 1.896 & 0.020 & .800 \\
+Ketoacidosis         & $0.116$  & 1.123 & 0.561 to 2.246 & 0.021 & .800 \\
+Inpatient MI         & $0.055$  & 1.057 & 0.732 to 1.523 & 0.020 & .800 \\
+Infection            & $-0.025$ & 0.975 & 0.809 to 1.175 & 0.020 & .800 \\
+Inpatient AKI        & $0.018$  & 1.018 & 0.888 to 1.168 & 0.022 & .800 \\
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+
+\begin{center}\begin{minipage}{\textwidth}
+\captionof{table}{Submitted inverse probability of treatment weighting analysis of individual
+guideline recommendations. Rows are the component--outcome pairs that were
+both statistically significant after false discovery rate correction and
+adequately balanced after weighting (maximum standardized mean difference
+$<$0.10). A further six significant associations, all concerning BMI or
+creatinine measurement on admission, failed the balance criterion (maximum
+standardized mean difference, 0.90--2.46) and are not reported.
+$^{\dagger}$Likely to reflect ascertainment rather than harm: the outcome is
+detected from glucose measurements, so more frequent early measurement
+increases the opportunity to record an event.}
+\label{tab:iptw-patterns}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrlr}
+\toprule
+Outcome & Recommendation & $\beta$ & OR & 95\% CI (OR) & $P$ \\
+\midrule
+30-day mortality & Routine basal dosage
+  & $-0.291$ & 0.748 & 0.691 to 0.809 & $<.001$ \\
+30-day mortality & Routine glucose monitoring
+  & $-0.139$ & 0.870 & 0.809 to 0.937 & $<.001$ \\
+30-day mortality & Insulin after hyperglycemia
+  & $-0.098$ & 0.907 & 0.842 to 0.977 & .011 \\
+\midrule
+Severe hyperglycemia & Insulin after hyperglycemia
+  & $-1.514$ & 0.220 & 0.202 to 0.239 & $<.001$ \\
+Severe hyperglycemia & Routine basal dosage
+  & $-0.912$ & 0.402 & 0.372 to 0.434 & $<.001$ \\
+Severe hyperglycemia & Admission glucose monitoring$^{\dagger}$
+  & $0.752$ & 2.121 & 1.974 to 2.280 & $<.001$ \\
+\midrule
+Hyperglycemia & Admission glucose monitoring$^{\dagger}$
+  & $0.980$ & 2.664 & 2.389 to 2.971 & $<.001$ \\
+\midrule
+Hypoglycemia & Insulin after hyperglycemia
+  & $0.249$ & 1.283 & 1.163 to 1.416 & $<.001$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
 \ifdefined\JAMIAmarked\endgroup\fi
 
 \section{Crosswalk to international inpatient guidelines}
