@@ -1,0 +1,88 @@
+Source: Kineret VM output from Mediator analysis/revision/Coauthor_supporting_analyses.ipynb (cell H introduced in 417af45).
+Section H transcribed from five screenshots. Highlighted overlap rows appear once, and wrapped values are joined.
+The preflight transcript begins at the first visible line.
+
+Resolved raw inputs: {'glucose': ('GLUCOSE_MEASURE',), 'creatinine': ('CREATININE_SERUM_MEASURE',), 'diabetes diagnosis': ('DIABETES_DIAGNOSIS',), 'steroids': ('STEROIDS_IV_BITZUA', 'STEROIDS_PO_BITZUA'), 'home_basal': ('BASAL_HOME_BITZUA',), 'home_antidiabetic': ('ANTIDIABETIC_HIGH_HYPO_HOME_BITZUA',), 'home_sglt2': ('SGLT2_HOME_BITZUA',)}
+Resolved ITS controls: {'Potassium in first 24h': ('POTASSIUM_MEASURE',), 'Hemoglobin in first 24h': ('HEMOGLOBIN_MEASURE',), 'Albumin in first 24h': ('ALBUMIN_SERUM_MEASURE',)}
+R1.18 inputs present: ('KETOACIDOSIS', 'KETOACIDOSIS_OBS', 'BICARBONATE_MEASURE', 'KETONES_SERUM_MEASURE', 'KETONES_URINE_MEASURE', 'PH_MEASURE', 'TROPONIN_MEASURE')
+R1.18 inputs absent from extract: []
+Outcome concepts absent from OutputPatientData: []
+Study cohort check: {'table1_admissions': 48354, 'table1_people': 29577, 'saved_death_flags': 3000, 'linked_death_flags': 3000, 'single_admission_flags': 2834, 'not_comparable_death_admissions': 36, 'conflicting_death_people': 17, 'ambiguous_death_assignment_people': 0, 'no_temporal_bounds': 0, 'admit_times_differ_gt_one_second': 0, 'end_times_differ_gt_one_second': 0, 'conflicting_static_admissions': 0}
+ROUTINE_GLUCOSE_MEASURE_ON_ADMISSION: engine=ROUTINE_GLUCOSE_MEASURE_ON_ADMISSION_PATTERN, QA=ROUTINE_GLUCOSE_MEASURE_ON_ADMISSION_PATTERN
+ROUTINE_GLUCOSE_MEASURE: engine=ROUTINE_GLUCOSE_MEASURE_PATTERN, QA=ROUTINE_GLUCOSE_MEASURE_PATTERN
+ROUTINE_GLUCOSE_MEASURE_ON_STEROIDS: engine=ROUTINE_GLUCOSE_MEASURE_ON_STEROIDS_PATTERN, QA=ROUTINE_GLUCOSE_MEASURE_ON_STEROIDS_PATTERN
+BMI_MEASURE_ON_ADMISSION: engine=BMI_MEASURE_ON_ADMISSION_PATTERN, QA=BMI_MEASURE_ON_ADMISSION_PATTERN
+CREATININE_MEASURE_ON_ADMISSION: engine=CREATININE_MEASURE_ON_ADMISSION_PATTERN, QA=CREATININE_MEASURE_ON_ADMISSION
+STOP_ANTIDIABETICS_ON_ADMISSION: engine=STOP_ANTIDIABETICS_ON_ADMISSION_PATTERN, QA=STOP_ANTIDIABETICS_ON_ADMISSION_PATTERN
+STOP_SGLT2_ON_ADMISSION: engine=STOP_SGLT2_ON_ADMISSION_PATTERN, QA=STOP_SGLT2_ON_ADMISSION_PATTERN
+CONTINUE_BASAL_ON_ADMISSION: engine=CONTINUE_BASAL_ON_ADMISSION_PATTERN, QA=CONTINUE_BASAL_ON_ADMISSION_PATTERN
+INSULIN_ON_HYPERGLYCEMIA: engine=INSULIN_ON_HYPERGLYCEMIA_PATTERN, QA=INSULIN_ON_HYPERGLYCEMIA_PATTERN
+STOP_ANTIDIABETICS_ON_HYPOGLYCEMIA: engine=STOP_ANTIDIABETICS_ON_HYPOGLYCEMIA_PATTERN, QA=STOP_ANTIDIABETICS_ON_HYPOGLYCEMIA_PATTERN
+REDUCE_BASAL_ON_HYPOGLYCEMIA: engine=REDUCE_BASAL_ON_HYPOGLYCEMIA_PATTERN, QA=REDUCE_BASAL_ON_HYPOGLYCEMIA_PATTERN
+REDUCE_BOLUS_ON_HYPOGLYCEMIA: engine=REDUCE_BOLUS_ON_HYPOGLYCEMIA_PATTERN, QA=REDUCE_BOLUS_ON_HYPOGLYCEMIA_PATTERN
+ROUTINE_BASAL_DOSAGE: engine=ROUTINE_BASAL_DOSAGE_PATTERN, QA=ROUTINE_BASAL_DOSAGE_PATTERN
+Ready: 13 patterns
+Preflight complete. Cache directory: /home/jovyan/workspace/notebooks/code/mediator-deploy/backend/data/analysis/causality_revision/vm_only_score_cache
+48h score replay: 48,352 cached, 0 to score
+48h landmark: 48,352 in hospital and alive, 47,357 eligible, 38,421 with early HYPER.
+anchorHYPER48h score replay: 36,547 cached, 0 to score
+HYPERGLYCEMIA_EVENT anchor: 40,518 admissions anchored by day 12; 36,547 still in hospital and alive 48h after the anchor.
+anchorHYPO48h score replay: 2,412 cached, 0 to score
+HYPOGLYCEMIA_EVENT anchor: 3,382 admissions anchored by day 12; 2,412 still in hospital and alive 48h after the anchor.
+Input rows by resolved concept in the eligible 48h cohort:
+GLUCOSE_MEASURE                 981661
+CREATININE_SERUM_MEASURE          229086
+BASAL_HOME_BITZUA                   2288
+ANTIDIABETIC_HIGH_HYPO_HOME_BITZUA     717
+SGLT2_HOME_BITZUA                   2322
+STEROIDS_IV_BITZUA                 58925
+STEROIDS_PO_BITZUA                 22182
+
+Coverage, 48h landmark:
+home basal insulin            3.7%
+home antidiabetic             1.4%
+home SGLT2 group              4.2%
+steroids before pre_end      21.8%
+creatinine before pre_end    98.1%
+monitored in follow-up       90.0%
+
+Coverage, HYPER anchor:
+home basal insulin            1.4%
+home antidiabetic             0.5%
+home SGLT2 group              1.6%
+steroids before pre_end      11.5%
+creatinine before pre_end    73.9%
+monitored in follow-up       90.6%
+48h glycemic population (monitored after landmark): 42,599; early HYPER 35,062; no early HYPER 7,537
+HYPER-anchored, monitored after exposure: 33,126; HYPO-anchored: 2,234
+Routine basal aspects found: {'CyclicConstraint': 'component:ROUTINE_BASAL_DOSAGE:CyclicConstraint', 'ValueConstraint': 'component:ROUTINE_BASAL_DOSAGE:ValueConstraint'}
+
+=== H. 30-day mortality at the 48 h landmark: diabetes adherence vs unrelated care processes
+Unavailable control processes: none
+
+H0. Populations (admissions alive and in hospital at 48 h, comparable death linkage)
+group|admissions|deaths_per_1000|diabetes_score_mean|control_score_mean|potassium_24h_pct|hemoglobin_24h_pct|albumin_24h_pct
+early HYPER|38396|67.6|0.59|0.865|95.1|95.9|68.6
+no early HYPER|8929|40.9|0.784|0.851|94.5|95.7|65
+
+Same model as the paper's mortality estimate (Table 8 of the R1.4 notebook): 48 h landmark, extended covariates,
+entropy balancing (EB, high vs low split) and continuous logistic regression. Control processes: test recorded from 6 h
+before to 24 h after admission. Falsification: if the control processes also show lower mortality, the diabetes
+association reflects general care or severity rather than the diabetes protocol.
+
+H1. Linked 30-day death after the 48 h landmark
+group|exposure|n (hi/lo)|split|EB OR (95% CI)|deaths per 1000 hi vs lo|E-value (CI)|EB status|regression OR (95% CI)|regression unit|regression status
+early HYPER|Diabetes adherence score (paper)|38388 (19006/19382)|median 0.60|0.843 (0.764 to 0.931)|62.5 vs 73.2|1.62 (1.34)|ok|0.866 (0.839 to 0.893)|per 0.1 point|ok
+early HYPER|Diabetes score, also adjusted for the control processes|38388 (19006/19382)|median 0.60|0.843 (0.764 to 0.931)|62.5 vs 73.3|1.62 (1.34)|ok|0.868 (0.842 to 0.896)|per 0.1 point|ok
+early HYPER|Control process score (mean of the processes)|38395 (25915/12480)|at max 1.00|1.553 (1.391 to 1.735)|73.5 vs 48.6|2.39 (2.06)|ok|1.124 (1.093 to 1.154)|per 0.1 point|ok
+early HYPER|Potassium in first 24h|38395 (36524/1871)|at max 1.00|1.836 (1.163 to 2.898)|68.7 vs 38.6|2.95 (1.56)|ok|1.681 (1.215 to 2.327)|done vs not|ok
+early HYPER|Hemoglobin in first 24h|38395 (36829/1566)|at max 1.00|2.954 (1.692 to 5.156)|68.7 vs 24.4|5.08 (2.66)|ok|2.221 (1.450 to 3.402)|done vs not|ok
+early HYPER|Albumin in first 24h|38395 (26333/12062)|at max 1.00|1.592 (1.422 to 1.783)|73.1 vs 47.2|2.47 (2.13)|ok|1.555 (1.399 to 1.728)|done vs not|ok
+no early HYPER|Diabetes adherence score (paper)|8913 (4217/4696)|median 0.90||||EB no support (high score: early_glucose_missing)|1.038 (0.941 to 1.145)|per 0.1 point|ok
+no early HYPER|Diabetes score, also adjusted for the control processes|8913 (4217/4696)|median 0.90||||EB no support (high score: early_glucose_missing)|1.042 (0.944 to 1.151)|per 0.1 point|ok
+no early HYPER|Control process score (mean of the processes)|8928 (5732/3196)|at max 1.00|1.080 (0.839 to 1.391)|41.5 vs 38.5|1.37 (1.00)|ok|1.016 (0.958 to 1.077)|per 0.1 point|ok
+no early HYPER|Potassium in first 24h|8928 (8435/493)|at max 1.00|1.778 (0.680 to 4.652)|40.8 vs 23.3|2.89 (1.00)|ok|1.391 (0.686 to 2.821)|done vs not|ok
+no early HYPER|Hemoglobin in first 24h|8928 (8548/380)|at max 1.00|0.709 (0.215 to 2.334)|40.1 vs 55.7|2.12 (1.00)|ok|0.795 (0.391 to 1.615)|done vs not|ok
+no early HYPER|Albumin in first 24h|8928 (5804/3124)|at max 1.00|1.049 (0.816 to 1.347)|40.2 vs 38.4|1.27 (1.00)|ok|1.065 (0.836 to 1.358)|done vs not|ok
+
+END H

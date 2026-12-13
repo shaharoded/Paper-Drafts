@@ -1,0 +1,30 @@
+Source: Kineret VM output from Mediator analysis/revision/Coauthor_supporting_analyses.ipynb (cell G introduced in 417af45).
+Section G transcribed from two screenshots. The highlighted overlap row appears once, and wrapped values are joined.
+
+=== G. Day-K insulin adherence and Mediator glycemic events present on day K+1 / K+2
+Event end times available: True. Events: 619,936; early-HYPER admissions: 38,482
+An event counts on every day it overlaps (not only the day it starts). Outcome day fully inside the stay with >=1 glucose reading.
+per1000_* = days with the event per 1,000 day pairs, by day-K score band. *_full_vs_none = difference per 1,000 days for a
+day-K score of 1 vs 0, 95% CI clustered by person; adjusted for day-K glucose (mean, highest, % >=180, any <=70), log tests,
+K and all four events on day K. within_admission compares days of the same admission. Negative = fewer event days.
+
+G1. Mediator events on the outcome day by day-K insulin adherence
+group|day|event|day_pairs|admissions|per1000_at_0|per1000_partial|per1000_at_1|across_patients_full_vs_none|within_admission_full_vs_none
+early HYPER|K+1|hyper|113809|35096|619.9|794.7|617.5|+77.7 (+68.8, +86.7)|-56.4 (-70.3, -42.4)
+early HYPER|K+1|severe hyper|113809|35096|399.6|614.9|413.1|+103.4 (+93.4, +113.5)|-76.3 (-90.8, -61.8)
+early HYPER|K+1|hypo|113809|35096|16.9|21|39|+8.0 (+4.7, +11.4)|+4.9 (-0.6, +10.4)
+early HYPER|K+1|severe hypo|113809|35096|10.8|15.4|26.8|+8.3 (+5.4, +11.1)|+4.9 (+0.3, +9.5)
+no early HYPER|K+1|hyper|3791|1397|512.2|665.3|500|+80.8 (+25.0, +136.5)|+0.5 (-82.8, +83.8)
+no early HYPER|K+1|severe hyper|3791|1397|284|440.9|217|+39.3 (-10.1, +88.8)|-122.2 (-208.0, -36.4)
+no early HYPER|K+1|hypo|3791|1397|11.6|25.5|28.3|+10.7 (-5.7, +27.2)|+15.9 (-19.6, +51.4)
+no early HYPER|K+1|severe hypo|3791|1397|7.4|20.2|18.9|+11.2 (-3.6, +26.0)|+16.9 (-13.8, +47.6)
+early HYPER|K+2|hyper|85992|28469|578.2|759.7|601.7|+99.3 (+87.8, +110.8)|-27.1 (-42.7, -11.6)
+early HYPER|K+2|severe hyper|85992|28469|384.1|581.5|418.3|+113.8 (+101.3, +126.3)|-43.9 (-60.1, -27.6)
+early HYPER|K+2|hypo|85992|28469|17.6|22.2|42.9|+10.9 (+6.6, +15.2)|+12.1 (+5.3, +18.9)
+early HYPER|K+2|severe hypo|85992|28469|10.9|16|31.5|+10.2 (+6.5, +13.9)|+8.5 (+2.9, +14.1)
+no early HYPER|K+2|hyper|2726|1040|459.2|657.1|453.9|+116.3 (+45.6, +186.9)|-52.2 (-150.2, +45.8)
+no early HYPER|K+2|severe hyper|2726|1040|266.5|438.1|241.1|+79.7 (+18.0, +141.5)|-15.1 (-113.7, +83.4)
+no early HYPER|K+2|hypo|2726|1040|14.1|30.5|28.4|+15.3 (-2.9, +33.4)|-17.7 (-49.4, +13.9)
+no early HYPER|K+2|severe hypo|2726|1040|10.2|19|7.1|+4.9 (-9.6, +19.5)|-22.8 (-49.4, +3.8)
+
+END G

@@ -1,0 +1,40 @@
+Source: Kineret VM output from Mediator analysis/revision/Coauthor_supporting_analyses.ipynb (cell F introduced in 238933e).
+Section F transcribed from two screenshots. Wrapped values are joined. Both tables are visible; the END F marker is outside the screenshots.
+
+=== F. Glycemic balance after day-K insulin adherence
+Combined insulin score on day K, K = 1..12; outcome day fully inside the stay. SD and CV need >=2 readings that day.
+raw_* = mean outcome by day-K score band. within_* = outcome difference for a day-K score of 1 vs 0, comparing days of
+the same admission (mg/dL or percentage points), 95% CI clustered by person.
+within_main: adjusted for day-K mean, highest, % >=180, any <=70, log tests and K (as in E).
+within_no_dayK_glucose: log tests and K as categories only. within_day_categories: main with K as categories.
+Higher 70-180 and lower >=180, <=70, SD and CV = more balanced.
+
+F1. Day K+1
+group|outcome|day_pairs|admissions|raw_at_0|raw_partial|raw_at_1|within_main|within_no_dayK_glucose|within_day_categories
+early HYPER|readings 70-180 (%)|113809|35096|48.2|35.6|51.3|+5.2 (+4.2, +6.1)|+4.4 (+3.4, +5.4)|+4.3 (+3.3, +5.3)
+early HYPER|readings >=180 (%)|113809|35096|50.8|63.2|46.5|-5.6 (-6.6, -4.6)|-4.9 (-5.9, -3.9)|-4.8 (-5.8, -3.8)
+early HYPER|readings <=70 (%)|113809|35096|1|1.2|2.2|+0.5 (+0.2, +0.7)|+0.5 (+0.3, +0.7)|+0.5 (+0.2, +0.7)
+early HYPER|any reading <=54 (%)|113809|35096|1.1|1.5|2.7|+0.5 (+0.1, +1.0)|+0.6 (+0.2, +1.1)|+0.6 (+0.1, +1.1)
+early HYPER|SD (mg/dL)|106133|32803|44.7|58.1|52.3|-0.6 (-1.5, +0.4)|-1.2 (-2.1, -0.2)|-0.1 (-1.1, +0.8)
+early HYPER|CV (%)|106133|32803|22.8|27.1|28.1|+1.2 (+0.7, +1.6)|+1.0 (+0.5, +1.4)|+1.3 (+0.9, +1.8)
+no early HYPER|readings 70-180 (%)|3791|1397|56.8|47.2|60.8|+3.0 (-2.6, +8.6)|+1.9 (-3.6, +7.5)|+2.7 (-2.8, +8.2)
+no early HYPER|readings >=180 (%)|3791|1397|42.5|51.2|37.3|-3.3 (-8.9, +2.3)|-2.2 (-7.7, +3.4)|-3.0 (-8.5, +2.5)
+no early HYPER|readings <=70 (%)|3791|1397|0.7|1.6|2|+0.3 (-1.0, +1.7)|+0.3 (-1.1, +1.6)|+0.4 (-1.0, +1.7)
+no early HYPER|any reading <=54 (%)|3791|1397|0.7|2|1.9|+1.7 (-1.3, +4.8)|+1.6 (-1.3, +4.5)|+1.7 (-1.3, +4.7)
+no early HYPER|SD (mg/dL)|3457|1302|39.6|54.1|44.4|-0.4 (-5.8, +5.0)|-0.2 (-5.5, +5.2)|-0.4 (-5.8, +5.0)
+no early HYPER|CV (%)|3457|1302|21.9|28.4|27|+1.0 (-1.8, +3.8)|+1.2 (-1.6, +4.0)|+1.0 (-1.8, +3.8)
+
+F2. Day K+2 (main model only)
+group|outcome|day_pairs|admissions|raw_at_0|raw_partial|raw_at_1|within_main
+early HYPER|readings 70-180 (%)|85992|28469|50.5|37.7|52|+3.1 (+1.9, +4.2)
+early HYPER|readings >=180 (%)|85992|28469|48.5|60.9|45.6|-3.7 (-4.9, -2.6)
+early HYPER|readings <=70 (%)|85992|28469|1.1|1.3|2.4|+0.7 (+0.4, +1.0)
+early HYPER|any reading <=54 (%)|85992|28469|1.1|1.6|3.1|+0.9 (+0.3, +1.4)
+early HYPER|SD (mg/dL)|79667|26112|44.5|57.1|52.4|+0.5 (-0.6, +1.6)
+early HYPER|CV (%)|79667|26112|22.9|27|28.4|+1.4 (+0.9, +1.9)
+no early HYPER|readings 70-180 (%)|2726|1040|58.7|46.8|63.1|+2.3 (-3.8, +8.4)
+no early HYPER|readings >=180 (%)|2726|1040|40.4|51.5|34.9|-2.8 (-8.9, +3.3)
+no early HYPER|readings <=70 (%)|2726|1040|0.9|1.7|2|+0.5 (-1.0, +2.0)
+no early HYPER|any reading <=54 (%)|2726|1040|1|1.9|0.7|-2.3 (-5.0, +0.3)
+no early HYPER|SD (mg/dL)|2461|960|39.2|53.3|44.7|+0.0 (-5.9, +6.0)
+no early HYPER|CV (%)|2461|960|21.6|28.1|26.8|+1.2 (-1.7, +4.1)

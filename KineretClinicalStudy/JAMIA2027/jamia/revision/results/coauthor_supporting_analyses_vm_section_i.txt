@@ -1,0 +1,25 @@
+Source: Kineret VM output from Mediator analysis/revision/Coauthor_supporting_analyses.ipynb (cell I introduced in 4fbe7c8).
+Section I transcribed from two screenshots. The highlighted overlap row appears once, and wrapped values are joined.
+
+=== I. Dose-response: next-day glucose by day-K insulin adherence band
+Day K+1 outcomes. Each band is compared with days scored 0 in the same admission (mg/dL or percentage points),
+adjusted for day-K mean, highest, % >=180, any <=70, log tests and K; 95% CI clustered by person.
+linear_0_to_1 is the straight-line model (cell E style) for comparison. A steady step across bands = more adherence, more balance.
+
+I0. Day pairs per day-K adherence band
+group|0|>0-0.25|0.25-0.5|0.5-0.75|0.75-<1|1
+early HYPER|72739|8383|13283|11617|2069|5718
+no early HYPER|2835|122|366|197|59|212
+
+I1. Next-day glucose by day-K adherence band, relative to score 0, within admission
+group|outcome|>0-0.25|0.25-0.5|0.5-0.75|0.75-<1|1|linear_0_to_1
+early HYPER|mean glucose (mg/dL)|-10.3 (-11.8, -8.7)|-9.1 (-10.5, -7.7)|-14.4 (-16.1, -12.6)|-11.7 (-14.3, -9.1)|-9.7 (-11.6, -7.9)|-12.3 (-14.0, -10.7)
+early HYPER|readings 70-180 (%)|+5.6 (+4.8, +6.4)|+3.8 (+3.0, +4.6)|+6.4 (+5.5, +7.4)|+5.9 (+4.3, +7.5)|+4.2 (+3.0, +5.3)|+5.2 (+4.2, +6.1)
+early HYPER|readings >=180 (%)|-5.8 (-6.7, -5.0)|-4.1 (-4.9, -3.2)|-6.8 (-7.7, -5.8)|-6.3 (-7.9, -4.7)|-4.6 (-5.8, -3.5)|-5.6 (-6.6, -4.6)
+early HYPER|readings <=70 (%)|+0.2 (+0.0, +0.4)|+0.3 (+0.1, +0.4)|+0.3 (+0.1, +0.5)|+0.4 (+0.0, +0.8)|+0.5 (+0.2, +0.8)|+0.5 (+0.2, +0.7)
+no early HYPER|mean glucose (mg/dL)|-20.4 (-30.6, -10.3)|-8.2 (-15.2, -1.2)|-11.3 (-21.0, -1.6)|-16.6 (-32.2, -1.0)|-8.0 (-16.6, +0.7)|-9.4 (-17.9, -0.9)
+no early HYPER|readings 70-180 (%)|+10.5 (+3.7, +17.3)|+4.2 (-0.5, +8.8)|+6.8 (+1.1, +12.5)|+9.7 (+0.8, +18.5)|+0.4 (-6.1, +6.9)|+3.0 (-2.6, +8.6)
+no early HYPER|readings >=180 (%)|-11.9 (-18.9, -4.9)|-5.4 (-10.0, -0.7)|-6.3 (-12.2, -0.4)|-9.1 (-17.7, -0.6)|-1.8 (-8.4, +4.8)|-3.3 (-8.9, +2.3)
+no early HYPER|readings <=70 (%)|+1.4 (-0.2, +3.0)|+1.2 (+0.1, +2.3)|-0.5 (-1.9, +0.9)|-0.5 (-2.9, +1.9)|+1.4 (-0.2, +3.1)|+0.3 (-1.0, +1.7)
+
+END I
