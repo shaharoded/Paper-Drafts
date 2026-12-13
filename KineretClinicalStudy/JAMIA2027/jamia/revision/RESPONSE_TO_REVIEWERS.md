@@ -94,14 +94,15 @@ Illness severity at presentation is only partly captured. Vital signs, acuity sc
 
 ### R1.9 — Mortality counts, repeat attribution, and cohort flow
 
-**Answer 1.9** We reproduced the 9.58% in Table 1 as 2,834 of 29,577 people with at least one death-linked admission. The corresponding admission-level rate was 3,000 of 48,354 (6.20%). Table 1 now gives both numerators and denominators. Figure 2 includes 3,009 death-linked admissions among 48,450 scored admissions (6.21%). Its displayed bins include 3,007 among 48,425 admissions after the exclusion of two sparse bins.
+**Answer 1.9** We reproduced the 9.58% in Table 1 as 2,834 of 29,577 people with at least one death-linked admission. The corresponding admission-level rate was 3,000 of 48,354 (6.20%). Table 1 now gives both numerators and denominators. The submitted Figure 2 used a separately selected population of 48,450 scored admissions with 3,009 death links. The revised Figure 2 is drawn from the Table 1 cohort, as are the reported mortality ORs: 2,992 death-linked admissions among 48,316 (6.19%), after excluding 36 admissions with conflicting linked death timestamps and two with missing covariates. Its displayed bins hold all 2,992 among 48,312 admissions after omitting one bin of four admissions.
 
 We reproduced all three Table S2 mortality counts. The archived 24- and 48-hour models used 50,536 admissions, including 2,182 outside the Table 1 cohort. Both had 3,130 positive admissions. The 72-hour model had 2,793 positive admissions among 50,199. All 337 lost positive admissions had a discharge-stamped death marker between hours 48 and 72. Only eight of these admissions had a linked death timestamp in the same interval. We have clarified this distinction in Methods and Appendix S9.
 
 The original rule linked 156 person and death timestamp pairs to more than one admission, producing 165 additional links. In a sensitivity assigning each death to one admission, the rate changed from 2,992/48,318 (6.19%) to 2,834/48,318 (5.87%). We excluded 36 admissions with conflicting linked death timestamps from both calculations. The single-admission rule prioritized the stay containing the death, followed by the most recent eligible discharge within 30 days.
 
-Supplementary Figure S1 shows the sequential cohort eligibility counts and
-the separately constructed populations for Figure 2 and Table S2.
+Supplementary Figure S1 shows the sequential cohort eligibility counts, the
+Figure 2 population drawn from the cohort, and the separately constructed
+Table S2 populations.
 
 We refit mortality using the linked death timestamp and estimated the one-admission-per-death sensitivity in the same analytic sample. At 48 hours the pooled OR was 0.996 (95% CI 0.918–1.081) under the original attribution rule and 0.977 (0.899–1.063) with one admission per death. The 24- and 72-hour analyses are reported in Appendix S8.
 
@@ -191,7 +192,7 @@ Of 29,577 people, 17,002 had admissions before publication, 11,201 after, and 1,
 
 ### R1.21 — Figure P values and start date
 
-**Response** Figures 1 and 2 were regenerated. P values are reported as P<.001 where applicable, and the Figure 1 axis starts in August 2022, the first month with data at all six hospitals.
+**Response** Figures 1 and 2 were regenerated from the revised analysis. P values are reported as P<.001, the Figure 1 axis starts in August 2022, the first month with data at all six hospitals, and both figures show 95% CIs. Figure 2 now uses the same 48,316 admissions as the mortality ORs (Answer 1.9).
 
 **Location in the revision** Figures 1 and 2 [final page and line references].
 

@@ -649,11 +649,12 @@ for the two mortality analyses.
 Table~1 counts mortality linkage once per patient for the patient-level rate
 and once per visit for the admission-level rate. The models and Figure~2
 use admission-level denominators. The archived 24- and 48-hour model inputs
-included 2,182 admissions outside the Table~1 cohort. Figure~2 used scored
-admissions selected by first pattern-score date, availability of a linked
-visit, and a rounded length-of-stay cap. Its left panel and continuous
-regression use all 48,450 scored admissions. Its right panel omits two bins
-containing 25 admissions and two death links.
+included 2,182 admissions outside the Table~1 cohort. The revised Figure~2
+is drawn from the Table~1 cohort: of its 48,354 admissions, we excluded 36
+with conflicting linked death timestamps and two with missing covariates.
+Its left panel and the continuous regression use the remaining 48,316
+admissions. Its right panel omits one bin of four admissions, none
+death-linked.
 
 \begin{center}
 \small
@@ -665,8 +666,8 @@ Table 1, people & 2,834 & 29,577 & 9.58 \\
 Table 1, admissions & 3,000 & 48,354 & 6.20 \\
 Table S2, 24- and 48-hour admission models & 3,130 & 50,536 & 6.19 \\
 Table S2, 72-hour admission model & 2,793 & 50,199 & 5.56 \\
-Figure 2, all scored admissions & 3,009 & 48,450 & 6.21 \\
-Figure 2, admissions in displayed bins & 3,007 & 48,425 & 6.21 \\
+Figure 2, all admissions & 2,992 & 48,316 & 6.19 \\
+Figure 2, admissions in displayed bins & 2,992 & 48,312 & 6.19 \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -692,8 +693,9 @@ rule changed the number of positive admissions from 2,992 (6.19\%) to
 \caption{\ifdefined\JAMIAmarked\textcolor{red}{\textbf{[R1.9]}}\ \fi
 Cohort selection and mortality analysis populations. Panel A follows
 eligibility filters in order, with the number of distinct visit IDs removed
-at each step. Panels B and C show separately constructed analytic
-populations for Figure~2 and Table~S2.}
+at each step. Panel B shows the Figure~2 population, drawn from the study
+cohort. Panel C shows the separately constructed archived model populations
+of Table~S2.}
 \label{fig:cohort-flow}
 \end{figure}
 

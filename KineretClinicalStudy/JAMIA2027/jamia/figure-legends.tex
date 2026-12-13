@@ -1,28 +1,42 @@
-\section*{Figure Legends}
+\section*{Figures and Figure Legends}
+
+% Revised figures carry a red frame and tag in the marked build.
+\newcommand{\figimage}[1]{\noindent\includegraphics[width=\textwidth]{#1}\par\medskip}
+\newcommand{\revisedfigimage}[2]{\ifdefined\JAMIAmarked
+  \noindent{\color{red}\textbf{[#1]} Regenerated figure}\par\nobreak\smallskip
+  \noindent\fcolorbox{red}{white}{\includegraphics[width=\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax]{#2}}\par\medskip
+  \else\figimage{#2}\fi}
 
 
 \begingroup
+\revisedfigimage{R1.21}{figures/adherence_trend.pdf}
 \captionof{figure}{Changes in overall guideline adherence across the study period.
 \rtemporal{\textbf{Left:} mean overall adherence during the predefined
-prepublication (August 2022--July 2023) and later (August 2024--December 2025)
-comparison periods. \textbf{Right:} monthly mean overall adherence with 95\% CIs.
-The vertical dotted lines delimit the months omitted from the two-period
-comparison. The dashed line shows the overall temporal trend.}}
+prepublication (August 2022--July 2023; 21,605 admissions) and later
+(August 2024--December 2025; 16,182 admissions) comparison periods.
+\textbf{Right:} monthly mean overall adherence. The dotted lines mark the
+last prepublication month (July 2023) and the first month of the later
+period (August 2024); the shaded months between them (August 2023--July 2024)
+were omitted from the two-period comparison, and the solid line marks publication in September 2023. The
+dashed line shows the overall linear trend. Error bars and bands are 95\%
+CIs clustered by patient.}}
 \label{fig:adherence-trend}
 \noindent\textit{Alt text:} Bar chart and monthly timeline plot illustrating
 overall guideline adherence before and after September 2023.
 \par\endgroup
-\bigskip
+\clearpage
 
 \begingroup
+\revisedfigimage{R1.21}{figures/adherence_mortality.pdf}
 \captionof{figure}{Association between overall guideline adherence and 30-day
 mortality. \rnine{\textbf{Left:} mean overall adherence by mortality linkage in
-48,450 scored admissions, including 3,009 death-linked admissions.
+48,316 scored admissions, including 2,992 death-linked admissions.
 \textbf{Right:} percentage of death-linked admissions by equal-width
-adherence bin. The displayed bins contain 48,425 admissions and 3,007
-death links after omitting bins with fewer than 30 admissions. The trend
-statistic uses the continuous score across all scored admissions and is
-expressed as the odds ratio per 0.1-point increase.} \rnote{R1.16}{The two
+adherence bin. The displayed bins contain 48,312 admissions and all 2,992
+death links after omitting one bin of four admissions. The odds ratio per
+0.1-point increase uses the continuous score in the same 48,316 admissions,
+adjusted for age, sex, hospital and comorbidity. Error bars are 95\% CIs
+clustered by patient.} \rnote{R1.16}{The two
 lowest displayed bins contain 50 and 361 admissions. The gradient is not
 monotonic: mortality was 8.2--8.5\% between scores of 0.34 and 0.62 and
 2.6\% (95\% CI 2.1--3.0) above 0.91.}}
@@ -31,9 +45,10 @@ monotonic: mortality was 8.2--8.5\% between scores of 0.34 and 0.62 and
 \rnine{by mortality linkage and the percentage of death-linked admissions
 across equal-width adherence bins.}
 \par\endgroup
-\bigskip
+\clearpage
 
 \begingroup
+\figimage{figures/death_feature_importance.png}
 \captionof{figure}{Retained feature profile for 30-day mortality. The left panel shows
 retained guideline-adherence (quality-assessment) features and the right
 panel retained baseline clinical variables. Bar direction indicates the sign
@@ -46,9 +61,10 @@ definitions.}
 coefficients for quality assessment patterns and baseline clinical variables
 predicting 30-day mortality.
 \par\endgroup
-\bigskip
+\clearpage
 
 \begingroup
+\figimage{figures/recurring_guideline_components.png}
 \captionof{figure}{Recurring guideline-adherence components identified by the
 bias-reduced regression models across clinical outcomes. Rows correspond to
 guideline recommendations and columns to clinical outcomes. Colored cells
@@ -62,4 +78,4 @@ cells indicate no statistically significant association.}
 adherence components across ten clinical complications with direction of
 association.
 \par\endgroup
-\bigskip
+\clearpage

@@ -48,17 +48,17 @@
 
 \node[heading] at (8.85,0) {B. Scored admissions (Figure 2)};
 \node[box] (scored) at (8.85,-0.65)
-    {\textbf{Available pattern scores}\\98,050 admissions, 36,962 people};
+    {\textbf{Study cohort, all scored}\\48,354 admissions, 29,577 people};
 \node[final] (windowed) at (8.85,-2.25)
-    {\textbf{First pattern score in figure window}\\48,450 admissions, 29,632 people};
+    {\textbf{Comparable death linkage and covariates}\\48,316 admissions};
 \node[final] (plotted) at (8.85,-3.85)
-    {\textbf{Admissions in displayed bins}\\48,425 admissions, 29,619 people};
+    {\textbf{Admissions in displayed bins}\\48,312 admissions};
 \draw[link] (scored.south) -- (windowed.north)
-    node[midway, note, right=4pt] {49,600 outside score window};
+    node[midway, note, right=4pt] {36 conflicting death times,\\2 missing covariates};
 \draw[link] (windowed.south) -- (plotted.north)
-    node[midway, note, right=4pt] {25 in bins with fewer than 30};
+    node[midway, note, right=4pt] {4 in a bin with fewer than 30};
 \node[note, anchor=north west, text width=6.25cm] at (8.85,-5.04)
-    {All passed visit linkage, length-of-stay,\\and mortality-label checks.};
+    {The left panel and the mortality OR use\\all 48,316 admissions.};
 
 \node[heading] at (8.85,-6.3) {C. Archived mortality models (Table S2)};
 \node[box] (earlymodels) at (8.85,-6.92)
