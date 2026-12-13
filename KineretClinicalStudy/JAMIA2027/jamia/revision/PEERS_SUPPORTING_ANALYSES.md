@@ -1,0 +1,116 @@
+# Supporting analyses: topics for discussion
+
+Four questions came up in our last round. Each topic below states the question, what we ran, what we found and what we need to decide together. Full outputs are in `results/coauthor_supporting_analyses_vm_section_{a,b,c,d}.txt`.
+
+Periods are the paper's: **before** = August 2022 to July 2023, **intervening** = August 2023 to July 2024, **after** = August 2024 to December 2025. Percentages are of admissions unless stated.
+
+---
+
+## Topic 1. Why did the cohort change between periods?
+
+**Question.** After publication the cohort has far fewer patients with documented diabetes and far more who entered on glucose criteria alone. Is that because glucose was measured more often in the first 48 hours (more chances to meet the glucose rule), or because diagnosis codes were recorded less often?
+
+**What we ran.** All 123,388 eligible adult inpatient admissions, *before* applying any diabetes criterion, so the comparison is not shaped by who entered the cohort. We compared glucose testing in the first 48 hours with diagnosis coding. As checkpoints, we used two diagnoses unrelated to the guideline: chest pain, an admission diagnosis like diabetes, and hypertension, a chronic one.
+
+**Findings.**
+
+| All eligible admissions | Before | After | Change |
+|---|---|---|---|
+| Glucose tests in first 48 h (mean) | 14.4 | 17.4 | +20% |
+| Met the glucose entry rule | 31.1% | 32.9% | +1.8 points |
+| Same, at the before-period testing level | | 26.5% | |
+| Diabetes code in the admission | 18.9% | 5.2% | −73% |
+| Chest pain code | 8.5% | 3.9% | −54% |
+| Hypertension code | 21.7% | 21.1% | flat |
+| Distinct diagnosis codes per admission | 4.97 | 4.35 | −12% |
+| Entered the cohort | 44.3% | 34.8% | −9.5 points |
+
+- **Testing does not explain the shift.** Testing rose, but the share meeting the glucose rule barely moved. Had testing stayed at its earlier level, that share would have *fallen* to 26.5%. More testing is not what filled the after-period cohort.
+- **Coding does.** Diabetes codes fell by nearly three quarters. Chest pain codes fell by about half, while hypertension stayed flat. That points to a change in how admission diagnoses were recorded, strongest for diabetes, rather than to fewer people with diabetes.
+- **Timing.** By month, diabetes codes fall in two steps: August 2023 (18.8% to 11.0%) and June 2024 (8.8% to 5.8%). Chest pain falls at the same points, less steeply.
+- **New patients.** Among each person's first admission in the study window, a diabetes code at any earlier time fell from 45.5% (before) to 13.4% (after), and a code at any time in our data fell from 62% to 20%. In the cohort alone, it fell from 89% to 43%. After-period first admissions are, by definition, people not seen earlier, so part of this is genuinely new patients. With the chest-pain drop, coding remains the main driver.
+- **Admission counts.** Monthly eligible admissions fall from about 4,200 to about 2,000 between August 2023 and May 2024, and again from July 2025. Anyone who looks at monthly counts will see this.
+
+**To decide.**
+
+1. Use this in the answer on the cohort shift (and Appendix S11): the chest-pain checkpoint and the testing comparison are direct evidence that it is a recording change?
+2. Do we show the monthly admission counts, or keep them out of the paper?
+
+---
+
+## Topic 2. Did HbA1c testing change?
+
+**Question.** Did clinicians order HbA1c more often after publication? No reviewer asked this; it is for our own understanding.
+
+**What we ran.** Cohort admissions with an HbA1c during the stay, and with one from 90 days before admission through discharge.
+
+**Findings.**
+
+| | Before | Intervening | After |
+|---|---|---|---|
+| HbA1c during the stay | 15.4% | 16.7% | 16.0% |
+| HbA1c from 90 days before through discharge | 20.1% | 24.9% | 21.8% |
+| During the stay, documented diabetes | 18.8% | 19.1% | 20.3% |
+| During the stay, no documented diabetes | 11.4% | 15.8% | 15.1% |
+
+- **Overall: essentially no change.** Within each group it rose slightly, but the after cohort has more people without documented diabetes, who are tested less, so the total stays flat.
+- **One hospital has almost no HbA1c records** (Gmc, 0% to 2.7% in every period). That looks like a missing data feed, not practice. The other five range from 9% to 31% during the stay, with no clear trend.
+
+**To decide.** Leave it out of the paper? (Recommended: yes, with no reviewer asking.)
+
+---
+
+## Topic 3. Does glucose fall after the first basal insulin dose?
+
+**Question.** Within an admission, compare raw glucose values in the 24 hours before the first inpatient basal dose with the 24 hours and the 24 to 48 hours after.
+
+**What we ran.**
+
+- **Treated group:** 13,986 admissions with readings both before and after the first basal dose.
+- **Comparison group:** glucose falls on its own after a peak, so we also took admissions with hyperglycemia that never received basal (22,913). We anchored them at their first hyperglycemia event plus the usual 23-hour delay to a first basal dose.
+
+**Findings (change from the 24 h before, to the 24 h after).**
+
+| | First basal dose | No basal (comparison) |
+|---|---|---|
+| Mean glucose | 240 to 210 mg/dL (−30) | 223 to 186 mg/dL (−38) |
+| Any reading ≥250 | 66.7% to 54.1% | 65.8% to 32.7% |
+| Any reading ≤70 | 2.7% to 5.7% | 3.0% to 3.1% |
+| Any reading ≤54 | 0.9% to 2.1% | 1.2% to 0.9% |
+
+- **Glucose falls after the first basal dose, but it falls as much or more without basal.** The fall can't be credited to basal. Patients who never get basal are mostly those whose high glucose settles by itself. They were also tested less afterwards (1.6 fewer tests a day vs 0.4), which lowers the chance of catching a high reading.
+- **Hypoglycemia doubles after the first basal dose and stays flat without it.** This is the one clear treatment signal.
+- The 24 to 48 h window and the split by home basal give the same picture.
+
+**To decide.** Is this worth taking further, for example by matching treated and untreated admissions on their glucose before the anchor? Or do we record it as not answerable with this design and leave it out?
+
+---
+
+## Topic 4. Does insulin adherence on day K lower events on days K+1 and K+2?
+
+**Question.** For each hospital day K (day 1 = first 24 h), take the day's insulin adherence score (insulin on hyperglycemia, routine basal, and the two combined). Does a higher score lower the chance of hyperglycemia, severe hyperglycemia or hypoglycemia on day K+1 or K+2? Run separately for patients with hyperglycemia in the first 48 h (35,835 admissions) and the rest (about 1,400).
+
+**What we ran.** Outcomes are Mediator's event records starting on the outcome day. Outcome days had to fall fully inside the stay and include at least one glucose test. Models were run unadjusted and adjusted for day K's highest glucose, number of tests, day number and whether the same event already occurred on day K.
+
+**Findings.** Higher adherence goes with *more* events the next day, in both groups, at K+1 and K+2, with and without adjustment.
+
+| Next-day risk per 1,000 days, early-hyperglycemia group, combined score | Score 0 | Partial | Score 1 |
+|---|---|---|---|
+| Hyperglycemia | 615 | 794 | 617 |
+| Severe hyperglycemia | 398 | 614 | 414 |
+| Hypoglycemia | 16.7 | 21.0 | 38.9 |
+
+Adjusted risk ratio per 0.1 points of the score: 1.01 to 1.02 for hyperglycemia, about 1.02 for severe hyperglycemia, and 1.05 to 1.06 for hypoglycemia.
+
+**Why the result looks backwards.**
+
+1. **Who gets scored.** The insulin score exists only on days insulin was called for. A score of 0 is mostly a single untreated high reading in a milder patient. A full score is mostly a day of persistent high glucose that was treated. The score marks how sick the day was more than whether insulin worked.
+2. **The outcome counts new events only.** A hyperglycemia event that starts on day K and continues into day K+1 is not counted on day K+1. Day K+1 events are therefore partly "a new event started", not "glucose was still high". That may be why the partial band looks worst.
+3. **The hypoglycemia rise is believable.** More insulin, more lows. It matches Topic 3.
+
+**Proposed rerun on glucose values.** Replace the event outcomes with the raw readings on day K+1 and K+2: mean glucose, highest glucose, share of readings ≥180, and any reading ≤70. Compare days within the same admission, so each patient serves as their own control. Adjust for day K's full glucose profile (mean, highest, share ≥180, number of tests), not only its highest value. This removes problem 2 and reduces problem 1, though it can't remove it entirely. This is cell E of Mediator's `analysis/revision/Coauthor_supporting_analyses.ipynb`, being run now.
+
+**To decide.**
+
+1. Run the glucose-value version before deciding anything about this question?
+2. Whatever the rerun shows, does any of it go in the paper or the letter, or does it stay internal? Any wording that touches on what the scores can and cannot show needs agreement first.
