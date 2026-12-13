@@ -1,0 +1,30 @@
+Source: Kineret VM output from Mediator analysis/revision/Coauthor_supporting_analyses.ipynb (a710195).
+Section E transcribed from two screenshots. The highlighted overlap row appears once, and wrapped values are joined.
+
+=== E. Day-K insulin adherence and glucose values on day K+1 / K+2
+Combined insulin score on day K (insulin on hyperglycemia and routine basal, mean of available), K = 1..12.
+Outcome day fully inside the stay with >=1 glucose reading. raw_* = mean outcome by day-K score band.
+full_vs_none = outcome difference for a day-K score of 1 vs 0 (mg/dL or percentage points), 95% CI clustered by person;
+adjusted for day-K mean, highest, % >=180, any <=70, log tests and K; within_admission also compares days of the same admission.
+Negative mean/highest/% >=180 = lower glucose after full adherence.
+
+E1. Glucose on the outcome day by day-K insulin adherence
+group|day|outcome|day_pairs|admissions|raw_at_0|raw_partial|raw_at_1|adjusted_full_vs_none|within_admission_full_vs_none
+early HYPER|K+1|mean glucose (mg/dL)|113809|35096|194.3|219.3|186.2|+7.3 (+6.1, +8.4)|-12.3 (-14.0, -10.7)
+early HYPER|K+1|highest glucose (mg/dL)|113809|35096|241.2|285.9|247.2|+22.6 (+20.8, +24.4)|-11.5 (-13.8, -9.2)
+early HYPER|K+1|readings >=180 (%)|113809|35096|50.8|63.2|46.5|+4.1 (+3.5, +4.8)|-5.6 (-6.6, -4.6)
+early HYPER|K+1|any reading <=70 (%)|113809|35096|3.5|4.8|8.4|+2.5 (+2.0, +3.0)|+1.8 (+1.0, +2.6)
+no early HYPER|K+1|mean glucose (mg/dL)|3791|1397|180.1|194|167.2|+3.7 (-1.1, +8.4)|-9.4 (-17.9, -0.9)
+no early HYPER|K+1|highest glucose (mg/dL)|3791|1397|218.8|254.5|215.2|+19.6 (+12.1, +27.0)|-6.2 (-18.9, +6.5)
+no early HYPER|K+1|readings >=180 (%)|3791|1397|42.5|51.2|37.3|+4.2 (+0.6, +7.7)|-3.3 (-8.9, +2.3)
+no early HYPER|K+1|any reading <=70 (%)|3791|1397|2.7|5.8|7.1|+2.3 (-0.0, +4.6)|+0.9 (-3.7, +5.4)
+early HYPER|K+2|mean glucose (mg/dL)|85992|28469|191.2|215|185.7|+9.0 (+7.4, +10.5)|-9.0 (-10.9, -7.1)
+early HYPER|K+2|highest glucose (mg/dL)|85992|28469|237.2|279.7|245.8|+25.1 (+22.8, +27.4)|-7.2 (-9.9, -4.6)
+early HYPER|K+2|readings >=180 (%)|85992|28469|48.5|60.9|45.6|+5.1 (+4.3, +6.0)|-3.7 (-4.9, -2.6)
+early HYPER|K+2|any reading <=70 (%)|85992|28469|3.7|5.1|9.3|+3.1 (+2.5, +3.7)|+2.7 (+1.8, +3.7)
+no early HYPER|K+2|mean glucose (mg/dL)|2726|1040|177.4|194.5|166.3|+6.0 (-0.9, +12.9)|-6.2 (-15.9, +3.5)
+no early HYPER|K+2|highest glucose (mg/dL)|2726|1040|214.8|255|214.3|+25.0 (+15.2, +34.8)|-4.5 (-18.5, +9.6)
+no early HYPER|K+2|readings >=180 (%)|2726|1040|40.4|51.5|34.9|+5.6 (+0.8, +10.5)|-2.8 (-8.9, +3.3)
+no early HYPER|K+2|any reading <=70 (%)|2726|1040|3|5.9|6.4|+2.6 (-0.3, +5.6)|+0.8 (-3.8, +5.4)
+
+END E
