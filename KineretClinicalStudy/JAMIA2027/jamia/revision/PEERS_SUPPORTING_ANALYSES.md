@@ -163,3 +163,22 @@ Differences are for a day-K score of 1 vs 0, with 95% CIs clustered by person.
 4. The abstract's OR 2.04 sentence is replaced.
 
 **To decide.** If H shows the unrelated processes *also* go with lower mortality, the mortality claim drops to descriptive. Are we agreed on that rule before we see the result?
+
+---
+
+## Topic 6. Figures, and keeping the machine-learning part in the main text
+
+**Firth screen (Figures 3 and 4) stays in the main text.** It is the paper's machine-learning contribution: which individual recommendations recur as predictors across complications, with sensible mortality predictors (age, RDW, dementia, cardiovascular disease) as face validity. Two things to keep it safe from reviewers:
+
+1. Present it as a screen for *which* recommendations matter, not for the *direction* of their effect. The direction is now answered by the within-admission analysis.
+2. Methods already disclose that the 24, 48 and 72 h cutoffs set eligibility, while adherence ran to the first event or to discharge. That stays as written.
+
+**New figures from the new analyses (draft).** Each result we lead with should have a picture.
+
+- **Within-admission figure (draft ready, `figures/within_admission_glucose.pdf`).** For each glucose measure, the gray point compares different patients and the blue point compares the same admission day by day. The gray points sit on the "worse" side, the blue points on the "better" side for high glucose, and both show more lows. This one picture explains the whole revision story. Once F and G are back, it can gain a panel for readings in range and for Mediator events.
+- **Mortality falsification figure (after H).** A forest plot of mortality ORs: the diabetes score next to the unrelated care processes (potassium, hemoglobin, albumin), for each group.
+
+**To decide.**
+
+1. Do the two new figures go in the main text (Figures 5 and 6), keeping Figures 3 and 4 as they are?
+2. Is the main-text figure limit a problem? If so, which figure moves to the supplement?
