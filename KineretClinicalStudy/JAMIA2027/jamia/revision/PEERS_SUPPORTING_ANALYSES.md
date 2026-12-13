@@ -139,3 +139,27 @@ Differences are for a day-K score of 1 vs 0, with 95% CIs clustered by person.
 
 1. Is the within-admission result worth bringing into the paper or the letter, for example as support that the insulin patterns measure care that matters? Or does it stay internal? Any wording about what the scores can and cannot show needs agreement first.
 2. If it goes in, run the robustness check above first.
+
+---
+
+## Topic 5. Replacing the outcome claims
+
+**The problem.** The submitted outcome results compared *different patients*: those with high adherence vs those with low. Sicker patients get more insulin and also do worse, so that comparison mixes the effect of care with how sick the patient was. Adjusting for everything known at the start of the comparison did not fix it: the insulin result stayed backwards (OR 2.04 for more hyperglycemia) even with perfect balance on those measures, because insulin is given day by day in response to that day's glucose.
+
+**The story we propose, claim by claim.**
+
+| Claim | Design | Status |
+|---|---|---|
+| Following the insulin recommendations is followed by better glucose | Each admission compared with itself, day by day (cells E, F, G) | E done: 12 mg/dL lower mean glucose next day, 6 points fewer readings ≥180, 2 points more lows. F and G running |
+| Responding to hypoglycemia as the protocol says is followed by fewer lows | Anchored at the first hypoglycemia (in the paper) | Done: 4.4 fewer low-glucose days per 100 monitored days |
+| Adherence is associated with lower mortality, specifically for diabetes care | 48 h landmark, early-hyperglycemia group, full adjustment (OR 0.843, in the paper), plus a falsification check with unrelated care processes (cell H) | H running |
+| Composite scores mislead unless split by group and component | Stratified analyses (in the paper) | Done |
+
+**What changes in the paper if F, G and H hold.**
+
+1. For the insulin recommendations, the within-admission analysis becomes the main glycemic result. The event-anchored ORs stay in Appendix S11 as the comparison that is biased by who needs insulin.
+2. The Discussion can state that confounding by indication was shown and handled, not just suspected.
+3. Mortality: one main estimate per group (early group 0.843; the group without early hyperglycemia is null, as expected, since its score is mostly monitoring). The wording ceiling: "Among admissions with early hyperglycemia, adherence was associated with lower 30-day mortality after adjustment for severity. This association was not seen for unrelated care processes."
+4. The abstract's OR 2.04 sentence is replaced.
+
+**To decide.** If H shows the unrelated processes *also* go with lower mortality, the mortality claim drops to descriptive. Are we agreed on that rule before we see the result?
