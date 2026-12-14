@@ -86,11 +86,16 @@ zero, so inapplicable recommendations do not depress the score.
 Fourteen recommendations were formalized by the first author under the guidance
 of two co-authors specializing in temporal reasoning and in diabetes care, who
 reviewed them for clinical fidelity against the source position paper.
-\rnote{R1.1}{During development, the clinical authors validated the
-knowledge base by reviewing the trajectories of several dozen patients
-sampled across the patterns, unblinded, as in earlier work from our group
-on clinician-specified temporal-abstraction
-knowledge.\citep{weismanraymond2023provision,weismanraymond2026predicting}} Scoring
+\rnote{R1.1}{Following earlier evaluations of quality-assessment temporal
+patterns,\citep{shalom2024implementation} pattern precision was checked in
+two steps. First, the pattern logic was tested on synthetic cases, including
+edge cases at each threshold and time window (55 tests, all passed). Second,
+a knowledge engineer and the clinical authors reviewed about 30 admissions,
+sampled for each pattern among high and low scores, against the raw patient
+data to judge whether each score was correct; all were judged
+acceptable. The engine and knowledge base
+are openly released, so the patterns can be tested further on synthetic
+cases or other datasets.} Scoring
 is retrospective and offline: the procedure issues no recommendation and
 returns nothing to the treating team. Thresholds and the full pattern
 definitions are given in Supplementary Appendices~S1 and~S3.

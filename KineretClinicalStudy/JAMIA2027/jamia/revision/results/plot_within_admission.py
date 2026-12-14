@@ -83,27 +83,36 @@ ax.yaxis.grid(True, color=GRID, lw=0.6)
 ax.set_axisbelow(True)
 
 ax = axes[1]
-names = [('hyper', 'Hyperglycemia'), ('severe hyper', 'Severe\nhyperglycemia'),
-         ('hypo', 'Hypoglycemia'), ('severe hypo', 'Severe\nhypoglycemia')]
-labels, y = [], 0
-for key, name in names:
-    for day, colour, dy in (('K+1', BLUE, 0.15), ('K+2', '#7aa6c8', -0.15)):
+names = [('hyper', 'Hyperglycemia', BLUE), ('severe hyper', 'Severe hyperglycemia', BLUE),
+         ('hypo', 'Hypoglycemia', ORANGE), ('severe hypo', 'Severe hypoglycemia', ORANGE)]
+y, heads = 0., []
+for day in ('K+1', 'K+2'):
+    heads.append((y, f'Day {day}'))
+    y -= 0.75
+    for key, name, colour in names:
         r = events.loc[events.event.eq(key) & events.day.eq(day)].iloc[0]
         est, lo, hi = ci(r.within_admission_full_vs_none)
-        ax.errorbar(est, y + dy, xerr=[[est - lo], [hi - est]], fmt='o', color=colour, ms=5,
-                    elinewidth=1.4, capsize=0, label=f'Day {day}' if key == 'hyper' else None)
-    labels.append(name)
-    y -= 1
-ax.set_yticks(np.arange(0, y, -1))
-ax.set_yticklabels(labels)
-ax.axvline(0, color=MUTED, lw=0.9)
+        sig = lo > 0 or hi < 0
+        ax.errorbar(est, y, xerr=[[est - lo], [hi - est]], fmt='o', color=colour, ms=6, elinewidth=1.4,
+                    capsize=0, mfc=colour if sig else 'white', mec=colour, mew=1.4, zorder=3)
+        ax.text(est, y + 0.3, f'{name}  {est:+.1f}'.replace('-', '−'), ha='center', va='bottom', fontsize=7.5,
+                color=INK, zorder=4, bbox=dict(boxstyle='square,pad=0.1', fc='white', ec='none'))
+        y -= 0.85
+    y -= 0.35
+for yh, text in heads:
+    ax.text(-0.02, yh, text, transform=ax.get_yaxis_transform(), ha='left', va='center', fontsize=9,
+            fontweight='bold', color=INK)
+ax.set_ylim(y + 0.5, 0.5)
+ax.set_yticks([])
+ax.spines['left'].set_visible(False)
+ax.axvline(0, color=MUTED, lw=0.9, zorder=1)
+ax.set_xlim(-100, 35)
 ax.xaxis.grid(True, color=GRID, lw=0.6)
 ax.set_axisbelow(True)
-ax.set_xlabel('Event days per 1,000, full vs no adherence on day K')
-ax.set_title('B. Glycemic event days')
-ax.tick_params(axis='y', length=0)
-ax.spines['left'].set_visible(False)
-ax.legend(loc='lower left', frameon=False, fontsize=8)
+ax.set_xlabel('Change in days with the event per 1,000 days,\nfull vs no insulin adherence on day K')
+ax.text(-98, y + 0.62, '← fewer event days', ha='left', va='bottom', fontsize=7.5, color=MUTED)
+ax.text(33, y + 0.62, 'more →', ha='right', va='bottom', fontsize=7.5, color=MUTED)
+ax.set_title('B. Glycemic events on the following days')
 
 fig.tight_layout()
 OUT.mkdir(exist_ok=True)

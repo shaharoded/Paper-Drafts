@@ -4,7 +4,7 @@ Prepared against [JAMIA's instructions to authors](https://academic.oup.com/jami
 
 ## Major revision
 
-The [analysis handoff](revision/ANALYSIS_HANDOFF.md) links each reviewer comment to its evidence and open work. The [response draft](revision/RESPONSE_TO_REVIEWERS.md) is the journal-facing reply. Compile the marked versions from this directory using [the main wrapper](revision/marked.tex) and [the supplement wrapper](revision/marked_supplementary.tex).
+The [response letter](revision/RESPONSE_TO_REVIEWERS.md) is the journal-facing reply, and the [cohort note](revision/COHORT_BY_PERIOD_NOTE.md) summarizes the diagnosis documentation change between periods. PDFs of both, and of the original and revised manuscript and supplement (marked and clean), are in [revision/pdf](revision/pdf). VM outputs behind every number are in [revision/results](revision/results/README.md). Compile the marked versions from this directory using [the main wrapper](revision/marked.tex) and [the supplement wrapper](revision/marked_supplementary.tex).
 
 ## Sources and build
 
