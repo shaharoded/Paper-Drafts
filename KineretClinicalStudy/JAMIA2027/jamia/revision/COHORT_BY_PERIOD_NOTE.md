@@ -8,7 +8,6 @@ Before = admissions from August 2022 to July 2023. After = admissions from Augus
 |---|---|---|
 | Admissions | 21,605 | 16,182 |
 | **Documented diabetes** (diagnosis flag) | 11,615 (53.8%) | 2,674 (16.5%) |
-| Any diabetes diagnosis record available to the abstraction | ≈18,191 (84.2%) | ≈8,285 (51.2%) |
 | Entered on diagnosis only | 6,441 (29.8%) | 859 (5.3%) |
 | Entered on diagnosis and glucose | 5,174 (23.9%) | 1,815 (11.2%) |
 | Entered on glucose only (no documented diabetes) | 9,990 (46.2%) | 13,508 (83.5%) |

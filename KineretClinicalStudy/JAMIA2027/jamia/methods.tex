@@ -88,10 +88,10 @@ of two co-authors specializing in temporal reasoning and in diabetes care, who
 reviewed them for clinical fidelity against the source position paper.
 \rnote{R1.1}{Following earlier evaluations of quality-assessment temporal
 patterns,\citep{shalom2024implementation} pattern precision was checked in
-two steps. First, the pattern logic was tested on synthetic cases, including
-edge cases at each threshold and time window (55 tests, all passed). Second,
-a knowledge engineer and the clinical authors reviewed about 30 admissions,
-sampled for each pattern among high and low scores, against the raw patient
+two steps. First, the logic of the 14 patterns was tested on 55 synthetic
+test cases, including edge cases at each threshold and time window; all
+passed. Second, a knowledge engineer and the clinical authors reviewed 30
+real admissions, sampled for each pattern among high and low scores, against the raw patient
 data to judge whether each score was correct; all were judged
 acceptable. The engine and knowledge base
 are openly released, so the patterns can be tested further on synthetic
@@ -140,8 +140,10 @@ changes at September 2023 against the prepublication trend, with errors
 robust to serial correlation. Sensitivity analyses used October 2023 and
 patient-clustered admission-level models.} \rnote{R2.1}{Concurrent controls
 were care processes the guideline does not address, recorded in the same
-hospitals: potassium, hemoglobin and albumin measured within 24 hours of
-admission, modeled as score minus control.} \rnote{R1.19}{Because case mix
+hospitals: the monthly percentage of admissions in which potassium,
+hemoglobin and albumin were tested within the first 24 hours. The adherence
+score, scaled 0--100, was compared with each control by modeling their
+monthly difference (score minus control).} \rnote{R1.19}{Because case mix
 changed, we repeated these analyses with months standardized to the
 prepublication distribution of hospital, documented diabetes, glucose entry
 and hyperglycemia within 48 hours.}
@@ -182,7 +184,8 @@ within the same admission. Each day K (24-hour periods from admission,
 K = 1--12) was scored as the mean of the insulin-after-hyperglycemia and
 routine-basal scores and paired with day K+1 or K+2 within the stay.
 Outcomes were mean glucose, the shares of readings at 70--180, $\geq$180
-and $\leq$70 mg/dL, and Mediator glycemic events. Linear models with
+and $\leq$70 mg/dL, and days with each glycemic outcome event
+(Supplementary Appendix~S2). Linear models with
 admission fixed effects adjusted for day-K glucose, number of tests, day
 number and, for events, day-K events; the score entered linearly and in
 bands.}
