@@ -1,0 +1,103 @@
+JAMIA revision amiajnl-2026-021137 - figure upload sheet
+All image files are in this folder (jamia/figures/upload).
+For each figure: file, Link Text, Caption/Legend box (brief), full legend, alt text.
+
+==================== MAIN MANUSCRIPT ====================
+
+Figure 1
+File: Figure 1.png
+
+Link Text:
+Figure 1
+
+Caption / Legend box (brief):
+Changes in overall guideline adherence across the study period.
+
+Full legend:
+Changes in overall guideline adherence across the study period. Left: mean overall adherence during the predefined prepublication (August 2022–July 2023; 21,605 admissions) and later (August 2024–December 2025; 16,182 admissions) comparison periods. Right: monthly mean overall adherence. The dotted lines mark the last prepublication month (July 2023) and the first month of the later period (August 2024); the shaded months between them (August 2023–July 2024) were omitted from the two-period comparison, and the solid line marks publication in September 2023. The dashed line shows the overall linear trend. Error bars and bands are 95% CIs clustered by patient.
+
+Alt text:
+Bar chart and monthly timeline plot illustrating overall guideline adherence before and after September 2023.
+
+--------------------------------------------------
+
+Figure 2
+File: Figure 2.png
+
+Link Text:
+Figure 2
+
+Caption / Legend box (brief):
+Association between overall guideline adherence and 30-day mortality.
+
+Full legend:
+Association between overall guideline adherence and 30-day mortality. Left: mean overall adherence by mortality linkage in 48,316 scored admissions, including 2,992 death-linked admissions. Right: percentage of death-linked admissions by equal-width adherence bin. The displayed bins contain 48,312 admissions and all 2,992 death links after omitting one bin of four admissions. The odds ratio per 0.1-point increase uses the continuous score in the same 48,316 admissions, adjusted for age, sex, hospital and comorbidity. Error bars are 95% CIs clustered by patient. The two lowest displayed bins contain 50 and 361 admissions. The gradient is not monotonic: mortality was 8.2–8.5% between scores of 0.34 and 0.62 and 2.6% (95% CI 2.1–3.0) above 0.91. Bottom: admissions with early hyperglycemia, alive and in hospital at 48 hours (38,388). Entropy-balanced ORs for linked 30-day death, high versus low adherence, for the diabetes guideline score, for the same score additionally adjusted for the control processes, and for three care processes the guideline does not address (potassium, hemoglobin and albumin tested within the first 24 hours of admission), with 95% CIs clustered by patient.
+
+Alt text:
+Bar charts displaying average guideline adherence by mortality linkage and the percentage of death-linked admissions across equal-width adherence bins, and a forest plot of mortality odds ratios for diabetes guideline adherence and unrelated care processes.
+
+--------------------------------------------------
+
+Figure 3
+File: Figure 3.png
+
+Link Text:
+Figure 3
+
+Caption / Legend box (brief):
+Retained feature profile for 30-day mortality.
+
+Full legend:
+Retained feature profile for 30-day mortality. The left panel shows retained guideline-adherence (quality-assessment) features and the right panel retained baseline clinical variables. Bar direction indicates the sign of the regression coefficient, and bar magnitude the relative contribution after false discovery rate correction and correlation pruning. Features marked with an asterisk persisted across all three observation-window definitions.
+
+Alt text:
+Horizontal bar plots comparing regression coefficients for quality assessment patterns and baseline clinical variables predicting 30-day mortality.
+
+--------------------------------------------------
+
+Figure 4
+File: Figure 4.png
+
+Link Text:
+Figure 4
+
+Caption / Legend box (brief):
+Next-day glycemia after insulin adherence on day K, compared within the same admission.
+
+Full legend:
+Next-day glycemia after insulin adherence on day K, compared within the same admission (admissions with early hyperglycemia; 113,809 day pairs in 35,096 admissions). A: mean glucose on day K+1 by band of day-K insulin adherence, relative to days scored 0 in the same admission (number of day pairs below each band). The day score is the mean of the two insulin recommendations that applied that day. It falls between 0 and 1 when only some hyperglycemic meals were followed by insulin, when the basal dose was outside the weight-based range, or when one recommendation was followed and the other was not. B: change in days with a glycemic outcome event (hyperglycemia, severe hyperglycemia, hypoglycemia, severe hypoglycemia; Supplementary Appendix S2) per 1,000 days on days K+1 and K+2, full versus no adherence on day K; filled markers have CIs that exclude 0. On day K+1, severe hyperglycemia days fell by 76 per 1,000 from 400 per 1,000 at no adherence. The rise in hypoglycemia days was an order of magnitude smaller (4.9 per 1,000, not significant on day K+1; 12.1 on day K+2, from 17 per 1,000). All estimates are adjusted for day-K glucose (mean, peak, share of readings ≥180 mg/dL, any reading ≤70 mg/dL), number of tests and day number, and in panel B for the events present on day K. Error bars are 95% CIs clustered by patient.
+
+Alt text:
+A line plot of next-day mean glucose difference by insulin adherence band, and dot plots of the change in hyperglycemia, severe hyperglycemia, hypoglycemia and severe hypoglycemia days on days K+1 and K+2, each dot labeled with its event and value.
+
+--------------------------------------------------
+
+==================== SUPPLEMENTARY ====================
+
+Figure S1
+File: Figure S1.png
+
+Link Text:
+Figure S1
+
+Caption / Legend box (brief):
+Cohort selection and mortality analysis populations.
+
+Full legend:
+Cohort selection and mortality analysis populations. Panel A follows eligibility filters in order, with the number of distinct visit IDs removed at each step. Panel B shows the Figure 2 population, drawn from the study cohort. Panel C shows the separately constructed archived model populations of Table S2.
+
+--------------------------------------------------
+
+Figure S2
+File: Figure S2.png
+
+Link Text:
+Figure S2
+
+Caption / Legend box (brief):
+Recurring guideline-adherence components identified by the bias-reduced regression models across clinical outcomes.
+
+Full legend:
+Recurring guideline-adherence components identified by the bias-reduced regression models across clinical outcomes (Figure 4 of the submitted manuscript). Rows correspond to guideline recommendations and columns to clinical outcomes. Colored cells indicate statistically significant associations after false discovery rate correction (red, positive coefficient; blue, negative coefficient). Stars denote associations that remained significant with a consistent direction across all three observation-window definitions (24, 48, and 72 hours).
+
+--------------------------------------------------

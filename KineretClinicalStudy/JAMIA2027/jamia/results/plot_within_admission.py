@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parents[1] / 'figures'
+OUT = HERE.parents[0] / 'figures'
 
 INK, MUTED, GRID = '#1f2328', '#59636e', '#d8dee4'
 BLUE, ORANGE, TEAL, PURPLE = '#1f5f8b', '#b35c1e', '#2a8a7a', '#6b4c9a'
@@ -116,9 +116,6 @@ ax.set_title('B. Glycemic events on the following days')
 
 fig.tight_layout()
 OUT.mkdir(exist_ok=True)
-for old in OUT.glob('within_admission_glucose.*'):
-    old.unlink()
-for ext in ('png', 'pdf'):
-    path = OUT / f'insulin_within_admission.{ext}'
-    fig.savefig(path, dpi=600 if ext == 'png' else None, bbox_inches='tight')
-    print('wrote', path)
+path = OUT / 'Figure 4.png'
+fig.savefig(path, dpi=600, bbox_inches='tight')
+print('wrote', path)

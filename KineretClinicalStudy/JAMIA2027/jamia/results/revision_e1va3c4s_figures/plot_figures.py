@@ -1,7 +1,7 @@
 """Redraw Figures 1 and 2 from the archived aggregate tables in this folder.
 
 Run from anywhere: python plot_figures.py
-Writes adherence_trend.{png,pdf} and adherence_mortality.{png,pdf} into jamia/figures.
+Writes Figure 1.png and Figure 2.png into jamia/figures.
 """
 from pathlib import Path
 import re
@@ -14,7 +14,7 @@ import pandas as pd
 from scipy.stats import norm
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parents[2] / 'figures'
+OUT = HERE.parents[1] / 'figures'
 MIN_BIN = 30
 OR_TEXT = 'Adjusted OR per 0.1-point increase 0.827 (95% CI 0.805–0.849)'
 
@@ -178,9 +178,8 @@ def falsification(ax):
 
 
 if __name__ == '__main__':
-    for name, build in (('adherence_trend', figure1), ('adherence_mortality', figure2)):
+    for name, build in (('Figure 1', figure1), ('Figure 2', figure2)):
         fig = build()
         fig.savefig(OUT / f'{name}.png', dpi=600, bbox_inches='tight')
-        fig.savefig(OUT / f'{name}.pdf', bbox_inches='tight')
         plt.close(fig)
         print('wrote', OUT / f'{name}.png')

@@ -1,6 +1,6 @@
 # JAMIA figure data from `revision_e1va3c4s`
 
-These four aggregate tables were transcribed from the VM output of Mediator's `analysis/revision/Figures_1_2_data_export.ipynb` (commit `4fc91d4`). The CSVs preserve the printed precision. The repeated July 2024 row at the screenshot boundary appears once.
+These four aggregate tables were transcribed from the VM output of Mediator's `analysis/revision/Figures_1_2_data_export.ipynb` (commit `4fc91d4`), now section R2 of `analysis/causality_analysis.ipynb`. [plot_figures.py](plot_figures.py) redraws `figures/Figure 1.png` and `Figure 2.png` from these CSVs. The CSVs preserve the printed precision. The repeated July 2024 row at the screenshot boundary appears once.
 
 | CSV | Contents |
 |---|---|

@@ -1,16 +1,20 @@
-# Revision analysis results
+# Results archive
+
+Aggregate outputs behind the numbers in the revised paper, plus the scripts that draw Figures 1, 2 and 4. The code for every analysis is in Mediator's `analysis/causality_analysis.ipynb` (Part 2, sections R1 to R9); each transcript below names its section. Transcripts record the notebook file and commit that produced them, before the revision notebooks were merged into that single notebook.
 
 These files contain aggregate revision results. Transcriptions preserve the precision displayed in the author's screenshots. The original Kineret CSVs and score caches are on the VM.
 
 | File | Source and coverage |
 |---|---|
-| [Event-anchored VM refit](r1_04_event_anchored_vm_refit.txt) | Kineret VM screenshots after the estimator update. Contains current Tables 3–12, the earlier combined-run reports, and the corrected R1.19 insulin counts. |
-| [Event-anchored VM results](r1_04_event_anchored_vm_results.txt) | Kineret VM screenshots. Includes input coverage, cohort counts, complete Tables 1–5, and Table 6 with two cropped rows marked. |
-| [Combined run summary](revision_e1va3c4s_summary.txt) | `revision_e1va3c4s` notebook prints. Includes the cohort check, publication-level changes, same-scale mortality, and corrected pooled estimates at 24, 48, and 72 hours. |
-| [48-hour outcomes report](revision_e1va3c4s_outcomes.txt) | `REPORT = 'outcomes'` screens from the completed run. Includes absolute risks, paired monitoring results, eligibility, balance, and continuous-score and onset sensitivities. |
-| [Earlier supporting runs](reviewer1_supporting_runs.txt) | Supplied outputs from meal and weight sensitivity, applicability, archived monitoring, and mortality reconciliation. Additional audited counts appear in [Appendix S9](../../supplementary.tex) and the [cohort flow source](../../figures/cohort-flow.tex). |
-| [MIMIC-IV portability audit](r1_12_3_mimic_iv_portability.txt) | Read-only queries of the local MIMIC-IV Mediator database, with component scoring coverage and source mapping details. |
-| [Cohort composition VM results](r1_04_cohort_composition_vm.txt) | Tables 14 and 15 from the initial composition run and the whole-admission fixed-mix follow-up with recorded early HYPER. |
+| [Within-admission and falsification](coauthor_supporting_analyses_vm_section_e.txt) | Section R4, cells E to I (`coauthor_supporting_analyses_vm_section_{e..i}.txt`): Figure 4, Appendix S11.2. Sections A to D are earlier checks not cited in the paper. |
+| [Figure 1 and 2 data](revision_e1va3c4s_figures/README.md) | Section R2. `plot_figures.py` redraws `figures/Figure 1.png` and `Figure 2.png`; [plot_within_admission.py](plot_within_admission.py) redraws `Figure 4.png` from the R4 transcripts. |
+| [Event-anchored VM refit](r1_04_event_anchored_vm_refit.txt) | Section R3. Kineret VM screenshots after the estimator update. Contains current Tables 3–12, the earlier combined-run reports, and the corrected R1.19 insulin counts. |
+| [Event-anchored VM results](r1_04_event_anchored_vm_results.txt) | Section R3. Kineret VM screenshots. Includes input coverage, cohort counts, complete Tables 1–5, and Table 6 with two cropped rows marked. |
+| [Combined run summary](revision_e1va3c4s_summary.txt) | Section R1, run `revision_e1va3c4s`. Includes the cohort check, publication-level changes, same-scale mortality, and corrected pooled estimates at 24, 48, and 72 hours. |
+| [48-hour outcomes report](revision_e1va3c4s_outcomes.txt) | Section R1.6, `REPORT = 'outcomes'` screens from the completed run. Includes absolute risks, paired monitoring results, eligibility, balance, and continuous-score and onset sensitivities. |
+| [Earlier supporting runs](reviewer1_supporting_runs.txt) | Sections R5 (meal times), R6 (default weight), R7 (applicability) and R8 (mortality reconciliation). The archived-monitoring block (R1.6) came from a notebook not cited in the paper and since removed. Additional audited counts appear in [Appendix S9](../supplementary.tex) and [Figure S1](../figures/Figure%20S1.png). |
+| [MIMIC-IV portability audit](r1_12_3_mimic_iv_portability.txt) | Section R9. Read-only queries of the local MIMIC-IV Mediator database, with component scoring coverage and source mapping details. |
+| [Cohort composition VM results](r1_04_cohort_composition_vm.txt) | Section R3. Tables 14 and 15 from the initial composition run and the whole-admission fixed-mix follow-up with recorded early HYPER. |
 
 ## Event-anchored notebook table index
 
@@ -36,7 +40,7 @@ These are the numbers printed by the notebook. Each link points to the matching 
 
 ## Retrieve additional results
 
-Run `publication`, `components`, `cohort`, or `figures` via the [print helper](../../../../../../Mediator/analysis/revision/print_causality_revision_results.py). Set `run` to the corresponding directory for a newer run. The current VM run directory is
+Run `publication`, `components`, `cohort`, or `figures` with the print cell, section R1.6 of Mediator's `analysis/causality_analysis.ipynb`. Set `run` to the corresponding directory for a newer run. The current VM run directory is
 
 ```text
 /home/jovyan/workspace/notebooks/code/mediator-deploy/backend/data/analysis/causality_revision/revision_e1va3c4s

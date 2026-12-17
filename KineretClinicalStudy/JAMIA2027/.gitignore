@@ -1,22 +1,7 @@
-# Generated builds and upload copies
+# Build intermediates
 /medrxiv/build/
-/jamia/build/
-/jamia/submission/
 /medrxiv/original-main.txt
+/jamia/build/
 __pycache__/
 *.pyc
-
-# Local revision PDFs and reference letters
-/jamia/revision/cohort-flow.pdf
-/jamia/revision/q4-marked-manuscript.pdf
-/jamia/revision/q4-marked-supplement.pdf
-/jamia/revision/revision_letter_example/
-
-# Local supplementary exports and repository snapshots
-/jamia/supplementary-data/*
-!/jamia/supplementary-data/README.md
-
-# One-time migration/export experiments; not used by the final build
-/organize_manuscript.py
-/export_concept_index.py
-/repack_zip.ps1
+.DS_Store

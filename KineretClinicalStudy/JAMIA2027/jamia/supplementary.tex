@@ -15,8 +15,6 @@
 \usepackage{array}
 \usepackage{makecell}
 \usepackage{xcolor}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta}
 \DeclareRobustCommand{\rnote}[2]{\ifdefined\JAMIAmarked{\color{red}\textbf{[#1]} #2}\else#2\fi}
 \newcommand{\rthree}[1]{\ifdefined\JAMIAmarked{\color{red}\textbf{[R1.3]} #1}\else#1\fi}
 \usepackage[margin=1in]{geometry}
@@ -703,7 +701,7 @@ rule changed the number of positive admissions from 2,992 (6.19\%) to
 
 \begin{figure}[p]
 \centering
-\input{figures/cohort-flow.tex}
+\includegraphics[width=\textwidth]{figures/Figure S1.png}
 \caption{\ifdefined\JAMIAmarked\textcolor{red}{\textbf{[R1.9]}}\ \fi
 Cohort selection and mortality analysis populations. Panel A follows
 eligibility filters in order, with the number of distinct visit IDs removed
@@ -1107,7 +1105,7 @@ Albumin within 24 h & \makecell[r]{1.592\\(1.422--1.783)} & \makecell[r]{1.555\\
 \end{minipage}\end{center}
 
 \begin{center}
-\includegraphics[width=\textwidth,trim={0 0.85in 0 0},clip]{figures/recurring_guideline_components.png}
+\includegraphics[width=\textwidth]{figures/Figure S2.png}
 \captionof{figure}{Recurring guideline-adherence components identified by the
 bias-reduced regression models across clinical outcomes (Figure~4 of the
 submitted manuscript). Rows correspond to guideline recommendations and
