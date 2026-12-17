@@ -33,8 +33,7 @@ same concepts, units and timestamps; we assessed this in MIMIC-IV
 An admission was eligible if it was an inpatient visit of 48 hours to 14 days
 in a patient aged at least 18 years, with evidence of a genuine overnight stay,
 no death within 48 hours of admission, no admission to an excluded department,
-and at least one criterion for diabetes or hyperglycemia. Excluding pediatric
-and obstetric departments also removes pregnancy-related admissions. Diabetes or
+and at least one criterion for diabetes or hyperglycemia. Diabetes or
 hyperglycemia was established by at least one of three non-mutually-exclusive
 criteria: a documented diabetes
 diagnosis from a manually curated list of concept identifiers; recurrent
@@ -130,9 +129,7 @@ each admission attributed by its admission date, \rnote{R1.10}{with
 patient-clustered admission-level models as the inferential comparison
 because patients could contribute admissions to both periods.} $P$ values were
 adjusted across component-level comparisons by the Benjamini--Hochberg false
-discovery rate (FDR) procedure.\citep{benjamini1995controlling} Monthly means carry 95\% CIs
-from the within-month standard error, and the temporal trend is an ordinary
-least-squares fit to those means in the descriptive plot.
+discovery rate (FDR) procedure.\citep{benjamini1995controlling}
 
 \rtemporal{Segmented regression of monthly mean adherence, pooled with
 hospital fixed effects and fitted per hospital, estimated level and slope
@@ -199,8 +196,8 @@ basal insulin, home antidiabetic and SGLT2-group drugs, corticosteroids,
 serum creatinine, and inpatient and emergency visits in the previous six
 months. Entropy balancing on means and squares was the primary weighting
 method and inverse probability of treatment weighting a sensitivity
-analysis. Exposures compared any credit with
-none, or full with less than full adherence when most admissions scored 1.
+analysis. Exposures compared any credit (a score
+above 0) with none, or full with less than full adherence when most admissions scored 1.
 We report weighted risks per 1,000, E-values,\citep{vanderweele2017evalue}
 and CIs clustered by patient (Supplementary Appendix~S11). As a
 falsification test, the mortality model was repeated with the control
